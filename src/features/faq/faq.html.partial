@@ -1,15 +1,14 @@
+
+        <!-- FAQ -->
         <section
-          class="faq-section sect-faq"
+          class="faq-section"
           id="faq"
           aria-labelledby="faqHeading"
           data-section="faq"
         >
-          <div class="faq-inner cp12-reveal">
-            <div class="section-label section-label--light" aria-hidden="true" data-i18n="faq.label">
-              Common Questions
-            </div>
+          <div class="faq-inner">
             <h2 class="section-heading" id="faqHeading" data-i18n-html="faq.heading">
-              Everything you <em>need to know.</em>
+              Common questions
             </h2>
 
             <div class="faq-grid">
@@ -17,4 +16,3 @@
             </div>
           </div>
         </section>
-

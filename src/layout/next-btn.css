@@ -1,52 +1,37 @@
-/* ── Next-section floating button ───────────────────────────
+/* ── Next-section button ─────────────────────────────────────
  * src/layout/next-btn.css
+ * Sits in the page margin so it never covers text.
  * ──────────────────────────────────────────────────────────── */
 
 #cp12-next-btn {
   position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%) translateY(0);
+  right: var(--sp-2);
+  bottom: var(--sp-5);
   z-index: var(--z-dots);
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--surface-floating-control);
-  border: 1px solid var(--surface-accent-warm-40);
-  color: var(--interactive-accent);
-  font-size: var(--fs-lead);
-  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity var(--dur-400) var(--ease-default),
-    background var(--dur-250) var(--ease-default),
-    transform var(--dur-250) var(--ease-default);
-  animation: cp12BobDown var(--dur-cycle) var(--ease-in-out) infinite;
-  backdrop-filter: blur(6px);
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid var(--border-default);
+  border-radius: 50%;
+  background: var(--surface-elevated);
+  color: var(--interactive-primary);
+  font-size: var(--fs-lead);
+  cursor: pointer;
+  visibility: hidden;
 }
 
 #cp12-next-btn.visible {
-  opacity: 1;
-  pointer-events: auto;
+  visibility: visible;
 }
 
 #cp12-next-btn:hover {
-  background: var(--surface-brand);
-  border-color: var(--interactive-accent);
-  transform: translateX(-50%) translateY(4px);
-  animation: none;
+  background: var(--interactive-primary);
+  color: var(--surface-elevated);
 }
 
-#cp12-next-btn:focus-visible {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 3px;
-}
-
-@media (width <= 600px) {
+@media (width <= 1320px) {
   #cp12-next-btn {
     display: none;
   }

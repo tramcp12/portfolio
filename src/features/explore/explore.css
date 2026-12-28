@@ -1,366 +1,176 @@
-/* ── 11. Travel / Explore section ────────────────────────────
+/* ── 10. Explore section ─────────────────────────────────────
  * src/features/explore/explore.css
  * ──────────────────────────────────────────────────────────── */
 
 #cp12-wrap .travel-section {
-  background: var(--surface-brand);
-  padding: var(--sp-10) var(--sp-7) var(--sp-8); /* bottom reduced to tighten break with About */
-  position: relative;
-  overflow: hidden;
-}
-
-/* Top gold rule */
-#cp12-wrap .travel-section::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--interactive-accent),
-    var(--surface-accent),
-    var(--interactive-accent)
-  );
-  z-index: var(--z-raised);
-  pointer-events: none;
+  padding: var(--section-space) var(--page-gutter) 0;
 }
 
 #cp12-wrap .travel-inner {
-  max-width: 1200px;
+  max-width: var(--container-default);
   margin: 0 auto;
-  position: relative;
-  z-index: var(--z-content);
 }
 
 #cp12-wrap .travel-header {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: var(--sp-6);
+  display: flex;
+  flex-wrap: wrap;
   align-items: end;
-  margin-bottom: var(--sp-8);
+  justify-content: space-between;
+  gap: var(--sp-4) var(--sp-7);
+  margin-bottom: var(--sp-6);
 }
 
-/* section heading — private variant of the .section-heading pattern.
- * Future: add class="travel-heading section-heading" to HTML and reduce this to overrides. */
-#cp12-wrap .travel-heading {
-  font-family: var(--typography-serif);
-  font-size: var(--fs-h1);
-  font-weight: 300;
-  color: var(--surface-base);
-  line-height: 1.05;
-}
+/* ── Filter tabs ── */
 
-#cp12-wrap .travel-heading em {
-  font-style: italic;
-  color: var(--interactive-accent);
-}
-
-/* Filter tabs */
 #cp12-wrap .filter-tabs {
   display: flex;
-  gap: var(--sp-2);
   flex-wrap: wrap;
+  gap: var(--sp-2);
 }
 
 #cp12-wrap .tab {
-  padding: var(--sp-2) var(--sp-4);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  border: 1px solid var(--surface-muted-soft);
-  color: var(--surface-muted);
+  min-block-size: 44px;
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-2);
   background: transparent;
+  color: var(--text-primary);
+  font-size: var(--fs-body);
   cursor: pointer;
-  transition: background-color var(--dur-2) var(--ease-default), border-color var(--dur-2) var(--ease-default), color var(--dur-2) var(--ease-default),
-              transform var(--dur-2) var(--ease-spring),
-              box-shadow var(--dur-2) var(--ease-default);
-  font-family: var(--typography-sans);
-  min-height: 44px;
 }
 
-#cp12-wrap .tab.active,
 #cp12-wrap .tab:hover {
-  background: var(--interactive-accent);
-  border-color: var(--interactive-accent);
-  color: var(--surface-inverse-strong);
+  border-color: var(--interactive-primary);
+  color: var(--interactive-primary);
 }
 
-#cp12-wrap .tab:focus-visible {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 4px;
+#cp12-wrap .tab.active {
+  border-color: var(--interactive-primary);
+  background: var(--interactive-primary);
+  color: var(--surface-elevated);
 }
 
-#cp12-wrap .tab:hover:not(.active) {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-accent-soft);
-}
+/* ── Places ── */
 
-/* Travel grid */
 #cp12-wrap .travel-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--sp-5);
-}
-
-#cp12-wrap .explore-empty {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: var(--sp-8) var(--sp-4);
-  color: var(--text-muted);
-  font-size: var(--fs-body);
-  font-family: var(--typography-sans);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-7) var(--sp-6);
 }
 
 #cp12-wrap .explore-card {
-  background: var(--surface-base);
-  border: 1px solid var(--border-subtle);
-  position: relative;
-  overflow: hidden;
-  border-radius: var(--radius-2);
-
-  /* IMPORTANT-3: opacity added for smooth filter fade (display:none set after transition) */
-  transition: transform var(--dur-3) var(--ease-default), box-shadow var(--dur-3) var(--ease-default), opacity var(--dur-2) var(--ease-default);
+  display: flex;
+  flex-direction: column;
+  transition: opacity var(--dur-2) var(--ease-default);
 }
 
-/* IMPORTANT-3: fading-out state — JS sets display:none after FILTER_FADE_MS */
+/* Set by explore.js just before a filtered-out card is hidden */
 #cp12-wrap .explore-card.is-filtered {
   opacity: 0;
-  pointer-events: none;
-}
-
-#cp12-wrap .explore-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-2);
-}
-
-/* Focus visible for keyboard navigation */
-#cp12-wrap .explore-card:focus-within {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 2px;
 }
 
 #cp12-wrap .explore-card-img {
-  height: 240px;
-  position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-#cp12-wrap .explore-card-img-bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-2);
   background-position: center;
-  transition: transform var(--dur-4) var(--ease-standard),
-              filter var(--dur-4) var(--ease-default);
-  will-change: transform;
+  background-size: cover;
 }
 
-#cp12-wrap .explore-card:hover .explore-card-img-bg {
-  transform: scale(1.05);
-  filter: brightness(1.05);
+#cp12-wrap .explore-card--lead {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+#cp12-wrap .explore-card--lead .explore-card-img {
+  flex: 1;
 }
 
 #cp12-wrap .explore-body {
-  padding: var(--sp-5);
   display: flex;
   flex-direction: column;
+  padding-top: var(--sp-3);
+}
+
+#cp12-wrap .explore-card:not(.explore-card--lead) .explore-body {
+  flex: 1;
 }
 
 #cp12-wrap .explore-name {
+  color: var(--text-primary);
   font-family: var(--typography-serif);
   font-size: var(--fs-h4);
-  color: var(--text-primary);
-  font-weight: 300;
-  margin-bottom: var(--sp-3);
-  line-height: 1.25;
+  font-weight: 600;
+  line-height: var(--lh-snug);
+}
+
+#cp12-wrap .explore-card--lead .explore-name {
+  font-size: var(--fs-h2);
+}
+
+#cp12-wrap .explore-cat {
+  margin-top: var(--sp-1);
+  color: var(--text-accent);
+  font-size: var(--fs-caption);
+}
+
+#cp12-wrap .explore-pick {
+  margin-inline-start: var(--sp-2);
+  padding: 2px var(--sp-2);
+  border-radius: var(--radius-1);
+  background: var(--surface-muted);
+  font-weight: 500;
 }
 
 #cp12-wrap .explore-highlight {
-  font-size: var(--fs-caption);
-  line-height: 1.6;
-  color: var(--text-secondary);
-  margin-bottom: var(--sp-5);
+  max-width: 64ch;
+  margin-top: var(--sp-2);
 }
 
-/* RouteLink Strip */
-#cp12-wrap .route-link {
-  margin-top: auto;
+#cp12-wrap .explore-route {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-3);
-  padding-top: var(--sp-4);
-  border-top: 1px solid var(--border-subtle);
+  justify-content: space-between;
+  gap: 0 var(--sp-4);
+  margin-top: auto;
+  padding-top: var(--sp-2);
+}
+
+#cp12-wrap .explore-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-3);
+  color: var(--text-primary);
   font-size: var(--fs-caption);
-  letter-spacing: 0.05em;
-  color: var(--text-muted);
-}
-
-#cp12-wrap .route-item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-}
-
-#cp12-wrap .route-action {
-  margin-left: auto;
-  color: var(--interactive-primary);
   font-weight: 500;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  transition: color var(--dur-2) var(--ease-default);
+  list-style: none;
 }
 
-#cp12-wrap .route-action:hover {
-  color: var(--interactive-primary-hover);
-}
-
-/* ── Explore section animation signatures ─────────────────── */
-
-#cp12-wrap .sect-explore .travel-heading {
-  opacity: 0;
-}
-
-#cp12-wrap .sect-explore.animated .travel-heading {
-  animation: cp12SlideLeft var(--dur-pause) var(--ease-out-quart) forwards;
-}
-
-#cp12-wrap .sect-explore .filter-tabs {
-  opacity: 0;
-}
-
-#cp12-wrap .sect-explore.animated .filter-tabs {
-  animation: cp12fu var(--dur-600) var(--ease-out-quart) var(--dur-300) forwards;
-}
-
-#cp12-wrap .sect-explore .explore-card {
-  opacity: 0;
-  transform: translateY(32px);
-}
-
-/* Scalable stagger: base delay var(--dur-1) + var(--dur-100) per card (works for any card count) */
-#cp12-wrap .sect-explore.animated .explore-card {
-  animation: cp12fu var(--dur-600) var(--ease-out-quart) var(--dur-1) forwards;
-}
-
-#cp12-wrap .sect-explore.animated .explore-card:nth-child(2) {
-  animation-delay: var(--dur-2);
-}
-
-#cp12-wrap .sect-explore.animated .explore-card:nth-child(3) {
-  animation-delay: calc(var(--dur-2) + 100ms);
-}
-
-#cp12-wrap .sect-explore.animated .explore-card:nth-child(4) {
-  animation-delay: calc(var(--dur-2) + 200ms);
-}
-
-#cp12-wrap .sect-explore.animated .explore-card:nth-child(5) {
-  animation-delay: calc(var(--dur-2) + 300ms);
-}
-
-#cp12-wrap .sect-explore.animated .explore-card:nth-child(6) {
-  animation-delay: calc(var(--dur-2) + 400ms);
-}
-
-#cp12-wrap .sect-explore.animated .explore-card:nth-child(n+7) {
-  animation-delay: calc(var(--dur-2) + 500ms);
-}
-
-/* ── Explore responsive rules ────────────────────────────── */
-
-@media (width <= 900px) {
+@media (width <= 1000px) {
   #cp12-wrap .travel-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  #cp12-wrap .travel-header {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (width <= 768px) {
-  #cp12-wrap .travel-section {
-    padding: var(--sp-8) var(--sp-5) var(--sp-9);
+  #cp12-wrap .explore-card--lead {
+    grid-row: auto;
   }
 
-  #cp12-wrap .travel-header {
-    gap: var(--sp-6);
+  #cp12-wrap .explore-card--lead .explore-card-img {
+    flex: none;
+    aspect-ratio: 2 / 1;
   }
 }
 
 @media (width <= 640px) {
   #cp12-wrap .travel-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  #cp12-wrap .filter-tabs {
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-}
-
-@media (width <= 480px) {
-  #cp12-wrap .travel-section {
-    padding: var(--sp-8) var(--sp-5);
+  #cp12-wrap .explore-card--lead {
+    grid-column: auto;
   }
 
-  /* travel-heading was never scaled down — 3.5rem overflows at mobile */
-  #cp12-wrap .travel-heading {
-    font-size: var(--fs-h2);
-  }
-
-  /* Stack travel-header vertically so heading and filter tabs don't compete for width */
-  #cp12-wrap .travel-header {
-    grid-template-columns: 1fr;
-    gap: var(--sp-5);
-  }
-}
-
-@media (width <= 430px) {
-  /* travel-grid: enforce single-column and prevent any implicit sizing issues */
-  #cp12-wrap .travel-grid {
-    grid-template-columns: 1fr;
-    gap: var(--sp-4);
-  }
-
-  /* explore-card: ensure cards don't stack on top of each other */
-  #cp12-wrap .explore-card {
-    position: relative;
-    width: 100%;
-  }
-
-  /* Reduce travel image height to avoid tall cards on small screens */
-  #cp12-wrap .explore-card-img {
-    height: 160px;
-  }
-
-  /* Tighten travel heading on very narrow */
-  #cp12-wrap .travel-heading {
-    font-size: var(--fs-h3);
-  }
-
-  /* Ensure travel inner section doesn't overflow */
-  #cp12-wrap .travel-inner {
-    overflow: hidden;
-  }
-
-  /* filter tabs: stack if needed on very narrow screens */
-  #cp12-wrap .filter-tabs {
-    flex-wrap: wrap;
-    gap: var(--sp-1);
-  }
-
-  #cp12-wrap .tab {
-    padding: var(--sp-1) var(--sp-2);
-    font-size: var(--fs-micro);
-
-    /* WCAG 2.5.5: maintain minimum 44px touch target even on very narrow screens */
-    min-height: 44px;
+  #cp12-wrap .explore-card .explore-card-img {
+    aspect-ratio: 16 / 9;
   }
 }

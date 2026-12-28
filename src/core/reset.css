@@ -2,22 +2,39 @@
  * src/core/reset.css
  * ──────────────────────────────────────────────────────────── */
 
+body {
+  margin: 0;
+}
+
 #cp12-wrap {
   position: relative;
   min-height: 100vh;
   z-index: 1;
   background: var(--warm-white);
   overflow-x: hidden;
-  scroll-behavior: smooth;
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-size: var(--fs-body);
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  line-height: var(--lh-body);
   color: var(--text-warm);
+}
+
+/* clip keeps position: sticky working inside the wrapper */
+@supports (overflow: clip) {
+  #cp12-wrap {
+    overflow-x: clip;
+  }
 }
 
 #cp12-wrap * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+#cp12-wrap button {
+  font-family: inherit;
 }
 
 #cp12-wrap a {

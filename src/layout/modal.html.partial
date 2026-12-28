@@ -18,9 +18,7 @@
             &times;
           </button>
           <div class="modal-video-placeholder">
-            <span id="modalTitle"
-              ><span aria-hidden="true">🎥</span> <span data-i18n="modal.title">CP12 Welcome Film</span></span
-            >
+            <span id="modalTitle" data-i18n="modal.title">CP12 Welcome Film</span>
             <p class="modal-note" data-i18n="modal.note">
               Video coming soon — follow us on Instagram for behind-the-scenes
               content while we edit!

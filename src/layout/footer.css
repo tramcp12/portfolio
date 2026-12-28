@@ -1,135 +1,94 @@
 /* ── 15. Footer + social links ───────────────────────────────
  * src/layout/footer.css
+ * Continues the dark booking section above it.
  * ──────────────────────────────────────────────────────────── */
 
-#cp12-wrap footer {
-  background: var(--surface-inverse-deep);
-  padding: var(--sp-9) var(--sp-6) var(--sp-7);
+#cp12-wrap > footer {
+  --focus-color: var(--text-inverse-accent);
+
+  padding: 0 var(--page-gutter) var(--sp-6);
+  background: var(--surface-inverse);
   color: var(--text-inverse);
 }
 
 #cp12-wrap .footer-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: var(--sp-8);
+  grid-template-columns: 2fr 1fr 1.4fr 1.4fr;
+  gap: var(--sp-7);
   max-width: var(--container-default);
-  margin: 0 auto var(--sp-8);
+  margin: 0 auto;
+  padding: var(--sp-8) 0;
+  border-top: 1px solid var(--border-inverse);
 }
 
 #cp12-wrap .footer-logo {
-  font-family: var(--typography-serif);
-  font-size: var(--fs-h2);
-  color: var(--surface-base);
-  font-weight: 300;
-  margin-bottom: var(--sp-4);
   display: block;
-  letter-spacing: var(--ls-wide);
-  text-decoration: none;
-}
-
-#cp12-wrap .footer-logo em {
-  font-style: italic;
-  color: var(--text-accent);
+  margin-bottom: var(--sp-3);
+  color: var(--text-inverse);
+  font-family: var(--typography-serif);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: var(--lh-snug);
 }
 
 #cp12-wrap .footer-tagline {
-  font-size: var(--fs-body);
-  line-height: var(--lh-relaxed);
-  color: var(--text-inverse);
-  margin-bottom: var(--sp-5);
-  opacity: 0.8;
+  max-width: 40ch;
 }
 
 #cp12-wrap .footer-socials {
   display: flex;
-  gap: var(--sp-3);
-  margin-top: var(--sp-5);
-  background: transparent;
+  gap: var(--sp-2);
+  margin-top: var(--sp-4);
+  margin-inline-start: calc(var(--sp-3) * -1);
 }
 
 #cp12-wrap .social-link {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  background: transparent;
-  border: 1px solid var(--white-20);
-  border-radius: var(--radius-pill);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-accent);
-  transition:
-    background var(--dur-3) var(--ease-default),
-    color var(--dur-3) var(--ease-default),
-    border-color var(--dur-3) var(--ease-default),
-    transform var(--dur-3) var(--ease-standard),
-    box-shadow var(--dur-3) var(--ease-default);
-}
-
-#cp12-wrap .social-link svg {
-  display: block;
-  flex-shrink: 0;
+  inline-size: 44px;
+  block-size: 44px;
+  color: var(--text-inverse);
 }
 
 #cp12-wrap .social-link:hover {
-  background: var(--interactive-accent);
-  color: var(--surface-inverse-strong);
-  border-color: var(--interactive-accent);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-2);
-}
-
-#cp12-wrap .social-link:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
+  color: var(--text-inverse-accent);
 }
 
 #cp12-wrap .footer-col-title {
-  font-size: var(--fs-caption);
-  letter-spacing: var(--ls-widest);
-  text-transform: uppercase;
-  color: var(--text-accent);
-  margin-bottom: var(--sp-5);
   display: block;
+  margin-bottom: var(--sp-3);
+  color: var(--text-inverse-accent);
   font-weight: 600;
 }
 
 #cp12-wrap .footer-links {
-  list-style: none;
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
-  padding: 0;
-  margin: 0;
+  gap: var(--sp-2);
+  list-style: none;
 }
 
 #cp12-wrap .footer-links a {
-  font-size: var(--fs-body);
-  opacity: 0.7;
-  transition:
-    opacity var(--dur-3) var(--ease-default),
-    color var(--dur-3) var(--ease-default);
-  color: var(--surface-base);
-  text-decoration: none;
-  line-height: var(--lh-relaxed);
+  display: inline-block;
+  padding: var(--sp-1) 0;
+  color: var(--text-inverse);
+  overflow-wrap: anywhere;
 }
 
 #cp12-wrap .footer-links a:hover {
-  opacity: 1;
-  color: var(--text-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
 #cp12-wrap .footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-5);
   max-width: var(--container-default);
   margin: 0 auto;
-  padding-top: var(--sp-6);
-  border-top: 1px solid var(--white-10);
-  display: flex;
-  justify-content: space-between;
-  font-size: var(--fs-caption);
-  color: var(--text-inverse);
-  opacity: 0.6;
+  font-size: var(--fs-micro);
 }
 
 /* ── Footer responsive rules ─────────────────────────────── */
@@ -140,20 +99,10 @@
   }
 }
 
-@media (width <= 768px) {
+@media (width <= 560px) {
   #cp12-wrap .footer-grid {
     grid-template-columns: 1fr;
-    gap: var(--sp-7);
-  }
-}
-
-@media (width <= 480px) {
-  #cp12-wrap .footer-bottom {
-    flex-direction: column;
-    gap: var(--sp-2);
-  }
-
-  #cp12-wrap footer {
-    padding: var(--sp-7) var(--sp-4) var(--sp-6);
+    gap: var(--sp-6);
+    padding: var(--sp-7) 0;
   }
 }

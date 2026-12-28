@@ -15,7 +15,7 @@
       <!-- Navigation -->
       <nav class="cp12-main-nav" aria-label="Main navigation">
         <a href="#home" class="nav-logo" aria-label="Trạm CP12 — Home"
-          >Trạm <span>CP12</span></a
+          >Trạm CP12</a
         >
         <ul class="nav-links">
           <li><a href="#rooms" data-i18n="nav.rooms">Rooms</a></li>

@@ -1,119 +1,35 @@
-/* ── Section label component ─────────────────────────────────
+/* ── Section heading ─────────────────────────────────────────
  * src/core/section-labels.css
+ * One heading style for every section. Do not redefine it in feature files.
  * ──────────────────────────────────────────────────────────── */
-
-#cp12-wrap .section-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--pine);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-#cp12-wrap .section-label::before,
-#cp12-wrap .section-label::after {
-  content: "";
-  display: block;
-  width: 40px;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.5;
-}
-
-#cp12-wrap .section-label--left {
-  justify-content: flex-start;
-  margin-bottom: 1rem;
-}
-
-#cp12-wrap .section-label--left::before,
-#cp12-wrap .section-label--left::after {
-  display: none;
-}
-
-#cp12-wrap .section-label--gold {
-  color: var(--pine);
-}
-
-#cp12-wrap .section-label--cta {
-  color: var(--gold);
-  margin-bottom: 1.5rem;
-}
-
-/* Light variant — used on warm-white backgrounds (testimonials, faq, location).
- * Same gold color as default; declared explicitly so the modifier is intentional
- * and can be themed independently if background colors change. */
-#cp12-wrap .section-label--light {
-  color: var(--pine);
-}
-
-/* ── Section heading (used across rooms, about, journal) ── */
 
 #cp12-wrap .section-heading {
   font-family: var(--font-serif);
-  font-size: 3.8rem;
-  font-weight: 300;
-  line-height: 1.05;
-  color: var(--pine);
+  font-size: var(--fs-section);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  color: var(--pine-dark);
+  text-wrap: balance;
 }
 
-#cp12-wrap .section-heading em {
-  font-style: italic;
-  color: var(--terracotta);
-}
+/* ── Text link with an underline ── */
 
-@media (max-width: 768px) {
-  #cp12-wrap .section-heading {
-    font-size: 2.8rem;
-  }
-}
-
-@media (max-width: 480px) {
-  #cp12-wrap .section-heading {
-    font-size: 2.6rem;
-  }
-}
-
-/* ── Shared card eyebrow — category label above a card title ──
- * Used by: .travel-cat (explore), .blog-card-cat (journal).
- * Apply .card-eyebrow as an additional class, or use the
- * feature-specific class + extend at the feature level for color. */
-
-#cp12-wrap .card-eyebrow {
-  font-size: 0.65rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  margin-bottom: 0.5rem;
-}
-
-/* ── Shared inline arrow link — text + animated → arrow ───────
- * Used by: .room-link (rooms), .blog-link (journal).
- * Feature files set the base color; hover color is terracotta or pine
- * depending on context, so color overrides stay in feature CSS. */
-
-#cp12-wrap .card-arrow-link {
+#cp12-wrap .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  min-block-size: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--interactive-primary);
+  font-size: var(--fs-body);
   font-weight: 500;
-  transition: color 0.3s, gap 0.3s;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
 }
 
-#cp12-wrap .card-arrow-link::after {
-  content: "\2192"; /* → */
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-#cp12-wrap .card-arrow-link:hover {
-  gap: 0.75rem;
-}
-
-#cp12-wrap .card-arrow-link:hover::after {
-  transform: translateX(5px);
+#cp12-wrap .text-link:hover {
+  color: var(--interactive-primary-hover);
+  text-decoration-thickness: 2px;
 }

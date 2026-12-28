@@ -3,135 +3,74 @@
  * ──────────────────────────────────────────────────────────── */
 
 #cp12-wrap .faq-section {
-  background: var(--surface-base);
-  padding: var(--sp-9) var(--sp-6);
+  padding: var(--section-space) var(--page-gutter);
 }
 
 #cp12-wrap .faq-inner {
-  max-width: var(--container-narrow);
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: var(--sp-6) var(--sp-8);
+  max-width: var(--container-default);
   margin: 0 auto;
 }
 
-#cp12-wrap .faq-grid {
-  margin-top: var(--sp-8);
-  display: flex;
-  flex-direction: column;
-}
-
-/* ── Individual FAQ item ── */
 #cp12-wrap .faq-item {
   border-bottom: 1px solid var(--border-subtle);
-  outline: none; /* Suppress any outline on the <details> element itself */
 }
 
 #cp12-wrap .faq-item:first-of-type {
   border-top: 1px solid var(--border-subtle);
 }
 
-/* Remove browser default triangle — both Firefox/Chrome and Safari */
-#cp12-wrap .faq-item > summary {
-  list-style: none;
-  cursor: pointer;
-
-  /* Intentional: suppress default browser focus ring on <summary>.
-   * A custom keyboard focus ring is provided via .faq-question:focus-visible
-   * below (2px solid var(--surface-brand)), which activates only for keyboard navigation.
-   * Browsers that don't support :focus-visible lose visible focus here, but
-   * the custom rule on .faq-question provides adequate coverage for modern browsers. */
-  outline: none;
-}
-
-#cp12-wrap .faq-item > summary::-webkit-details-marker {
-  display: none;
-}
-
-/* Intentional keyboard focus ring — only when navigating by keyboard */
-
 #cp12-wrap .faq-question {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--sp-5) 0;
   gap: var(--sp-4);
-  user-select: none;
+  min-block-size: 56px;
+  padding: var(--sp-3) 0;
+  cursor: pointer;
+  list-style: none;
 }
 
-/* Intentional keyboard focus ring — only when navigating by keyboard */
-#cp12-wrap .faq-question:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-  border-radius: var(--radius-1);
-}
-
-/* Open-state treatment: subtle background tint + slightly bolder text */
-#cp12-wrap .faq-item[open] > .faq-question {
-  background: var(--surface-elevated);
+#cp12-wrap .faq-question::-webkit-details-marker {
+  display: none;
 }
 
 #cp12-wrap .faq-question h3 {
-  font-family: var(--typography-body);
+  color: var(--text-primary);
   font-size: var(--fs-body);
   font-weight: 500;
-  color: var(--text-primary);
-  margin: 0;
-  line-height: var(--lh-snug);
+  line-height: 1.5;
 }
 
-/* Custom toggle icon via ::after */
+#cp12-wrap .faq-question:hover h3 {
+  color: var(--interactive-primary);
+}
+
+/* Plus sign that turns into a minus when open */
 #cp12-wrap .faq-question::after {
-  content: "+";
-  font-family: var(--typography-body);
-  font-size: var(--fs-h4);
-  font-weight: 300;
-  color: var(--text-brand);
-  line-height: 1;
-  flex-shrink: 0;
-  transition: transform var(--dur-2) var(--ease-default), color var(--dur-2) var(--ease-default);
+  content: "";
+  flex: none;
+  inline-size: 14px;
+  block-size: 14px;
+  background:
+    linear-gradient(currentcolor, currentcolor) center / 14px 2px no-repeat,
+    linear-gradient(currentcolor, currentcolor) center / 2px 14px no-repeat;
+  color: var(--interactive-primary);
 }
 
 #cp12-wrap .faq-item[open] > .faq-question::after {
-  content: "\00D7";
-  color: var(--text-accent);
+  background: linear-gradient(currentcolor, currentcolor) center / 14px 2px no-repeat;
 }
 
-/* Answer text */
 #cp12-wrap .faq-answer {
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  color: var(--text-secondary);
-  padding: 0 var(--sp-4) var(--sp-6) 0;
-  margin: 0;
-  opacity: 0.85;
+  max-width: 64ch;
+  padding: 0 var(--sp-6) var(--sp-5) 0;
 }
 
-/* ── Responsive ── */
-@media (width <= 768px) {
-  #cp12-wrap .faq-section {
-    padding: var(--sp-8) var(--sp-4);
-  }
-
-  #cp12-wrap .faq-question h3 {
-    font-size: var(--fs-body);
+@media (width <= 900px) {
+  #cp12-wrap .faq-inner {
+    grid-template-columns: 1fr;
   }
 }
-
-@media (width <= 480px) {
-  #cp12-wrap .faq-section {
-    padding: var(--sp-8) var(--sp-3);
-  }
-}
-
-/* ── Section animation signature ── */
-#cp12-wrap .sect-faq .faq-item { opacity: 0; }
-
-#cp12-wrap .sect-faq.animated .faq-item {
-  animation: cp12fu var(--dur-500) var(--ease-default) both;
-}
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(1) { animation-delay: var(--dur-instant); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(2) { animation-delay: var(--dur-100); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(3) { animation-delay: var(--dur-150); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(4) { animation-delay: var(--dur-200); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(5) { animation-delay: var(--dur-250); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(6) { animation-delay: var(--dur-300); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(7) { animation-delay: var(--dur-350); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(8) { animation-delay: var(--dur-400); }

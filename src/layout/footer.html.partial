@@ -4,7 +4,7 @@
         <div class="footer-grid">
           <!-- Brand column: logo · tagline · socials -->
           <div class="footer-brand">
-            <a href="#home" class="footer-logo">Trạm <em>CP12</em></a>
+            <a href="#home" class="footer-logo">Trạm CP12</a>
             <p class="footer-tagline" data-i18n="footer.tagline">
               A welcoming stop in the mist-wrapped mountains of Đà Lạt — where
               solo travelers find their people, runners find their trails, and
@@ -85,7 +85,7 @@
             <ul class="footer-links">
               <li><a href="tel:+84765679228">+84 765 679 228</a></li>
               <li><a href="mailto:cp12tramdungchill@gmail.com">cp12tramdungchill@gmail.com</a></li>
-              <li><a href="https://zalo.me/84765679228" target="_blank" rel="noopener noreferrer">Zalo Message</a></li>
+              <li><a href="https://zalo.me/84765679228" target="_blank" rel="noopener noreferrer" data-i18n="cta.zalo.label">Zalo Message</a></li>
               <li><a href="#book" data-i18n="footer.link.book">Book a Stay</a></li>
             </ul>
           </div>

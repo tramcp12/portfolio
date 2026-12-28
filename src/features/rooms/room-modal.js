@@ -50,6 +50,15 @@
    * but we also need aria-hidden so removeAttribute("aria-hidden") signals open state */
   modal.setAttribute("aria-hidden", "true");
 
+  /* Originals are 3–7 MB each. Show the resized copies made for the gallery:
+   * static/img/rooms/details/jan-01/door.jpg → …/catalog/photos/gallery/jan-01-door.webp
+   * build.js (Phase 8e) checks that every one exists. */
+  function galleryPath(src, suffix) {
+    const match = /\/details\/([^/]+)\/([^/]+)\.jpg$/.exec(src);
+    if (!match) return src;
+    return "static/img/rooms/catalog/photos/gallery/" + match[1] + "-" + match[2] + suffix + ".webp";
+  }
+
   /* ── Photo display ── */
   function showPhoto(idx) {
     if (!currentPhotos.length) return;
@@ -61,7 +70,7 @@
     const altLabel = (currentLang === "vi" && photo.alt_vi) ? photo.alt_vi : (photo.alt || "");
 
     /* Set via DOM API — no innerHTML url() injection */
-    mainImg.style.backgroundImage = "url(" + JSON.stringify(photo.src) + ")";
+    mainImg.style.backgroundImage = "url(" + JSON.stringify(galleryPath(photo.src, "")) + ")";
     mainImg.setAttribute("aria-label", altLabel);
     if (caption) caption.textContent = altLabel;
     if (counter) counter.textContent = formatPhotoCount(idx + 1, currentPhotos.length);
@@ -84,7 +93,7 @@
       const label = (currentLang === "vi" && photo.alt_vi) ? photo.alt_vi : (photo.alt || ("Photo " + (idx + 1)));
       btn.setAttribute("aria-label", label);
       btn.setAttribute("aria-pressed", idx === currentPhotoIndex ? "true" : "false");
-      btn.style.backgroundImage = "url(" + JSON.stringify(photo.src) + ")";
+      btn.style.backgroundImage = "url(" + JSON.stringify(galleryPath(photo.src, "-thumb")) + ")";
       btn.addEventListener("click", function () { showPhoto(idx); });
       thumbsCont.appendChild(btn);
     });
@@ -101,20 +110,24 @@
     const desc     = (isVi && r.desc_vi)     ? r.desc_vi     : r.desc;
     const amenities= (isVi && r.amenities_vi)? r.amenities_vi: (r.amenities || []);
     const metaList = (isVi && r.meta_vi)     ? r.meta_vi     : (r.meta || []);
-    const nightLbl = isVi ? "VND / đêm" : "VND / night";
 
     if (modalName)  modalName.textContent  = name;
-    if (modalPrice) modalPrice.textContent = r.price + " " + nightLbl;
+    if (modalPrice) {
+      modalPrice.innerHTML = [["rooms.weekday", r.price], ["rooms.weekend", r.priceWeekend]].map(function (row) {
+        return "<div><dt>" + escHtml(getString(row[0])) + "</dt><dd class=\"num\">" +
+          escHtml(window.cp12FormatPrice(row[1], currentLang)) + "</dd></div>";
+      }).join("");
+    }
     if (modalDesc)  modalDesc.textContent  = desc;
 
     if (modalMeta) {
-      modalMeta.innerHTML = metaList.map(function (m) {
-        return "<span><span aria-hidden=\"true\">" + escHtml(m.icon) + "</span> " + escHtml(m.text) + "</span>";
-      }).join("");
+      modalMeta.textContent = [(isVi && r.type_vi) ? r.type_vi : r.type]
+        .concat(metaList.map(function (m) { return m.text; }))
+        .filter(Boolean).join(", ");
     }
     if (modalAmen) {
       modalAmen.innerHTML = amenities.map(function (a) {
-        return "<span class=\"room-modal-amenity-chip\">" + escHtml(a) + "</span>";
+        return "<li>" + escHtml(a) + "</li>";
       }).join("");
     }
 
@@ -131,9 +144,7 @@
     /* i18n labels + pre-filled booking href */
     if (bookBtn) {
       bookBtn.textContent = getString("panel.bookBtn");
-      const bookSubject = (isVi && r.bookSubject_vi) ? r.bookSubject_vi
-                      : r.bookSubject ? r.bookSubject
-                      : (isVi ? "Đặt phòng — " : "Booking — ") + name;
+      const bookSubject = (isVi ? "Đặt phòng — " : "Booking — ") + name;
       bookBtn.href = "mailto:cp12tramdungchill@gmail.com?subject=" +
                      encodeURIComponent(bookSubject);
     }

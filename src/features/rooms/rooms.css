@@ -1,382 +1,297 @@
-/* ── 10. Rooms section ────────────────────────────────────────
+/* ── 7. Rooms section ────────────────────────────────────────
  * src/features/rooms/rooms.css
+ * Four groups, one per kind of room. Each group states its prices once.
  * ──────────────────────────────────────────────────────────── */
 
 #cp12-wrap .rooms-section {
-  position: relative;
-  padding: var(--sp-9) var(--sp-7) var(--sp-10);
-  background: var(--surface-base);
+  padding: var(--section-space) var(--page-gutter);
 }
 
-#cp12-wrap .rooms-header {
-  position: relative;
-  z-index: var(--z-content);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.8fr);
-  gap: var(--sp-8);
-  align-items: end;
-  max-inline-size: var(--container-default);
-  margin: 0 auto var(--sp-8);
-}
-
-#cp12-wrap .rooms-intro {
-  margin: 0;
-  color: var(--text-secondary);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  opacity: 0.8;
-}
-
-#cp12-wrap .rooms-grid {
-  position: relative;
-  z-index: var(--z-content);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-5);
-  max-inline-size: var(--container-default);
+#cp12-wrap .rooms-inner {
+  max-width: var(--container-default);
   margin: 0 auto;
 }
 
+#cp12-wrap .rooms-header {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--sp-4) var(--sp-8);
+  align-items: start;
+  margin-bottom: var(--sp-7);
+}
+
+#cp12-wrap .rooms-terms {
+  display: grid;
+  gap: var(--sp-1);
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+
+/* ── Groups ── */
+
+#cp12-wrap .rooms-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-8) var(--sp-6);
+}
+
+#cp12-wrap .room-group {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: calc((200% - var(--sp-6)) / 3) minmax(0, 1fr); /* prices start on the third column */
+  gap: var(--sp-4) var(--sp-6);
+  align-content: start;
+  align-items: end;
+}
+
+#cp12-wrap .room-group-name {
+  color: var(--text-primary);
+  font-family: var(--typography-serif);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+}
+
+#cp12-wrap .room-facts {
+  margin-top: var(--sp-1);
+  color: var(--text-accent);
+  font-weight: 500;
+}
+
+#cp12-wrap .room-prices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-6);
+}
+
+#cp12-wrap .room-prices dt {
+  color: var(--text-secondary);
+  font-size: var(--fs-micro);
+}
+
+#cp12-wrap .room-prices dd {
+  color: var(--text-primary);
+  font-size: var(--fs-h4);
+  font-weight: 600;
+  line-height: var(--lh-loose);
+}
+
+#cp12-wrap .room-list {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-6);
+}
+
+/* The last two groups share a row: two rooms beside one.
+ * Subgrid keeps their headings, prices and photos level. */
+#cp12-wrap .room-group--single,
+#cp12-wrap .room-group--single-outside {
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+
+#cp12-wrap .room-group--single {
+  grid-column: span 2;
+}
+
+#cp12-wrap .room-group--single .room-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#cp12-wrap .room-group--single-outside {
+  grid-column: span 1;
+}
+
+#cp12-wrap .room-group--single-outside .room-list {
+  grid-template-columns: 1fr;
+}
+
+/* ── Card ── */
+
 #cp12-wrap .room-card {
   position: relative;
-  display: grid;
-  grid-template-rows: auto 1fr;
+  display: flex;
+  flex-direction: column;
+}
+
+#cp12-wrap .room-photo {
+  display: block;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: var(--surface-elevated);
-  box-shadow: var(--shadow-room-card);
-  transition:
-    box-shadow var(--dur-3) var(--ease-out-quart),
-    transform var(--dur-3) var(--ease-out-quart);
+  border-radius: var(--radius-2);
+  background: var(--surface-muted);
 }
 
-#cp12-wrap .room-card:hover {
-  box-shadow: var(--shadow-2);
-  transform: translateY(-2px);
-}
-
-#cp12-wrap .room-card-featured {
-  grid-column: 1 / -1;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.72fr);
-  grid-template-rows: auto;
-  min-block-size: 560px;
-}
-
-#cp12-wrap .room-card-featured:hover {
-  box-shadow: var(--shadow-3), var(--shadow-accent-soft);
-  transform: translateY(-8px);
-}
-
-#cp12-wrap .room-card-coming-soon {
-  opacity: 0.82;
-  pointer-events: none;
-}
-
-#cp12-wrap .room-img {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  background: var(--surface-inverse);
-}
-
-#cp12-wrap .room-card-featured .room-img {
-  aspect-ratio: unset;
-  min-block-size: 100%;
-}
-
-#cp12-wrap .room-img-bg {
-  position: absolute;
-  inset: 0;
-  background-color: var(--surface-inverse);
-  background-position: center;
-  background-size: cover;
-}
-
-#cp12-wrap .room-img-picture,
-#cp12-wrap .room-img-bg-asset {
+#cp12-wrap .room-photo img {
   display: block;
   inline-size: 100%;
   block-size: 100%;
-}
-
-#cp12-wrap .room-img-bg-asset {
   object-fit: cover;
-}
-
-#cp12-wrap .price-strip {
-  position: absolute;
-  top: var(--sp-5);
-  right: var(--sp-5);
-  display: inline-flex;
-  align-items: baseline;
-  gap: var(--sp-2);
-  padding: var(--sp-3) var(--sp-4);
-  background: var(--surface-price-badge);
-  box-shadow: var(--shadow-1);
-}
-
-#cp12-wrap .price-strip-value {
-  color: var(--surface-brand);
-  font-size: var(--fs-caption);
-  font-weight: 600;
-  letter-spacing: var(--ls-wide);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-#cp12-wrap .price-strip-unit {
-  color: var(--text-earth);
-  font-size: var(--fs-micro);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-}
-
-#cp12-wrap .featured-badge {
-  position: absolute;
-  top: var(--sp-5);
-  left: var(--sp-5);
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--surface-brand-translucent);
-  backdrop-filter: blur(12px);
-  color: var(--surface-accent-warm);
-  border: 1px solid var(--white-15);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-2);
-  font-size: var(--fs-micro);
-  font-weight: 600;
-  letter-spacing: var(--ls-widest);
-  text-transform: uppercase;
 }
 
 #cp12-wrap .room-body {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  padding: var(--sp-6);
-}
-
-#cp12-wrap .room-card-featured .room-body {
-  justify-content: center;
-  padding: var(--sp-8) var(--sp-7);
+  padding-top: var(--sp-3);
 }
 
 #cp12-wrap .room-name {
-  margin: 0 0 var(--sp-3);
-  color: var(--surface-brand);
+  color: var(--text-primary);
   font-family: var(--typography-serif);
-  font-size: var(--fs-h3);
-  font-weight: 300;
+  font-size: var(--fs-h4);
+  font-weight: 600;
   line-height: var(--lh-snug);
 }
 
-#cp12-wrap .room-card-featured .room-name {
-  font-size: var(--fs-h2);
-  letter-spacing: -0.02em;
-}
-
-#cp12-wrap .room-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3) var(--sp-5);
-  margin: 0 0 var(--sp-4);
-  color: var(--surface-brand);
-  font-size: var(--fs-caption);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-}
-
-#cp12-wrap .room-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-}
-
 #cp12-wrap .room-desc {
-  margin: 0 0 var(--sp-4);
-  color: var(--text-secondary);
-  font-size: var(--fs-caption);
-  line-height: var(--lh-body);
-  opacity: 0.78;
-}
-
-#cp12-wrap .room-card-featured .room-desc {
-  font-size: var(--fs-body);
-  opacity: 0.9;
-}
-
-#cp12-wrap .room-best-for {
-  margin: 0 0 var(--sp-5);
-  padding-left: var(--sp-4);
-  border-left: 2px solid var(--interactive-accent);
-  color: var(--surface-brand);
-  font-size: var(--fs-caption);
-  line-height: var(--lh-body);
-  opacity: 0.86;
-}
-
-#cp12-wrap .amenity-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-  margin: 0 0 var(--sp-5);
+  margin: var(--sp-1) 0 var(--sp-3);
 }
 
 #cp12-wrap .room-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-3) var(--sp-5);
+  gap: var(--sp-2) var(--sp-5);
   margin-top: auto;
 }
 
-#cp12-wrap .room-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  min-block-size: 44px;
-  padding: var(--sp-1) 0;
-  border: 0;
-  background: none;
-  color: var(--surface-brand);
-  cursor: pointer;
-  font-family: var(--typography-body);
-  font-size: var(--fs-micro);
-  font-weight: 500;
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
-  transition:
-    color var(--dur-300) var(--ease-standard),
-    gap var(--dur-300) var(--ease-standard);
-}
-
-#cp12-wrap .room-link::after {
-  content: "\2192";
-  transition: transform var(--dur-300) var(--ease-standard);
-}
-
-#cp12-wrap .room-link:hover,
-#cp12-wrap .room-link:focus-visible {
-  color: var(--interactive-accent);
-  gap: var(--sp-3);
-}
-
-#cp12-wrap .room-link:hover::after,
-#cp12-wrap .room-link:focus-visible::after {
-  transform: translateX(var(--sp-1));
-}
-
-#cp12-wrap .room-coming-soon-overlay {
+/* The photo opens the gallery too: stretch the button's hit area over it */
+#cp12-wrap .room-photo-btn::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, var(--surface-inverse-solid) 0%, var(--surface-inverse-translucent) 100%);
+  inset: 0 0 auto;
+  aspect-ratio: 3 / 2;
 }
 
-#cp12-wrap .room-coming-soon-icon {
-  font-size: var(--fs-h2);
-  opacity: 0.7;
+/* ── The double room: one wide photo with its text beside it ── */
+
+#cp12-wrap .room-group--double .room-list {
+  grid-template-columns: 1fr;
 }
 
-#cp12-wrap .coming-soon-badge {
-  display: inline-block;
-  align-self: flex-start;
-  margin: 0 0 var(--sp-3);
-  padding: var(--sp-1) var(--sp-3);
-  background: var(--interactive-accent);
-  color: var(--surface-inverse-deep);
-  font-family: var(--typography-body);
-  font-size: var(--fs-micro);
-  font-weight: 500;
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
+#cp12-wrap .room-group--double .room-card {
+  display: grid;
+  grid-template-columns: calc((200% - var(--sp-6)) / 3) minmax(0, 1fr);
+  gap: var(--sp-6);
+  align-items: start;
 }
 
-#cp12-wrap .room-link-soon {
-  display: inline-block;
-  color: var(--text-soft);
-  cursor: default;
-  opacity: 0.6;
+#cp12-wrap .room-group--double .room-photo {
+  aspect-ratio: 16 / 9;
 }
 
-/* ── Rooms section animation signatures ───────────────────── */
-
-#cp12-wrap .sect-rooms .rooms-header {
-  opacity: 0;
+#cp12-wrap .room-group--double .room-body {
+  padding: 0;
 }
 
-#cp12-wrap .sect-rooms.animated .rooms-header {
-  animation: cp12fu var(--dur-pause) var(--ease-out-quart) forwards;
+#cp12-wrap .room-group--double .room-photo-btn::before {
+  inset: 0 auto 0 0;
+  inline-size: calc((200% - var(--sp-6)) / 3);
+  aspect-ratio: auto;
+}
+
+/* ── Not open yet ── */
+
+#cp12-wrap .room-soon {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--sp-1) var(--sp-6);
+  align-items: baseline;
+  padding-top: var(--sp-5);
+  border-top: 1px solid var(--border-subtle);
+}
+
+#cp12-wrap .room-soon-price strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+#cp12-wrap .room-soon-status {
+  margin-inline-start: var(--sp-3);
+  color: var(--text-accent);
+  font-weight: 600;
 }
 
 /* ── Rooms responsive rules ──────────────────────────────── */
 
-@media (width <= 900px) {
+@media (width <= 1000px) {
   #cp12-wrap .rooms-header,
-  #cp12-wrap .room-card-featured {
-    grid-template-columns: 1fr;
+  #cp12-wrap .rooms-groups {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  #cp12-wrap .room-card-featured {
-    min-block-size: 0;
-  }
-}
-
-@media (width <= 768px) {
-  #cp12-wrap .rooms-section {
-    padding: var(--sp-8) var(--sp-5) var(--sp-9);
-  }
-
-  #cp12-wrap .rooms-header,
-  #cp12-wrap .rooms-grid {
-    gap: var(--sp-5);
-  }
-
-  #cp12-wrap .room-card-featured {
+  #cp12-wrap .room-group,
+  #cp12-wrap .room-group--single,
+  #cp12-wrap .room-group--single-outside {
     grid-column: auto;
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    grid-row: auto;
+    grid-template-rows: none;
+    grid-template-columns: 1fr auto;
+    align-items: end;
   }
 
-  #cp12-wrap .room-card-featured .room-img {
+  #cp12-wrap .room-group .room-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #cp12-wrap .room-group--double .room-list {
+    grid-template-columns: 1fr;
+  }
+
+  #cp12-wrap .room-soon {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width <= 640px) {
+  #cp12-wrap .rooms-header {
+    margin-bottom: var(--sp-6);
+  }
+
+  #cp12-wrap .room-group,
+  #cp12-wrap .room-group--single,
+  #cp12-wrap .room-group--single-outside,
+  #cp12-wrap .room-group .room-list,
+  #cp12-wrap .room-group--double .room-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #cp12-wrap .room-group {
+    row-gap: var(--sp-2);
+  }
+
+  #cp12-wrap .room-group--double .room-card {
+    gap: var(--sp-3);
+  }
+
+  #cp12-wrap .room-group--double .room-photo {
     aspect-ratio: 3 / 2;
-    min-block-size: auto;
   }
 
-  #cp12-wrap .rooms-grid {
-    grid-template-columns: 1fr;
+  #cp12-wrap .room-group--double .room-photo-btn::before {
+    inset: 0 0 auto;
+    inline-size: auto;
+    aspect-ratio: 3 / 2;
   }
 
-  #cp12-wrap .room-body,
-  #cp12-wrap .room-card-featured .room-body {
-    padding: var(--sp-5);
-  }
-}
-
-@media (width <= 480px) {
-  #cp12-wrap .rooms-section {
-    padding: var(--sp-7) var(--sp-4);
-  }
-
-  #cp12-wrap .price-strip {
-    top: var(--sp-4);
-    right: var(--sp-4);
+  /* Prices stay on screen while you scroll through the rooms they apply to */
+  #cp12-wrap .room-group > .room-prices {
+    position: sticky;
+    top: var(--nav-height);
+    z-index: var(--z-raised);
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: var(--sp-4);
+    padding: var(--sp-2) 0;
+    background: var(--surface-elevated);
   }
 
-  #cp12-wrap .featured-badge {
-    top: var(--sp-4);
-    left: var(--sp-4);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #cp12-wrap .room-card,
-  #cp12-wrap .room-link,
-  #cp12-wrap .room-link::after {
-    transition: none;
-  }
-
-  #cp12-wrap .room-card:hover,
-  #cp12-wrap .room-card-featured:hover {
-    transform: none;
+  #cp12-wrap .room-prices dd {
+    font-size: var(--fs-lead);
   }
 }

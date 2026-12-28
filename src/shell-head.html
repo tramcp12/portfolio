@@ -12,38 +12,38 @@
     <title>Trạm CP12 — Homestay Đà Lạt</title>
     <meta
       name="description"
-      content="Trạm CP12 — nhà nghỉ phong cách tại Đà Lạt, Việt Nam. Phòng riêng &amp; dorm giá từ 180K/đêm. Điểm dừng lý tưởng cho runner, khách du lịch solo và người yêu thiên nhiên. Từ 1.500m so với mực nước biển.">
+      content="Homestay nhìn ra núi ở Đà Lạt, Việt Nam. Bảy phòng riêng từ 450.000đ mỗi đêm, hợp với người chạy trail và khách đi một mình.">
     <meta property="og:type" content="website" >
     <meta
       property="og:title"
-      content="Trạm CP12 — A Traveler's Base Camp in Đà Lạt">
+      content="Trạm CP12 — A Đà Lạt homestay with mountain views">
     <meta
       property="og:description"
-      content="Where travelers find home. Pine forests, mountain air, and genuine warmth — from 180,000 VND/night in the heart of Đà Lạt.">
+      content="Seven private rooms with mountain views near the trails of Đà Lạt, from 450,000 VND per night.">
     <meta property="og:locale" content="en_US" >
     <meta property="og:locale:alternate" content="vi_VN" >
     <meta property="og:site_name" content="Trạm CP12" >
     <meta property="og:url" content="https://tramcp12.github.io/portfolio/" >
     <meta
       property="og:image"
-      content="https://tramcp12.github.io/portfolio/static/img/hero/hero-cover-1200.jpg">
+      content="https://tramcp12.github.io/portfolio/static/img/hero/view-1200.jpg">
     <meta
       property="og:image:alt"
-      content="Trạm CP12 Dalat Homestay — Hero Cover">
+      content="Rooftops of Đà Lạt and the mountains, seen from room Mar 03 at Trạm CP12">
     <meta name="twitter:card" content="summary_large_image" >
-    <meta name="twitter:title" content="Trạm CP12 — A Traveler's Base Camp in Đà Lạt" >
-    <meta name="twitter:description" content="Where travelers find home. Pine forests, mountain air, and genuine warmth — from 180,000 VND/night in the heart of Đà Lạt." >
-    <meta name="twitter:image" content="https://tramcp12.github.io/portfolio/static/img/travel/langbiang.jpg" >
-    <meta name="theme-color" content="#2d4a3e" >
+    <meta name="twitter:title" content="Trạm CP12 — A Đà Lạt homestay with mountain views" >
+    <meta name="twitter:description" content="Seven private rooms with mountain views near the trails of Đà Lạt, from 450,000 VND per night." >
+    <meta name="twitter:image" content="https://tramcp12.github.io/portfolio/static/img/hero/view-1200.jpg" >
+    <meta name="theme-color" content="#fcf8ed" >
     <link rel="canonical" href="https://tramcp12.github.io/portfolio/" >
     <!-- hreflang: bilingual SEO — same URL serves both VN and EN via JS i18n -->
     <link rel="alternate" hreflang="en" href="https://tramcp12.github.io/portfolio/" >
     <link rel="alternate" hreflang="vi" href="https://tramcp12.github.io/portfolio/" >
     <link rel="alternate" hreflang="x-default" href="https://tramcp12.github.io/portfolio/" >
     <link rel="icon" href="favicon.svg" type="image/svg+xml" >
-    <!-- Targeted AVIF/WebP Preload to resolve LCP under 2.0s without candidate mismatches -->
-    <link rel="preload" as="image" imagesrcset="static/img/hero/hero-cover-480.avif 480w, static/img/hero/hero-cover-768.avif 768w, static/img/hero/hero-cover-1200.avif 1200w, static/img/hero/hero-cover-1920.avif 1920w" imagesizes="100vw" type="image/avif">
-    <link rel="preload" as="image" imagesrcset="static/img/hero/hero-cover-480.webp 480w, static/img/hero/hero-cover-768.webp 768w, static/img/hero/hero-cover-1200.webp 1200w, static/img/hero/hero-cover-1920.webp 1920w" imagesizes="100vw" type="image/webp">
+    <!-- Preload the hero in one format only; the media queries match the <source> elements in home.html.partial -->
+    <link rel="preload" as="image" type="image/avif" media="(max-width: 768px)" imagesrcset="static/img/hero/view-phone-480.avif 480w, static/img/hero/view-phone-768.avif 768w, static/img/hero/view-phone-1200.avif 1200w" imagesizes="100vw">
+    <link rel="preload" as="image" type="image/avif" media="(min-width: 769px)" imagesrcset="static/img/hero/view-480.avif 480w, static/img/hero/view-768.avif 768w, static/img/hero/view-1200.avif 1200w, static/img/hero/view-1920.avif 1920w" imagesizes="100vw">
     <!-- Room catalog images are lazy responsive pictures; build.js intentionally does not preload them. -->
     <!-- @ROOMS_COVER_PRELOAD@ -->
     <!-- DNS prefetch for booking channels -->
@@ -57,11 +57,11 @@
     <link
       rel="preload"
       as="style"
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@600&display=swap"
       onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
       <link
-        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@600&display=swap"
         rel="stylesheet">
     </noscript>
     <!-- Content Security Policy -->
@@ -69,7 +69,7 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://www.youtube.com; connect-src 'self';">
     <!-- Main Stylesheet (Cache-busted) -->
-    <link rel="stylesheet" href="cp12.css?v=2" >
+    <link rel="stylesheet" href="cp12.css?v=3" >
     <!-- i18n: FOUC prevention & Scroll Stabilization -->
     <script>
       (function () {

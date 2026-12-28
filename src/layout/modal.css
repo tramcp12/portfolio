@@ -7,6 +7,8 @@
   position: fixed;
   inset: 0;
   z-index: var(--z-modal);
+  --focus-color: var(--text-inverse-accent);
+
   background: var(--surface-video-backdrop);
   align-items: center;
   justify-content: center;
@@ -27,7 +29,7 @@
   max-width: 800px;
   width: 100%;
   background: var(--surface-inverse-strong);
-  border: 1px solid var(--surface-accent-warm-20);
+  border: 1px solid var(--border-inverse);
   padding: var(--sp-6);
   position: relative;
 }
@@ -38,7 +40,7 @@
   right: 1rem;
   background: none;
   border: none;
-  color: var(--interactive-accent);
+  color: var(--text-inverse-accent);
   font-size: var(--fs-h4);
   cursor: pointer;
   line-height: 1;
@@ -52,7 +54,7 @@
 
 #cp12-wrap .modal-video-placeholder {
   aspect-ratio: 16/9;
-  background: var(--surface-brand);
+  background: var(--surface-inverse);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -67,8 +69,8 @@
 
 #cp12-wrap .modal-note {
   font-size: var(--fs-caption);
-  color: var(--surface-muted);
-  letter-spacing: 0.1em;
+  font-family: var(--typography-sans);
+  color: var(--text-inverse);
   margin-top: var(--sp-2);
 }
 

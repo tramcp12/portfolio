@@ -4,55 +4,65 @@
 
 #cp12-dots {
   position: fixed;
-  right: 1.25rem;
+  right: var(--sp-2);
   top: 50%;
   transform: translateY(-50%);
   z-index: var(--z-dots);
   display: flex;
   flex-direction: column;
-  gap: var(--sp-3);
-  padding: var(--sp-2) 0;
-  opacity: 0;
-  transition: opacity var(--dur-400) var(--ease-default);
+  visibility: hidden;
 }
 
 #cp12-dots.visible {
-  opacity: 1;
+  visibility: visible;
 }
 
+/* 24px target around an 8px mark */
 #cp12-dots .dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--surface-progress-dot);
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition:
-    background var(--dur-300) var(--ease-default),
-    transform var(--dur-300) var(--ease-default),
-    box-shadow var(--dur-300) var(--ease-default);
   position: relative;
+  inline-size: 24px;
+  block-size: 24px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--interactive-primary);
+  cursor: pointer;
 }
 
-/* Tooltip */
+#cp12-dots.on-dark .dot {
+  color: var(--text-inverse-accent);
+}
+
+#cp12-dots .dot::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid currentcolor;
+  border-radius: 50%;
+}
+
+#cp12-dots .dot:hover::before,
+#cp12-dots .dot[aria-current="true"]::before {
+  background: currentcolor;
+}
+
+/* Name shown on hover and keyboard focus */
 #cp12-dots .dot::after {
   content: attr(data-label);
   position: absolute;
-  right: calc(100% + 0.75rem);
+  right: 100%;
   top: 50%;
   transform: translateY(-50%);
-  background: var(--surface-progress-tooltip);
-  color: var(--surface-base);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
   padding: var(--sp-1) var(--sp-3);
-  border-radius: 4px;
+  border-radius: var(--radius-2);
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+  font-family: var(--typography-sans);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-loose);
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--dur-200) var(--ease-default) var(--dur-100);
 }
 
 #cp12-dots .dot:hover::after,
@@ -60,43 +70,8 @@
   opacity: 1;
 }
 
-#cp12-dots .dot:hover,
-#cp12-dots .dot:focus-visible {
-  background: var(--interactive-accent);
-  transform: scale(1.25);
-  outline: none;
-}
-
-#cp12-dots .dot[aria-current="true"] {
-  background: var(--interactive-accent);
-  transform: scale(1.35);
-  box-shadow: var(--shadow-accent-ring);
-}
-
-/* Dark sections — dots switch to lighter colour */
-#cp12-dots.on-dark .dot {
-  background: var(--surface-progress-dot-dark);
-}
-
-/* On cream sections */
-#cp12-dots.on-light .dot {
-  background: var(--surface-progress-dot-light);
-}
-
-#cp12-dots.on-dark .dot:hover,
-#cp12-dots.on-dark .dot:focus-visible,
-#cp12-dots.on-dark .dot[aria-current="true"] {
-  background: var(--interactive-accent);
-}
-
-#cp12-dots.on-light .dot:hover,
-#cp12-dots.on-light .dot:focus-visible,
-#cp12-dots.on-light .dot[aria-current="true"] {
-  background: var(--surface-brand);
-}
-
-/* Hide on mobile */
-@media (width <= 900px) {
+/* Below this width the dots would sit on top of the content */
+@media (width <= 1320px) {
   #cp12-dots {
     display: none;
   }

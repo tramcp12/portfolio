@@ -1,388 +1,108 @@
-/* ── 12. About section ────────────────────────────────────────
+/* ── 12. About section + house rules ─────────────────────────
  * src/features/about/about.css
  * ──────────────────────────────────────────────────────────── */
 
-#cp12-wrap .sect-about {
-  background: var(--surface-elevated);
-}
-
 #cp12-wrap .about-section {
-  padding: var(--sp-9) var(--sp-7) var(--sp-10); /* top trimmed to land cleanly after travel gradient */
   display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: var(--sp-10);
-  max-width: 1200px;
+  grid-template-columns: 1fr 1.15fr;
+  gap: var(--sp-6) var(--sp-9);
+  max-width: calc(var(--container-default) + var(--page-gutter) * 2);
   margin: 0 auto;
-  align-items: center;
+  padding: var(--section-space) var(--page-gutter);
 }
 
-#cp12-wrap .about-visual {
-  position: relative;
-  height: 650px;
+#cp12-wrap .about-photo {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-2);
+  background-position: center;
+  background-size: cover;
 }
 
-#cp12-wrap .about-img-main {
-  position: absolute;
-  width: 75%;
-  height: 80%;
-  top: 0;
-  left: 0;
-  background: linear-gradient(
-    135deg,
-    var(--surface-brand-light),
-    var(--surface-brand-mid) 40%,
-    var(--surface-brand)
-  );
-  overflow: hidden;
-}
-
-#cp12-wrap .about-img-accent {
-  position: absolute;
-  width: 50%;
-  height: 50%;
-  bottom: 0;
-  right: 0;
-  background: var(--surface-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  padding: var(--sp-6);
-}
-
-#cp12-wrap .about-img-accent .big-num {
-  font-family: var(--typography-serif);
-  font-size: var(--fs-display);
-  color: var(--surface-elevated);
-  display: block;
-  line-height: 1;
-  font-weight: 600;
-}
-
-#cp12-wrap .about-img-accent .big-label {
+#cp12-wrap .about-visual figcaption {
+  margin-top: var(--sp-2);
+  color: var(--text-muted);
   font-size: var(--fs-micro);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-inverse-soft);
-  margin-top: var(--sp-1);
 }
 
-/* section heading — private variant of the .section-heading pattern.
- * Differs from shared: size 3rem (vs 3.8rem), line-height 1.15 (vs 1.05).
- * Future: add class="about-heading section-heading" to HTML and reduce this to overrides. */
-#cp12-wrap .about-heading {
-  font-family: var(--typography-serif);
-  font-size: var(--fs-h1);
-  font-weight: 300;
-  color: var(--surface-brand);
-  line-height: 1.15;
-  margin-bottom: var(--sp-5);
-}
-
-#cp12-wrap .about-heading em {
-  font-style: italic;
-  color: var(--surface-accent);
-}
-
-#cp12-wrap .about-text {
-  font-size: var(--fs-body);
-  line-height: 1.9;
-  color: var(--text-secondary);
-  opacity: 0.8;
-  margin-bottom: var(--sp-4);
+#cp12-wrap .about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  max-width: 62ch;
 }
 
 #cp12-wrap .perks {
-  margin: var(--sp-6) 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-}
-
-#cp12-wrap .perk {
-  display: flex;
-  gap: var(--sp-4);
-  align-items: flex-start;
-}
-
-#cp12-wrap .perk-icon {
-  width: 36px;
-  height: 36px;
-  background: var(--surface-brand);
-  color: var(--interactive-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-body);
-  flex-shrink: 0;
-}
-
-#cp12-wrap .perk-text strong {
-  display: block;
-  font-size: var(--fs-caption);
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  color: var(--surface-brand);
-  margin-bottom: var(--sp-1);
-}
-
-#cp12-wrap .perk-text p {
-  font-size: var(--fs-caption);
-  line-height: 1.5;
-  opacity: 0.7;
-}
-
-#cp12-wrap .checkin-strip {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-1);
-  font-size: var(--fs-caption);
-  color: var(--text-subtle);
-  background: var(--surface-base);
-  border-left: 3px solid var(--interactive-accent);
-  padding: var(--sp-2) var(--sp-3);
-  margin: var(--sp-2) 0 var(--sp-5);
-  flex-wrap: wrap;
-}
-
-#cp12-wrap .checkin-strip strong {
-  color: var(--surface-brand);
-  font-weight: 500;
-}
-
-#cp12-wrap .strip-divider {
-  color: var(--surface-muted);
-  margin: 0 calc(var(--sp-1) / 2);
-}
-
-#cp12-wrap .about-content > .btn-primary {
-  margin-top: 0;
-}
-
-/* ── Pull Quote ────────────────────────────────────────────── */
-
-#cp12-wrap .about-pullquote {
-  background: var(--surface-inverse);
-  color: var(--surface-inverse-text);
-  padding: var(--sp-10) var(--sp-7);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-#cp12-wrap .about-pullquote blockquote {
-  font-family: var(--typography-serif);
-  font-size: var(--fs-h2);
-  font-weight: 300;
-  line-height: 1.3;
-  max-width: 900px;
-  width: 100%;
-  margin: 0 0 var(--sp-6);
-  position: relative;
-  border-left: 4px solid var(--interactive-accent);
-  padding-left: var(--sp-6);
-  color: var(--text-inverse);
-}
-
-#cp12-wrap .about-pullquote cite {
-  display: block;
-  font-size: var(--fs-caption);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--interactive-accent);
-  font-style: normal;
-  max-width: 900px;
-  width: 100%;
-  padding-left: var(--sp-7); /* visual alignment with text inside blockquote */
-}
-
-/* ── About section animation signatures ───────────────────── */
-
-#cp12-wrap .sect-about .about-visual {
-  opacity: 0;
-}
-
-#cp12-wrap .sect-about.animated .about-visual {
-  animation: cp12SlideLeft var(--dur-850) var(--ease-out-quart) var(--dur-100) forwards;
-}
-
-#cp12-wrap .sect-about .about-content {
-  opacity: 0;
-}
-
-#cp12-wrap .sect-about.animated .about-content {
-  animation: cp12SlideRight var(--dur-850) var(--ease-out-quart) var(--dur-200) forwards;
-}
-
-/* ── About responsive rules ──────────────────────────────── */
-
-@media (width <= 900px) {
-  #cp12-wrap .about-section {
-    grid-template-columns: 1fr;
-
-    /* Reduce the very large 6rem gap — it's only needed for side-by-side layout */
-    gap: var(--sp-8);
-  }
-}
-
-@media (width <= 768px) {
-  #cp12-wrap .about-section {
-    padding: var(--sp-8) var(--sp-6);
-    gap: var(--sp-7);
-  }
-
-  /* Scale down heading to match other sections at tablet */
-  #cp12-wrap .about-heading {
-    font-size: var(--fs-h2);
-  }
-
-  #cp12-wrap .about-pullquote {
-    padding: var(--sp-9) var(--sp-6);
-  }
-  
-  #cp12-wrap .about-pullquote blockquote {
-    font-size: var(--fs-h3);
-  }
-}
-
-@media (width <= 480px) {
-  #cp12-wrap .about-section {
-    padding: var(--sp-8) var(--sp-5);
-  }
-
-  /* Constrain about-visual height so absolutely-positioned children stay in-bounds */
-  #cp12-wrap .about-visual {
-    height: 320px;
-  }
-
-  #cp12-wrap .about-heading {
-    font-size: var(--fs-h3);
-  }
-
-  #cp12-wrap .about-pullquote {
-    padding: var(--sp-8) var(--sp-5);
-  }
-
-  #cp12-wrap .about-pullquote blockquote {
-    font-size: var(--fs-h4);
-    padding-left: var(--sp-5);
-  }
-
-  #cp12-wrap .about-pullquote cite {
-    padding-left: var(--sp-6);
-  }
-
-  /* Perk icon size reduced to save space */
-  #cp12-wrap .perk-icon {
-    width: 32px;
-    height: 32px;
-    font-size: var(--fs-caption);
-  }
-}
-
-@media (width <= 430px) {
-  /* About visual: constrain so absolute children are clipped, not overflowing */
-  #cp12-wrap .about-visual {
-    height: 280px;
-  }
-
-  #cp12-wrap .about-heading {
-    font-size: var(--fs-h3);
-  }
-}
-
-/* ── Rules section (inside About) ────────────────────────── */
-
-#cp12-wrap .rules-section {
-  padding: var(--sp-8) var(--sp-7) var(--sp-10);
-  max-width: 1200px;
-  margin: 0 auto;
-  border-top: 1px solid var(--border-subtle);
-}
-
-#cp12-wrap .rules-heading {
-  font-family: var(--typography-serif);
-  font-size: var(--fs-h2);
-  font-weight: 300;
-  color: var(--surface-brand);
-  line-height: 1.15;
-  margin-bottom: var(--sp-8);
-  text-align: center;
-}
-
-#cp12-wrap .rules-heading em {
-  font-style: italic;
-  color: var(--surface-accent);
-}
-
-#cp12-wrap .rules-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--sp-6);
-}
-
-#cp12-wrap .rule-card {
-  background: var(--surface-base);
-  padding: var(--sp-6);
-  border: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
   gap: var(--sp-4);
-  transition: transform var(--dur-300) ease;
+  margin: var(--sp-2) 0;
 }
 
-#cp12-wrap .rule-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-hover);
-}
-
-#cp12-wrap .rule-icon {
-  width: 48px;
-  height: 48px;
-  background: var(--surface-elevated);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-h4);
-  border-radius: 50%;
-  color: var(--interactive-accent);
-}
-
-#cp12-wrap .rule-card h4 {
-  font-size: var(--fs-lead);
-  font-weight: 500;
-  color: var(--surface-brand);
-}
-
-#cp12-wrap .rule-card p {
-  font-size: var(--fs-caption);
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-
-#cp12-wrap .rule-card p strong {
+#cp12-wrap .perks dt {
   color: var(--text-primary);
   font-weight: 600;
 }
 
-@media (width <= 768px) {
-  #cp12-wrap .rules-section {
-    padding: var(--sp-8) var(--sp-6) var(--sp-9);
+#cp12-wrap .about-quote {
+  margin-top: var(--sp-5);
+}
+
+#cp12-wrap .about-quote blockquote {
+  color: var(--text-accent);
+  font-family: var(--typography-serif);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+#cp12-wrap .about-quote figcaption {
+  margin-top: var(--sp-2);
+}
+
+/* ── House rules ── */
+
+#cp12-wrap .rules-section {
+  padding: var(--section-space) var(--page-gutter);
+  background: var(--surface-base);
+}
+
+#cp12-wrap .rules-inner {
+  max-width: var(--container-default);
+  margin: 0 auto;
+}
+
+#cp12-wrap .rules-list {
+  columns: 2;
+  column-gap: var(--sp-8);
+  margin-top: var(--sp-6);
+}
+
+#cp12-wrap .rule {
+  break-inside: avoid;
+  padding-bottom: var(--sp-5);
+}
+
+#cp12-wrap .rule dt {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+#cp12-wrap .rule strong {
+  font-weight: 600;
+}
+
+@media (width <= 900px) {
+  #cp12-wrap .about-section {
+    grid-template-columns: 1fr;
   }
-  
-  #cp12-wrap .rules-heading {
-    font-size: var(--fs-h3);
-    margin-bottom: var(--sp-6);
+
+  #cp12-wrap .about-photo {
+    aspect-ratio: 1;
   }
 }
 
-@media (width <= 480px) {
-  #cp12-wrap .rules-section {
-    padding: var(--sp-8) var(--sp-5);
-  }
-  
-  #cp12-wrap .rules-grid {
-    grid-template-columns: 1fr;
+@media (width <= 640px) {
+  #cp12-wrap .rules-list {
+    columns: 1;
   }
 }

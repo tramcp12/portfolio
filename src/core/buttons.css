@@ -1,96 +1,66 @@
 /* -- Buttons ------------------------------------------------------
  * src/core/buttons.css
- * Shared button primitives and legacy-compatible variants.
+ * .btn-primary on light surfaces, .btn-gold on the dark one,
+ * .btn-outline for the quieter choice.
  * ---------------------------------------------------------------- */
 
-#cp12-wrap .btn,
 #cp12-wrap .btn-primary,
 #cp12-wrap .btn-gold,
-#cp12-wrap .btn-outline,
-#cp12-wrap .btn-ghost,
-#cp12-wrap .btn-link {
+#cp12-wrap .btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-block-size: 44px;
-  padding: var(--sp-4) var(--sp-6);
+  min-block-size: 48px;
+  padding: var(--sp-3) var(--sp-5);
   border: 1px solid transparent;
-  border-radius: var(--radius-3);
-  font-size: var(--fs-caption);
+  border-radius: var(--radius-2);
+  font-size: var(--fs-body);
   line-height: var(--lh-loose);
-  letter-spacing: var(--ls-wide);
-  text-transform: uppercase;
   font-weight: 500;
-  text-decoration: none;
+  text-align: center;
   cursor: pointer;
   transition:
-    background-color var(--dur-2) var(--ease-in-out-quad),
-    border-color var(--dur-2) var(--ease-in-out-quad),
-    box-shadow var(--dur-2) var(--ease-in-out-quad),
-    color var(--dur-2) var(--ease-in-out-quad),
-    transform var(--dur-2) var(--ease-out-quart);
+    background-color var(--dur-200) var(--ease-default),
+    border-color var(--dur-200) var(--ease-default),
+    color var(--dur-200) var(--ease-default);
 }
 
-#cp12-wrap .btn:focus-visible,
-#cp12-wrap .btn-primary:focus-visible,
-#cp12-wrap .btn-gold:focus-visible,
-#cp12-wrap .btn-outline:focus-visible,
-#cp12-wrap .btn-ghost:focus-visible,
-#cp12-wrap .btn-link:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
+#cp12-wrap .btn-primary {
+  background: var(--interactive-primary);
+  color: var(--surface-elevated);
 }
 
-#cp12-wrap .btn,
-#cp12-wrap .btn-primary,
+#cp12-wrap .btn-primary:hover {
+  background: var(--interactive-primary-hover);
+}
+
 #cp12-wrap .btn-gold {
-  background: var(--interactive-accent);
+  background: var(--text-inverse-accent);
   color: var(--text-primary);
 }
 
-#cp12-wrap .btn:hover,
-#cp12-wrap .btn-primary:hover,
 #cp12-wrap .btn-gold:hover {
-  background: var(--interactive-primary-hover);
-  color: var(--text-inverse);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-2);
+  background: var(--surface-elevated);
 }
 
 #cp12-wrap .btn-outline {
-  border-color: var(--mist-50);
-  color: var(--mist);
-}
-
-#cp12-wrap .btn-outline:hover {
-  border-color: var(--mist);
-  color: var(--warm-white);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-2);
-}
-
-#cp12-wrap .btn-ghost {
-  border-color: var(--gold-40);
-  color: var(--text-accent);
-}
-
-#cp12-wrap .btn-ghost:hover {
-  border-color: var(--interactive-accent);
-  background: var(--gold-10);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-2);
-}
-
-#cp12-wrap .btn-link {
-  min-block-size: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-0);
-  background: transparent;
+  border-color: var(--interactive-primary);
   color: var(--interactive-primary);
 }
 
-#cp12-wrap .btn-link:hover {
-  color: var(--interactive-primary-hover);
-  transform: translateY(-1px);
+#cp12-wrap .btn-outline:hover {
+  background: var(--interactive-primary);
+  color: var(--surface-elevated);
+}
+
+/* Second choice on the dark surface */
+#cp12-wrap .btn-gold--quiet {
+  border-color: var(--text-inverse-accent);
+  background: transparent;
+  color: var(--text-inverse-accent);
+}
+
+#cp12-wrap .btn-gold--quiet:hover {
+  background: var(--text-inverse-accent);
+  color: var(--text-primary);
 }

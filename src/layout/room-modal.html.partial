@@ -29,10 +29,10 @@
 
           <div class="room-modal-content">
             <h3 id="cp12-room-modal-title" class="room-modal-name"></h3>
-            <p class="room-modal-price"></p>
-            <div class="room-modal-meta"></div>
+            <dl class="room-modal-price room-prices"></dl>
+            <p class="room-modal-meta"></p>
             <p class="room-modal-desc"></p>
-            <div class="room-modal-amenities"></div>
+            <ul class="room-modal-amenities"></ul>
             <a href="#book" class="room-modal-book-btn btn-primary"></a>
           </div>
         </div>

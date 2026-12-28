@@ -3,157 +3,59 @@
  * ──────────────────────────────────────────────────────────── */
 
 #cp12-wrap .testimonials-section {
-  background: var(--surface-elevated);
-  padding: var(--sp-9) var(--sp-6) var(--sp-9);
+  padding: var(--section-space) var(--page-gutter);
+  background: var(--surface-muted);
 }
 
 #cp12-wrap .testimonials-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: var(--sp-6) var(--sp-8);
   max-width: var(--container-default);
   margin: 0 auto;
 }
 
-#cp12-wrap .testimonials-grid {
-  display: flex;
-  flex-direction: column;
+#cp12-wrap .testimonials-intro .text-link {
+  margin-top: var(--sp-3);
+}
+
+#cp12-wrap .testimonials-list {
+  display: grid;
   gap: var(--sp-7);
-  margin: var(--sp-8) 0 var(--sp-7);
 }
 
-/* ── Card ── */
-#cp12-wrap .testimonial-card {
-  background: var(--surface-base);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-2);
-  padding: var(--sp-5) var(--sp-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-  max-width: 720px;
-  width: 100%;
-}
-
-#cp12-wrap .testimonial-card:nth-child(even) {
-  align-self: flex-end;
-}
-
-/* ── Header row: avatar · meta · maps icon ── */
-#cp12-wrap .testimonial-header {
-  display: flex;
-  align-items: flex-start;
+#cp12-wrap .testimonial-text {
+  display: grid;
   gap: var(--sp-3);
-}
-
-#cp12-wrap .testimonial-card:nth-child(even) .testimonial-header {
-  flex-direction: row-reverse;
-  text-align: right;
-}
-
-#cp12-wrap .testimonial-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-pill);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--typography-serif);
-  font-size: var(--fs-lead);
-  font-weight: 600;
-  color: var(--surface-elevated);
-  flex-shrink: 0;
-}
-
-#cp12-wrap .testimonial-avatar-pine {
-  background: var(--surface-brand);
-}
-
-#cp12-wrap .testimonial-avatar-terracotta {
-  background: var(--surface-accent);
-}
-
-#cp12-wrap .testimonial-avatar-gold {
-  background: var(--interactive-accent);
-  color: var(--text-inverse);
-}
-
-#cp12-wrap .testimonial-meta {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--sp-1) / 2);
-}
-
-#cp12-wrap .testimonial-name {
-  font-size: var(--fs-body);
-  font-weight: 600;
+  max-width: 62ch;
   color: var(--text-primary);
-  line-height: var(--lh-snug);
+  font-size: 1.125rem;
 }
 
-#cp12-wrap .testimonial-badge {
-  font-size: var(--fs-caption);
-  color: var(--text-secondary);
-  line-height: var(--lh-snug);
+/* The first review is the fullest one, so it leads */
+#cp12-wrap .testimonial-card:first-child .testimonial-text {
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  line-height: 1.55;
+}
+
+#cp12-wrap .testimonial-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-4);
+  margin-top: var(--sp-3);
+}
+
+#cp12-wrap .testimonial-by strong {
+  color: var(--text-primary);
+  font-weight: 600;
 }
 
 #cp12-wrap .testimonial-stars {
   color: var(--text-accent);
-  font-size: var(--fs-caption);
-  letter-spacing: var(--ls-wide);
-  line-height: var(--lh-tight);
-  margin-top: var(--sp-1);
 }
 
-#cp12-wrap .testimonial-maps-icon {
-  color: var(--text-muted);
-  flex-shrink: 0;
-  margin-top: calc(var(--sp-1) / 2);
-}
-
-/* ── Review text ── */
-#cp12-wrap .testimonial-text {
-  margin: 0;
-  padding: 0;
-  border: none;
-}
-
-#cp12-wrap .testimonial-text p {
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-#cp12-wrap .testimonial-text p + p {
-  margin-top: var(--sp-3);
-}
-
-/* ── CTA ── */
-#cp12-wrap .testimonials-cta {
-  text-align: center;
-  margin-top: var(--sp-5);
-}
-
-/* ── Responsive ── */
-@media (width <= 768px) {
-  #cp12-wrap .testimonials-section {
-    padding: var(--sp-8) var(--sp-4) var(--sp-9);
-  }
-
-  #cp12-wrap .testimonials-grid {
-    gap: var(--sp-5);
-  }
-  
-  #cp12-wrap .testimonial-card {
-    padding: var(--sp-4) var(--sp-4);
+@media (width <= 900px) {
+  #cp12-wrap .testimonials-inner {
+    grid-template-columns: 1fr;
   }
 }
-
-/* ── Section animation signature ── */
-#cp12-wrap .sect-testimonials .testimonial-card { opacity: 0; }
-
-#cp12-wrap .sect-testimonials.animated .testimonial-card {
-  animation: cp12fu var(--dur-600) var(--ease-default) both;
-}
-#cp12-wrap .sect-testimonials.animated .testimonial-card:nth-child(1) { animation-delay: var(--dur-100); }
-#cp12-wrap .sect-testimonials.animated .testimonial-card:nth-child(2) { animation-delay: var(--dur-250); }
-#cp12-wrap .sect-testimonials.animated .testimonial-card:nth-child(n+3) { animation-delay: var(--dur-400); }

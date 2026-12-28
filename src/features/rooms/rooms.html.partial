@@ -1,26 +1,30 @@
 
         <!-- Rooms -->
         <section
-          class="rooms-section sect-rooms"
+          class="rooms-section"
           id="rooms"
           aria-labelledby="roomsHeading"
           data-section="rooms"
         >
-          <div class="rooms-header">
-            <div>
-              <div class="section-label section-label--left" data-i18n="rooms.label">Our Spaces</div>
+          <div class="rooms-inner">
+            <header class="rooms-header">
               <h2 class="section-heading" id="roomsHeading" data-i18n-html="rooms.heading">
-                A room for every<br><em>kind of traveler.</em>
+                Choose your room
               </h2>
-            </div>
-            <p class="rooms-intro" data-i18n="rooms.intro">
-              From intimate private rooms to our social dormitory — each space
-              at Trạm CP12 is designed with intention. Natural materials, local
-              craft, and exactly the kind of light that makes you want to stay
-              another night.
-            </p>
-          </div>
+              <div class="rooms-terms">
+                <p data-i18n="rooms.intro">
+                  Every room has WiFi and basic furniture. The kitchen, BBQ area and parking are shared, and a 7-seat car fits.
+                </p>
+                <p data-i18n="rooms.priceTerms">
+                  Prices are per night. 10% off when you book 3 days or more. No surcharge at full occupancy.
+                </p>
+                <p data-i18n="rooms.times">
+                  Check-in from 14:00, check-out before 12:00.
+                </p>
+              </div>
+            </header>
 
-          <!-- Rendered at runtime from #rooms-data JSON by cp12.js IIFE 1 -->
-          <div id="rooms-grid" class="rooms-grid rooms-grid--featured"></div>
+            <!-- Rendered at runtime from #rooms-data JSON by cp12.js IIFE 1 -->
+            <div id="rooms-grid" class="rooms-groups"></div>
+          </div>
         </section>

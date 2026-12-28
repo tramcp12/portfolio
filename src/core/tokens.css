@@ -8,11 +8,11 @@
   /* Greens */
   --cream: #f4ecd8;
   --warm-white: #fcf8ed;
-  --pine: #4a543f;
+  --pine: #5b6425;
   --pine-light: #6e7354;
-  --pine-dark: #313620;
+  --pine-dark: #31371a;
   --pine-mid: #8c926c;
-  --mist: #d6d2b8;
+  --mist: #e4e6d2;
 
   /* Earths */
   --earth: #8b6347;
@@ -24,7 +24,7 @@
   --charcoal-deep: #1a1a17;
   --slate: #4a5568;
   --slate-light: #718096;
-  --text-warm: #3d3530;
+  --text-warm: #46413a;
 
   /* Blues */
   --slate-blue: #2d4a7a;
@@ -59,12 +59,12 @@
 
   --pine-dark-7:  rgba(26, 48, 40, 0.07);
   --pine-dark-80: rgba(26, 48, 40, 0.8);
-  --pine-dark-85: rgba(26, 48, 40, 0.85);
-  --pine-dark-88: rgba(26, 48, 40, 0.88);
-  --pine-dark-90: rgba(26, 48, 40, 0.9);
+  --pine-dark-85: rgba(33, 37, 18, 0.85);
+  --pine-dark-88: rgba(33, 37, 18, 0.88);
+  --pine-dark-90: rgba(33, 37, 18, 0.9);
   --pine-dark-92: rgba(26, 48, 40, 0.92);
-  --pine-dark-94: rgba(26, 48, 40, 0.94);
-  --pine-dark-solid: rgb(26, 48, 40);
+  --pine-dark-94: rgba(33, 37, 18, 0.94);
+  --pine-dark-solid: rgb(33, 37, 18);
 
   /* Pine base shade — #2d4a3e theme-color, distinct from --pine and --pine-dark */
   --pine-base-8:  rgba(45, 74, 62, 0.08);
@@ -125,9 +125,12 @@
    * border-*, interactive-*) not raw palette tokens (INV-18).
    * ============================================================ */
 
+  /* Section headings */
+  --fs-section: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
+
   /* Typography scale — modular 1.25 (Major Third) */
-  --fs-micro: 0.65rem;
-  --fs-caption: 0.8rem;
+  --fs-micro: 0.875rem;
+  --fs-caption: 0.9375rem;
   --fs-body: 1rem;
   --fs-lead: 1.25rem;
   --fs-h4: 1.5rem;
@@ -135,14 +138,14 @@
   --fs-h2: 2.45rem;
   --fs-h1: 3.05rem;
   --fs-display: 4.8rem;
-  --fs-display-fluid: clamp(2.2rem, 5vw + 1rem, 4.8rem);
+  --fs-display-fluid: clamp(2.5rem, 1.55rem + 4.1vw, 5rem);
 
   /* Numeric data display — used with .num class */
   --fs-data-sm: 1.4rem;
   --fs-data-lg: 2.6rem;
 
   /* Line-height ladder */
-  --lh-tight: 0.95;
+  --lh-tight: 1.08;
   --lh-snug: 1.15;
   --lh-body: 1.65;
   --lh-loose: 1.35;
@@ -183,19 +186,26 @@
   /* Semantic text */
   --text-primary: var(--charcoal);
   --text-secondary: var(--text-warm);
-  --text-muted: rgba(45, 74, 62, 0.6);
+  --text-muted: #5f5a4c;
   --text-inverse: var(--cream);
-  --text-accent: var(--gold);
+  --text-accent: var(--pine);
 
   /* Semantic borders */
-  --border-subtle: rgba(45, 74, 62, 0.12);
-  --border-default: rgba(45, 74, 62, 0.2);
+  --border-subtle: rgba(49, 55, 26, 0.16);
+  --border-default: rgba(49, 55, 26, 0.32);
   --border-strong: var(--pine);
 
   /* Semantic interactive */
   --interactive-primary: var(--pine);
   --interactive-primary-hover: var(--pine-dark);
   --interactive-accent: var(--gold);
+
+  /* Text and controls on the one dark surface (booking + footer) */
+  --text-inverse-accent: #d8c987;
+  --border-inverse: rgba(244, 236, 216, 0.24);
+
+  /* Light veil that keeps the hero title readable against the sky */
+  --surface-photo-veil: rgba(255, 255, 255, 0.42);
 
   /* Semantic bridge aliases for feature/layout migration */
   --surface-muted: var(--mist);
@@ -318,11 +328,19 @@
   --radius-3: 8px;
   --radius-pill: 999px;
 
+  /* Page rhythm — shared by every section */
+  --page-gutter: clamp(16px, 4vw, 48px);
+  --section-space: clamp(64px, 8vw, 112px);
+
+  /* Fixed navigation bar */
+  --nav-height: 72px;
+
   /* Container widths */
   --container-narrow: 720px;
   --container-default: 1200px;
 
-  /* Focus ring */
-  --focus-ring: 2px solid var(--gold);
+  /* Focus ring — dark surfaces override --focus-color */
+  --focus-color: var(--pine);
+  --focus-ring: 2px solid var(--focus-color);
   --focus-ring-offset: 2px;
 }

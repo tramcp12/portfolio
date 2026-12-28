@@ -40,6 +40,12 @@
       if (strings[akey] !== undefined) ariaEls[k].setAttribute("aria-label", strings[akey]);
     }
 
+    /* Section dots: the hover label is CSS content read from data-label */
+    document.querySelectorAll("#cp12-dots .dot").forEach(function (dot) {
+      const label = strings["nav.dot." + dot.dataset.target + ".label"];
+      if (label) dot.dataset.label = label;
+    });
+
     /* Update <html lang="…"> */
     document.documentElement.lang = lang;
 
@@ -104,6 +110,14 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  };
+
+  /* ── Shared price formatter — "585K" in rooms.json becomes
+   * "585.000đ" in Vietnamese and "585,000 VND" in English ── */
+  window.cp12FormatPrice = function (price, lang) {
+    const thousands = parseInt(price, 10);
+    if (!Number.isFinite(thousands)) return String(price);
+    return lang === "vi" ? thousands + ".000đ" : thousands + ",000 VND";
   };
 
   /* ── Shared i18n string accessor — exposed for IIFEs 1, 2, 7 ──

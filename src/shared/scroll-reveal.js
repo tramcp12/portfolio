@@ -156,38 +156,13 @@
       });
     }
 
-    /* ── Per-section animation signatures ── */
-    const sections = Array.from(document.querySelectorAll("[data-section]"));
-    if ("IntersectionObserver" in window) {
-      const sio = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (en) {
-            if (
-              en.isIntersecting &&
-              !en.target.classList.contains("animated")
-            ) {
-              en.target.classList.add("animated");
-              sio.unobserve(en.target);
-            }
-          });
-        },
-        { threshold: 0, rootMargin: "-10% 0px" },
-      );
-      sections.forEach(function (s) {
-        sio.observe(s);
-      });
-    } else {
-      sections.forEach(function (s) {
-        s.classList.add("animated");
-      });
-    }
-
     /* ── Section progress dots ── */
     const dotsNav = document.getElementById("cp12-dots");
     const dots = dotsNav
       ? Array.from(dotsNav.querySelectorAll(".dot"))
       : [];
-    const darkSects = { home: 1, explore: 1, book: 1 };
+    const sections = Array.from(document.querySelectorAll("[data-section]"));
+    const darkSects = { book: 1 };
 
     let cachedNav = null;
     function getNav() {
@@ -224,12 +199,6 @@
       });
       if (dotsNav) {
         dotsNav.classList.toggle("on-dark", !!darkSects[current.id]);
-        dotsNav.classList.toggle("on-light", !darkSects[current.id]);
-      }
-      /* ── Section-aware nav colorway ── */
-      const navEl = getNav();
-      if (navEl) {
-        navEl.classList.toggle("nav-over-dark", !!darkSects[current.id]);
       }
     }
 
@@ -290,20 +259,13 @@
       }
     });
 
-    /* ── Nav transparency + scroll state updates ── */
+    /* ── Nav scroll state ── */
     let nav = getNav();
     function updateNav() {
       nav = nav || getNav();
       if (!nav) return;
       const y = window.pageYOffset;
-      nav.classList.toggle("scrolled", y > 60);
-      nav.classList.toggle("scrolled-deep", y > 80);
-      /* When returning to the top (not scrolled), we are definitively on
-         the hero section which is always dark — force nav-over-dark on so
-         the dark-pine gradient colorway is immediately correct.           */
-      if (y <= 60) {
-        nav.classList.add("nav-over-dark");
-      }
+      nav.classList.toggle("scrolled", y > 8);
     }
 
     let rafPending = false;

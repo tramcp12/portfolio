@@ -36,6 +36,7 @@
   max-height: 90vh;
   width: 100%;
   background: var(--surface-elevated);
+  border-radius: var(--radius-2);
   overflow: hidden;
   position: relative;
   animation: room-modal-in var(--dur-320) var(--ease-out-quart) both;
@@ -43,13 +44,11 @@
 
 @keyframes room-modal-in {
   from {
-    opacity: 0;
-    transform: scale(0.96);
+    transform: translateY(16px);
   }
 
   to {
-    opacity: 1;
-    transform: scale(1);
+    transform: none;
   }
 }
 
@@ -59,32 +58,32 @@
   transition: opacity var(--dur-3) var(--ease-in-out-quad);
 }
 
-/* ── Gallery column (left 55%) ── */
+/* ── Gallery column (left) ── */
 
 #cp12-wrap .room-modal-gallery {
   display: flex;
   flex-direction: column;
+  --focus-color: var(--text-inverse-accent);
+
   background: var(--surface-inverse);
   overflow: hidden;
 }
 
 #cp12-wrap .room-modal-main-img {
   flex: 1;
-  background-size: cover;
-  background-position: center;
-  background-color: var(--surface-inverse);
   min-height: 480px;
-  transition: background-image var(--dur-3) var(--ease-in-out-quad);
+  background-color: var(--surface-inverse);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain; /* half the photos are portrait: show them whole */
 }
 
 #cp12-wrap .room-modal-caption {
-  font-size: var(--fs-micro);
-  color: var(--text-inverse);
-  padding: var(--sp-2) var(--sp-5);
   min-height: 28px;
-  letter-spacing: 0.04em;
+  padding: var(--sp-3) var(--sp-5) 0;
+  color: var(--text-inverse);
+  font-size: var(--fs-micro);
   line-height: var(--lh-loose);
-  opacity: 0.72;
 }
 
 #cp12-wrap .room-modal-photo-nav {
@@ -92,13 +91,13 @@
   align-items: center;
   gap: var(--sp-4);
   padding: var(--sp-3) var(--sp-5);
-  background: var(--surface-modal-chrome);
+  background: var(--surface-inverse);
 }
 
 #cp12-wrap .room-modal-prev,
 #cp12-wrap .room-modal-next {
   background: transparent;
-  border: 1px solid var(--border-accent-soft);
+  border: 1px solid var(--border-inverse);
   color: var(--surface-elevated);
   width: 44px;
   height: 44px;
@@ -119,26 +118,24 @@
 #cp12-wrap .room-modal-prev.btn-active,
 #cp12-wrap .room-modal-next.btn-active {
   background: var(--surface-modal-control-hover);
-  border-color: var(--interactive-accent);
+  border-color: var(--text-inverse-accent);
 }
 
 #cp12-wrap .room-modal-counter {
   flex: 1;
   text-align: center;
   font-size: var(--fs-micro);
-  letter-spacing: var(--ls-wide);
   color: var(--text-inverse);
-  opacity: 0.72;
 }
 
 #cp12-wrap .room-modal-thumbs {
   display: flex;
   gap: var(--sp-1);
   padding: var(--sp-2) var(--sp-5) var(--sp-3);
-  background: var(--surface-modal-chrome);
+  background: var(--surface-inverse);
   overflow-x: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--border-accent-soft) transparent;
+  scrollbar-color: var(--border-inverse) transparent;
 }
 
 #cp12-wrap .room-modal-thumb {
@@ -157,12 +154,12 @@
 
 #cp12-wrap .room-modal-thumb.active,
 #cp12-wrap .room-modal-thumb:hover {
-  border-color: var(--interactive-accent);
+  border-color: var(--text-inverse-accent);
   opacity: 1;
   transform: scale(1.06);
 }
 
-/* ── Content column (right 45%) ── */
+/* ── Content column (right) ── */
 
 #cp12-wrap .room-modal-content {
   padding: var(--sp-7) var(--sp-6);
@@ -173,86 +170,43 @@
 }
 
 #cp12-wrap .room-modal-name {
+  padding-right: var(--sp-8); /* clears the close button */
   font-family: var(--typography-serif);
   font-size: var(--fs-h2);
-  font-weight: 300;
-  color: var(--surface-brand);
-  line-height: 1.15;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: var(--lh-snug);
 }
 
 #cp12-wrap .room-modal-price {
-  font-family: var(--typography-serif);
-  font-size: var(--fs-lead);
-  color: var(--surface-earth);
-  font-weight: 600;
+  margin: 0;
+  padding: 0;
 }
 
 #cp12-wrap .room-modal-meta {
-  display: flex;
-  gap: var(--sp-5);
-  flex-wrap: wrap;
-  font-size: var(--fs-caption);
-  color: var(--text-subtle);
-  letter-spacing: 0.06em;
+  color: var(--text-accent);
+  font-weight: 500;
 }
 
-#cp12-wrap .room-modal-meta span {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-1);
-}
 
 #cp12-wrap .room-modal-desc {
-  font-size: var(--fs-body);
-  line-height: 1.8;
-  color: var(--text-secondary);
-  opacity: 0.85;
-  flex: 1;
+  line-height: var(--lh-body);
 }
 
 #cp12-wrap .room-modal-amenities {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-1) var(--sp-5);
+  padding: 0;
+  list-style: none;
 }
 
-#cp12-wrap .room-modal-amenity-chip {
-  font-size: var(--fs-micro);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--surface-base);
-  color: var(--surface-brand);
-  border: 1px solid var(--border-subtle);
-}
 
 #cp12-wrap .room-modal-book-btn {
-  display: inline-block;
-  margin-top: auto;
   align-self: flex-start;
-  padding: var(--sp-4) var(--sp-7);
-  background: var(--surface-brand);
-  color: var(--surface-elevated);
-  font-size: var(--fs-caption);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-decoration: none;
-  font-weight: 500;
-  transition: background var(--dur-300) var(--ease-standard),
-              transform var(--dur-300) var(--ease-standard),
-              box-shadow var(--dur-300) var(--ease-standard);
 }
 
-#cp12-wrap .room-modal-book-btn:hover {
-  background: var(--surface-accent);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-modal-action);
-}
 
-#cp12-wrap .room-modal-book-btn:focus-visible {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 3px;
-}
 
 /* ── Close button ── */
 
@@ -279,62 +233,13 @@
 
 #cp12-wrap .room-modal-close:hover {
   background: var(--surface-modal-close-hover);
-  transform: rotate(90deg);
 }
 
 #cp12-wrap .room-modal-close:focus-visible {
-  outline: 2px solid var(--interactive-accent);
+  outline: 2px solid var(--text-inverse-accent);
   outline-offset: 2px;
 }
 
-
-/* ── Reduced-motion guard ── */
-
-@media (prefers-reduced-motion: reduce) {
-  #cp12-wrap .room-modal {
-    transition: none;
-  }
-
-  #cp12-wrap .room-modal-inner {
-    animation: none;
-  }
-
-  #cp12-wrap .room-modal-inner.room-modal-switching {
-    transition: none;
-  }
-
-  #cp12-wrap .room-modal-thumb {
-    transition: none;
-    transform: none;
-  }
-
-  #cp12-wrap .room-modal-thumb.active,
-  #cp12-wrap .room-modal-thumb:hover {
-    transform: none;
-  }
-
-  #cp12-wrap .room-modal-prev,
-  #cp12-wrap .room-modal-next {
-    transition: none;
-  }
-
-  #cp12-wrap .room-modal-close {
-    transition: none;
-  }
-
-  #cp12-wrap .room-modal-close:hover {
-    transform: none;
-  }
-
-  #cp12-wrap .room-modal-book-btn {
-    transition: none;
-  }
-
-  #cp12-wrap .room-modal-book-btn:hover {
-    transform: none;
-    box-shadow: none;
-  }
-}
 
 /* ── Mobile: single-column layout ── */
 
@@ -379,12 +284,6 @@
   #cp12-wrap .room-modal-content {
     padding: var(--sp-5);
     gap: var(--sp-3);
-  }
-
-  /* Caption becomes very tight — reduce font slightly */
-  #cp12-wrap .room-modal-caption {
-    font-size: var(--fs-micro);
-    padding: var(--sp-2) var(--sp-4);
   }
 
   /* Limit modal height so content is scrollable rather than compressed */

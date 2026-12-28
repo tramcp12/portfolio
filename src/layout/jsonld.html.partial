@@ -7,8 +7,8 @@
       "name": "Trạm CP12",
       "url": "https://tramcp12.github.io/portfolio/",
       "logo": "https://tramcp12.github.io/portfolio/favicon.svg",
-      "image": "https://tramcp12.github.io/portfolio/static/img/hero/hero-cover-1200.jpg",
-      "description": "Trạm CP12 — nhà nghỉ phong cách tại Đà Lạt, Việt Nam. Phòng riêng & dorm giá từ 180K/đêm. Điểm dừng lý tưởng cho runner, khách du lịch solo và người yêu thiên nhiên.",
+      "image": "https://tramcp12.github.io/portfolio/static/img/hero/view-1200.jpg",
+      "description": "Homestay nhìn ra núi ở Đà Lạt, Việt Nam. Bảy phòng riêng từ 450.000đ mỗi đêm, hợp với người chạy trail và khách đi một mình.",
       "telephone": "+84765679228",
       "email": "cp12tramdungchill@gmail.com",
       "address": {
@@ -23,7 +23,7 @@
         "latitude": "11.9404",
         "longitude": "108.4419"
       },
-      "priceRange": "₫180,000–₫850,000",
+      "priceRange": "₫450,000–₫950,000",
       "currenciesAccepted": "VND",
       "paymentAccepted": "Cash, Bank Transfer",
       "checkinTime": "14:00",

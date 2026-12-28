@@ -1,311 +1,117 @@
 /* ── 4. Navigation (desktop) ─────────────────────────────────
  * src/layout/nav.css
+ * One light bar at every scroll position.
  * ──────────────────────────────────────────────────────────── */
 
 #cp12-wrap .cp12-main-nav {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   z-index: var(--z-nav);
-  padding: var(--sp-5) var(--sp-7);
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  /* Base transparency, overridden by .nav-over-dark on load */
-  background: transparent;
-  backdrop-filter: none;
+  block-size: var(--nav-height);
+  padding: 0 max(var(--page-gutter), calc((100% - var(--container-default)) / 2));
+  background: var(--surface-elevated);
   border-bottom: 1px solid transparent;
-  transition:
-    background var(--dur-450) var(--ease-default),
-    backdrop-filter var(--dur-450) var(--ease-default),
-    border-color var(--dur-450) var(--ease-default),
-    box-shadow var(--dur-450) var(--ease-default);
+  transition: border-color var(--dur-200) var(--ease-default);
 }
 
-/* ── Nav element base styles ─────────────────────────────── */
+/* Toggled by scroll-reveal.js once the page has moved */
+#cp12-wrap .cp12-main-nav.scrolled {
+  border-color: var(--border-subtle);
+}
 
 #cp12-wrap .nav-logo {
   font-family: var(--typography-serif);
   font-size: var(--fs-h4);
   font-weight: 600;
-  color: var(--surface-base);
-  letter-spacing: 0.05em;
-  transition: color var(--dur-450) var(--ease-default);
-}
-
-#cp12-wrap .nav-logo span {
-  font-style: italic;
-  font-weight: 300;
-  color: var(--interactive-accent);
-  transition: color var(--dur-450) var(--ease-default);
+  line-height: 1;
+  color: var(--interactive-primary);
+  white-space: nowrap;
 }
 
 #cp12-wrap .nav-links {
   display: flex;
-  gap: var(--sp-7);
+  align-items: center;
+  gap: clamp(var(--sp-4), 2.4vw, var(--sp-6));
   list-style: none;
 }
 
 #cp12-wrap .nav-links a {
-  font-size: var(--fs-micro);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--surface-muted);
-  transition: color var(--dur-300) var(--ease-default);
-  position: relative;
-}
-
-/* Animated underline — grows from center on hover */
-#cp12-wrap .nav-links a::after {
-  content: "";
-  position: absolute;
-  bottom: -3px;
-  left: 50%;
-  width: 0;
-  height: 1px;
-  background: currentcolor;
-  transition: width var(--dur-300) var(--ease-standard),
-              left var(--dur-300) var(--ease-standard);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-size: var(--fs-body);
+  color: var(--text-primary);
+  white-space: nowrap;
+  text-underline-offset: 0.35em;
 }
 
 #cp12-wrap .nav-links a:hover {
-  color: var(--surface-base);
+  color: var(--interactive-primary);
+  text-decoration: underline;
 }
 
-#cp12-wrap .nav-links a:hover::after {
-  width: 100%;
-  left: 0;
+#cp12-wrap .nav-links a.nav-cta {
+  padding: 0 var(--sp-4);
+  border-radius: var(--radius-2);
+  background: var(--interactive-primary);
+  color: var(--surface-elevated);
+  font-weight: 500;
+  transition: background-color var(--dur-200) var(--ease-default);
 }
 
-#cp12-wrap .nav-links a:focus-visible {
-  outline: none;
-  color: var(--surface-base);
-}
-
-/* Focus indicator for nav links: extend the underline animation instead of a box */
-#cp12-wrap .nav-links a:focus-visible::after {
-  width: 100%;
-  left: 0;
-  background: var(--interactive-accent);
-}
-
-#cp12-wrap .cp12-main-nav a.nav-cta {
-  background: var(--surface-brand);
-  color: var(--surface-base);
-  padding: var(--sp-2) var(--sp-5);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  transition:
-    background var(--dur-300) var(--ease-default),
-    color var(--dur-300) var(--ease-default),
-    border-color var(--dur-300) var(--ease-default),
-    box-shadow var(--dur-300) var(--ease-default),
-    transform var(--dur-300) var(--ease-default);
-}
-
-/* Nav CTA — no underline pseudo-element */
-#cp12-wrap .cp12-main-nav a.nav-cta::after {
-  display: none;
-}
-
-#cp12-wrap .cp12-main-nav a.nav-cta:hover {
-  background: var(--surface-accent);
-  color: var(--surface-base);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-warm-hover);
-}
-
-#cp12-wrap .cp12-main-nav a.nav-cta:focus-visible {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 3px;
-  border-radius: 2px;
+#cp12-wrap .nav-links a.nav-cta:hover {
+  background: var(--interactive-primary-hover);
+  color: var(--surface-elevated);
+  text-decoration: none;
 }
 
 /* ── Language toggle button ─────────────────────────────── */
+
 #cp12-wrap .lang-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--sp-1);
+  min-block-size: 44px;
+  min-inline-size: 44px;
   padding: var(--sp-1) var(--sp-2);
   border: none;
   background: transparent;
-  color: var(--surface-muted);
-  font-family: var(--typography-sans);
-  font-size: var(--fs-micro);
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-size: var(--fs-body);
   cursor: pointer;
-  transition: color var(--dur-300) var(--ease-default);
-
-  /* WCAG 2.5.5: minimum touch target height */
-  min-height: 44px;
-  justify-content: center;
 }
 
 #cp12-wrap .lang-btn:hover {
-  color: var(--interactive-accent);
-}
-
-#cp12-wrap .lang-btn:focus-visible {
-  outline: 2px solid var(--interactive-accent);
-  outline-offset: 2px;
+  color: var(--interactive-primary);
 }
 
 #cp12-wrap .lang-btn .lang-active {
-  font-weight: 700;
-  color: var(--interactive-accent);
+  font-weight: 600;
+  color: var(--interactive-primary);
 }
 
-#cp12-wrap .lang-btn .lang-sep {
-  opacity: 0.35;
-  margin: 0 calc(var(--sp-1) / 2);
-}
+/* ── Hamburger (shown at ≤900px by responsive-sentinel.css) ── */
 
-/* Mobile hamburger */
 #cp12-wrap .nav-hamburger {
   display: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--sp-2);
-  color: var(--surface-brand);
-  line-height: 1;
-
-  /* WCAG 2.5.5: minimum 44×44px touch target */
-  min-width: 44px;
-  min-height: 44px;
   align-items: center;
   justify-content: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  margin-inline-end: calc(var(--sp-2) * -1);
+  background: none;
+  border: none;
+  color: var(--interactive-primary);
+  cursor: pointer;
 }
 
-#cp12-wrap .nav-hamburger svg {
-  display: block;
-}
-
-/* ── Over DARK sections (hero, video, explore, book) ──────────────
-   Pine Forest frosted glass — immersive, brand-forward                      */
-#cp12-wrap .cp12-main-nav.nav-over-dark {
-  background: var(--surface-dark-nav);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--surface-accent-warm-18);
-}
-
-#cp12-wrap .cp12-main-nav.nav-over-dark .nav-logo {
-  color: var(--surface-base);
-}
-
-#cp12-wrap .cp12-main-nav.nav-over-dark .nav-logo span {
-  color: var(--interactive-accent);
-}
-
-#cp12-wrap .cp12-main-nav.nav-over-dark .nav-hamburger {
-  color: var(--surface-base);
-}
-
-#cp12-wrap .cp12-main-nav.nav-over-dark .nav-links a {
-  color: var(--surface-muted);
-}
-
-#cp12-wrap .cp12-main-nav.nav-over-dark .nav-links a:hover {
-  color: var(--interactive-accent);
-}
-
-#cp12-wrap .cp12-main-nav.nav-over-dark .nav-links a:hover::after {
-  width: 100%;
-  left: 0;
-}
-
-#cp12-wrap .cp12-main-nav.nav-over-dark a.nav-cta {
-  background: var(--interactive-accent);
-  color: var(--surface-inverse-strong);
-}
-
-#cp12-wrap .cp12-main-nav.nav-over-dark a.nav-cta:hover {
-  background: var(--surface-accent);
-  color: var(--surface-base);
-}
-
-/* ── Scrolled over LIGHT sections (rooms, about, journal) ──────────────────
-   Warm cream frosted glass — neutral, readable                              */
-#cp12-wrap .cp12-main-nav.scrolled:not(.nav-over-dark) {
-  background: var(--surface-frosted-nav);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--surface-tonal-soft);
-}
-
-/* Deep-scroll shadow lift — toggled by scroll-reveal.js when y > 80 */
-#cp12-wrap .cp12-main-nav.scrolled-deep {
-  box-shadow: var(--shadow-2);
-}
-
-#cp12-wrap .cp12-main-nav.scrolled:not(.nav-over-dark) .nav-logo {
-  color: var(--surface-brand);
-}
-
-#cp12-wrap .cp12-main-nav.scrolled:not(.nav-over-dark) .nav-logo span {
-  color: var(--surface-earth);
-}
-
-#cp12-wrap .cp12-main-nav.scrolled:not(.nav-over-dark) .nav-hamburger {
-  color: var(--surface-brand);
-}
-
-#cp12-wrap .cp12-main-nav.scrolled:not(.nav-over-dark) .nav-links a {
-  color: var(--surface-brand);
-}
-
-#cp12-wrap .cp12-main-nav.scrolled:not(.nav-over-dark) .nav-links a:hover {
-  color: var(--surface-accent);
-}
-
-#cp12-wrap .cp12-main-nav.scrolled:not(.nav-over-dark) .nav-links a:hover::after {
-  width: 100%;
-  left: 0;
-}
-
-#cp12-wrap .cp12-main-nav.scrolled:not(.nav-over-dark) a.nav-cta {
-  background: var(--surface-brand);
-  color: var(--surface-base);
-  border: 1px solid transparent;
-}
-
-#cp12-wrap .cp12-main-nav.scrolled:not(.nav-over-dark) a.nav-cta:hover {
-  background: var(--surface-accent);
-  color: var(--surface-base);
-}
-
-/* Adapt lang button to nav colorway states */
-#cp12-wrap .cp12-main-nav.scrolled:not(.nav-over-dark) .lang-btn {
-  color: var(--text-subtle);
-}
-
-#cp12-wrap .cp12-main-nav.scrolled:not(.nav-over-dark) .lang-btn:hover {
-  color: var(--surface-brand);
-}
-
-#cp12-wrap .cp12-main-nav.scrolled:not(.nav-over-dark) .lang-btn .lang-active {
-  color: var(--surface-earth);
-}
-
-/* ── Nav responsive rules ────────────────────────────────── */
-
-/* Hide desktop lang button when hamburger appears — moved into mobile overlay */
+/* The language button moves into the mobile overlay with the menu */
 @media (width <= 900px) {
   #cp12-wrap .cp12-main-nav .lang-btn {
     display: none;
-  }
-}
-
-@media (width <= 480px) {
-  #cp12-wrap .cp12-main-nav {
-    padding: var(--sp-3) var(--sp-4);
-  }
-
-  /* Tighten nav-logo size on very small screens */
-  #cp12-wrap .nav-logo {
-    font-size: var(--fs-lead);
   }
 }

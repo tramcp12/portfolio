@@ -2,17 +2,17 @@
  * src/layout/nav-mobile.css
  * ──────────────────────────────────────────────────────────── */
 
-/* Mobile overlay */
 #cp12-wrap .nav-mobile-overlay {
   display: none;
   position: fixed;
   inset: 0;
-  background: var(--surface-brand);
-  z-index: 1001; /* Must exceed nav bar z-index (1000) so overlay renders above hamburger */
+  z-index: 1001; /* Must exceed the nav bar so the overlay covers the hamburger */
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sp-7);
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: calc(var(--nav-height) + var(--sp-5)) var(--page-gutter) var(--sp-6);
+  background: var(--surface-elevated);
+  overflow-y: auto;
 }
 
 #cp12-wrap .nav-mobile-overlay.open {
@@ -20,74 +20,46 @@
 }
 
 #cp12-wrap .nav-mobile-overlay a {
-  font-family: var(--typography-serif);
-  font-size: var(--fs-h3);
-  color: var(--surface-base);
-  letter-spacing: 0.05em;
-  font-weight: 300;
-  transition: color var(--dur-200) var(--ease-default);
-
-  /* WCAG 2.5.5: min touch target for mobile nav links */
-  min-height: 44px;
   display: flex;
   align-items: center;
+  min-block-size: 48px;
+  font-family: var(--typography-serif);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  color: var(--text-primary);
 }
 
-#cp12-wrap .nav-mobile-overlay a:hover {
-  color: var(--interactive-accent);
+#cp12-wrap .nav-mobile-overlay a:hover,
+#cp12-wrap .nav-mobile-overlay a.nav-mobile-cta {
+  color: var(--interactive-primary);
 }
 
 #cp12-wrap .nav-mobile-close {
   position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  background: none;
-  border: none;
-  color: var(--surface-base);
-  font-size: var(--fs-h3);
-  cursor: pointer;
-  line-height: 1;
-  padding: var(--sp-2);
-
-  /* WCAG 2.5.5: minimum 44×44px touch target */
-  min-width: 44px;
-  min-height: 44px;
+  top: calc((var(--nav-height) - 44px) / 2);
+  right: calc(var(--page-gutter) - var(--sp-2));
   display: flex;
   align-items: center;
   justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  background: none;
+  border: none;
+  color: var(--interactive-primary);
+  font-size: var(--fs-h3);
+  line-height: 1;
+  cursor: pointer;
 }
 
-/* ── Mobile overlay — lang switcher ─────────────────────── */
-
 #cp12-wrap .nav-mobile-divider {
-  width: 2.5rem;
+  inline-size: 100%;
+  margin: var(--sp-3) 0;
   border: none;
-  border-top: 1px solid var(--border-mobile-divider);
-  margin: 0;
+  border-top: 1px solid var(--border-subtle);
 }
 
 #cp12-wrap .nav-mobile-overlay .lang-btn {
-  color: var(--surface-muted);
+  margin-inline-start: calc(var(--sp-2) * -1);
   font-size: var(--fs-lead);
-}
-
-#cp12-wrap .nav-mobile-overlay .lang-btn:hover {
-  color: var(--interactive-accent);
-}
-
-#cp12-wrap .nav-mobile-overlay .lang-btn .lang-active {
-  color: var(--interactive-accent);
-}
-
-/* ── Mobile overlay responsive ───────────────────────────── */
-
-@media (width <= 480px) {
-  /* Tighten font size slightly for very narrow screens */
-  #cp12-wrap .nav-mobile-overlay a {
-    font-size: var(--fs-h4);
-  }
-
-  #cp12-wrap .nav-mobile-overlay {
-    gap: var(--sp-6);
-  }
 }

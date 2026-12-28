@@ -1,211 +1,81 @@
 /* ── 14. CTA section ──────────────────────────────────────────
  * src/features/cta/cta.css
+ * The only dark section; the footer continues it.
  * ──────────────────────────────────────────────────────────── */
 
 #cp12-wrap .cta-section {
-  background: var(--surface-inverse-strong);
-  padding: var(--sp-10) var(--sp-7);
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
+  --focus-color: var(--text-inverse-accent);
 
-#cp12-wrap .cta-bg-lines {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    -45deg,
-    transparent,
-    transparent 60px,
-    var(--surface-accent-warm-3) 60px,
-    var(--surface-accent-warm-3) 61px
-  );
+  padding: var(--section-space) var(--page-gutter);
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
 }
 
 #cp12-wrap .cta-content {
-  position: relative;
-  z-index: var(--z-content);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-7) var(--sp-8);
+  align-items: center;
+  max-width: var(--container-default);
+  margin: 0 auto;
 }
 
-#cp12-wrap .cta-title {
-  font-family: var(--typography-serif);
-  font-size: var(--fs-display);
-  color: var(--surface-base);
-  font-weight: 300;
-  line-height: 1;
-  margin-bottom: var(--sp-5);
-}
-
-#cp12-wrap .cta-title em {
-  font-style: italic;
-  color: var(--interactive-accent);
+#cp12-wrap .cta-section .section-heading {
+  color: var(--text-inverse);
 }
 
 #cp12-wrap .cta-sub {
-  font-size: var(--fs-body);
-  color: var(--surface-muted-mid);
-  max-width: 500px;
-  margin: 0 auto var(--sp-7);
-  line-height: 1.8;
-}
-
-/* Channel Cards */
-#cp12-wrap .channel-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--sp-5);
-  max-width: 900px;
-  margin: 0 auto var(--sp-6);
-}
-
-#cp12-wrap .channel-card {
-  background: var(--surface-dark-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-2);
-  padding: var(--sp-5);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: var(--sp-3);
-  text-decoration: none;
-  transition: background-color var(--dur-2) var(--ease-default),
-              border-color var(--dur-2) var(--ease-default);
-}
-
-#cp12-wrap .channel-card:hover {
-  background: var(--surface-dark-card-hover);
-  border-color: var(--interactive-accent);
-}
-
-#cp12-wrap .channel-icon {
-  font-size: var(--fs-h3);
-  color: var(--interactive-accent);
-  margin-bottom: var(--sp-1);
-}
-
-#cp12-wrap .channel-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-1);
-}
-
-#cp12-wrap .channel-body strong {
+  max-width: 44ch;
+  margin: var(--sp-4) 0;
   font-size: var(--fs-lead);
-  color: var(--surface-base);
-  font-weight: 500;
+  line-height: 1.55;
+}
+
+/* ── Ways to reach us ── */
+
+#cp12-wrap .channel-list {
+  display: grid;
+  gap: var(--sp-4);
+  list-style: none;
+}
+
+#cp12-wrap .channel-list li {
+  display: grid;
+  grid-template-columns: 11.5rem 1fr;
+  gap: 0 var(--sp-5);
+  align-items: center;
+}
+
+#cp12-wrap .channel-list a {
+  grid-row: span 2;
 }
 
 #cp12-wrap .channel-contact {
-  font-size: var(--fs-caption);
-  color: var(--text-inverse);
-  opacity: 0.9;
+  font-weight: 500;
+  overflow-wrap: anywhere;
 }
 
 #cp12-wrap .channel-reply {
-  font-size: var(--fs-micro);
-  color: var(--interactive-accent);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-top: var(--sp-2);
-}
-
-/* Practical Strip */
-#cp12-wrap .cta-practical-strip {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: var(--sp-6);
-  color: var(--text-inverse);
-  opacity: 0.8;
   font-size: var(--fs-caption);
-  letter-spacing: 0.05em;
 }
 
-#cp12-wrap .practical-item {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-}
-
-#cp12-wrap .practical-item span[aria-hidden="true"] {
-  color: var(--interactive-accent);
-}
-
-#cp12-wrap .address-text {
-  font-style: normal;
-}
-
-/* ── CTA section animation signatures ─────────────────────── */
-
-#cp12-wrap .sect-book .channel-grid {
-  opacity: 0;
-}
-
-#cp12-wrap .sect-book.animated .channel-grid {
-  animation: cp12fu var(--dur-pause) var(--ease-out-quart) var(--dur-250) forwards;
-}
-
-#cp12-wrap .sect-book .cta-title {
-  opacity: 0;
-}
-
-#cp12-wrap .sect-book.animated .cta-title {
-  animation: cp12fu var(--dur-900) var(--ease-out-quart) var(--dur-100) forwards;
-}
-
-#cp12-wrap .sect-book .cta-practical-strip {
-  opacity: 0;
-}
-
-#cp12-wrap .sect-book.animated .cta-practical-strip {
-  animation: cp12fu var(--dur-pause) var(--ease-out-quart) var(--dur-480) forwards;
-}
-
-/* ── CTA responsive rules ────────────────────────────────── */
-
-@media (width <= 768px) {
-  #cp12-wrap .cta-section {
-    padding: var(--sp-8) var(--sp-5);
-  }
-
-  /* Scale down large CTA title at tablet — 4.5rem is very large for 768px */
-  #cp12-wrap .cta-title {
-    font-size: var(--fs-h1);
-  }
-}
-
-@media (width <= 600px) {
-  #cp12-wrap .channel-grid {
+@media (width <= 900px) {
+  #cp12-wrap .cta-content {
     grid-template-columns: 1fr;
-    max-width: 320px;
-    gap: var(--sp-4);
   }
 }
 
 @media (width <= 480px) {
-  #cp12-wrap .cta-title {
-    font-size: var(--fs-h2);
+  #cp12-wrap .channel-list {
+    gap: var(--sp-5);
   }
 
-  #cp12-wrap .cta-section {
-    padding: var(--sp-8) var(--sp-5);
+  #cp12-wrap .channel-list li {
+    grid-template-columns: 1fr;
   }
 
-  #cp12-wrap .cta-practical-strip {
-    flex-direction: column;
-    gap: var(--sp-3);
-    align-items: center;
-  }
-
-  #cp12-wrap .cta-sub {
-    font-size: var(--fs-caption);
-  }
-}
-
-@media (width <= 430px) {
-  /* Tighter CTA title */
-  #cp12-wrap .cta-title {
-    font-size: var(--fs-h3);
+  #cp12-wrap .channel-list a {
+    grid-row: auto;
+    margin-bottom: var(--sp-2);
   }
 }

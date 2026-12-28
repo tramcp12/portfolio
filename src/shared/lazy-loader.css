@@ -9,7 +9,7 @@
 
 /* Placeholder state: solid colour while image defers */
 #cp12-wrap .cp12-lazy {
-  background: var(--pine-dark);
+  background-color: var(--mist);
   position: relative;
   overflow: hidden;
 }

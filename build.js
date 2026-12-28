@@ -159,7 +159,7 @@ var html = htmlParts.join("\n");
 /* ── CSS  ── Phase 1+7+9+10: concat from src/ source files
  * Cascade order: tokens → reset → typography →
  *   nav → nav-mobile → dots → next-btn →
- *   buttons → accessibility → dividers → tags → section-labels → animations → lazy-loader →
+ *   buttons → accessibility → section-labels → animations → lazy-loader →
  *   home → rooms → room-modal → testimonials → explore → about →
  *   location → journal → faq → cta →
  *   footer → modal → responsive-sentinel → supports
@@ -174,8 +174,6 @@ var cssSources = [
   "layout/next-btn.css",
   "core/buttons.css",
   "core/accessibility.css",
-  "core/dividers.css",
-  "core/tags.css",
   "core/section-labels.css",
   "core/animations.css",
   "shared/lazy-loader.css",
@@ -265,6 +263,28 @@ roomsData.forEach(function (room, idx) {
   }
 });
 
+/* ── Phase 8e: responsive photo guard ────────────────────────────────────── */
+/* rooms.js and room-modal.js derive these paths from coverPhoto and photos[].src
+ * (see roomImagePicture and galleryPath), so check every derived file exists. */
+roomsData.forEach(function (room) {
+  var derived = [];
+  if (room.coverPhoto) {
+    var coverStem = path.join(path.dirname(room.coverPhoto), "variants", path.basename(room.coverPhoto, ".jpg"));
+    [360, 540, 720, 1080].forEach(function (w) {
+      ["avif", "webp", "jpg"].forEach(function (format) { derived.push(coverStem + "-" + w + "." + format); });
+    });
+  }
+  (room.photos || []).forEach(function (photo) {
+    var galleryStem = "static/img/rooms/catalog/photos/gallery/" + room.id + "-" + path.basename(photo.src, ".jpg");
+    derived.push(galleryStem + ".webp", galleryStem + "-thumb.webp");
+  });
+  derived.forEach(function (file) {
+    if (!fs.existsSync(path.join(root, file))) {
+      throw new Error("Phase 8e asset guard: missing generated photo for room \"" + room.id + "\": " + file);
+    }
+  });
+});
+
 /* ── Phase 10: data-bg HTML asset guard — validate lazy-loaded image paths ── */
 /* Every data-bg="static/img/..." attribute in assembled HTML must point to a
  * file that exists on disk. Mirrors the Phase 6 CSS url() guard.             */
@@ -295,6 +315,29 @@ if (!allowDraft) {
     }
   });
 }
+
+/* ── Phase 8f: room group guard ──────────────────────────────────────────── */
+/* The rooms section states prices once per group, so rooms that share a group
+ * must share both prices, and every group needs its heading in both languages. */
+var groupPrices = {};
+roomsData.forEach(function (room) {
+  if (room.comingSoon) return;
+  var prices = room.price + " / " + room.priceWeekend;
+  if (!room.group || !room.priceWeekend) {
+    throw new Error("Phase 8f data guard: room \"" + room.id + "\" needs group and priceWeekend.");
+  }
+  if (groupPrices[room.group] && groupPrices[room.group] !== prices) {
+    throw new Error("Phase 8f data guard: rooms in group \"" + room.group + "\" have different prices.");
+  }
+  groupPrices[room.group] = prices;
+  [stringsVi, stringsEn].forEach(function (strings) {
+    ["", ".facts"].forEach(function (suffix) {
+      if (!strings["rooms.group." + room.group + suffix]) {
+        throw new Error("Phase 8f data guard: missing string rooms.group." + room.group + suffix);
+      }
+    });
+  });
+});
 
 /* ── Phase 8c: room image scheduling ─────────────────────────────────────── */
 /* Rooms are below the fold. Do not preload catalog images here; eager room
