@@ -33,7 +33,7 @@
                 <li>
                   <span class="distance-name" data-i18n="location.lake.name">Hồ Xuân Hương</span>
                   <span class="num" data-i18n="location.lake.dist">~3.4 km</span>
-                  <span class="distance-time" data-i18n="location.lake.time">15 min walk</span>
+                  <span class="distance-time" data-i18n="location.lake.time">45 min walk</span>
                 </li>
                 <li>
                   <span class="distance-name" data-i18n="location.market.name">Night Market</span>
