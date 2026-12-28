@@ -1080,11 +1080,13 @@ html.i18n-loading [data-i18n-html] {
 }
 
 #cp12-wrap .explore-pick {
+  display: inline-block;
   margin-inline-start: var(--sp-2);
   padding: 2px var(--sp-2);
   border-radius: var(--radius-1);
   background: var(--surface-muted);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 #cp12-wrap .explore-highlight {

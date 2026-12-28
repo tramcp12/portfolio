@@ -12,23 +12,18 @@
                 At the edge of the city
               </h2>
               <p class="location-intro" data-i18n="location.intro">
-                228/6 Đường Phù Đổng Thiên Vương, Lâm Viên - Đà Lạt, Lâm Đồng, Việt Nam — 3 km from the center, 11 minutes by car from the night market, and 1.8 km from the Thung Lũng Tình Yêu trail.
+                228/6 Đường Phù Đổng Thiên Vương, Lâm Viên - Đà Lạt, Lâm Đồng, Việt Nam — 4 km from the center, 11 minutes by car from the night market, and 1.8 km from the Thung Lũng Tình Yêu trail.
               </p>
               <ul class="location-distances">
                 <li>
-                  <span class="distance-name" data-i18n="location.bus.name">Bus Station</span>
-                  <span class="num" data-i18n="location.bus.dist">~100 m</span>
-                  <span class="distance-time" data-i18n="location.bus.time">2 min walk</span>
+                  <span class="distance-name" data-i18n="location.bus.name">Nearest bus stop</span>
+                  <span class="num" data-i18n="location.bus.dist">~550 m</span>
+                  <span class="distance-time" data-i18n="location.bus.time">8 min walk</span>
                 </li>
                 <li>
                   <span class="distance-name" data-i18n="location.trail.name">Thung Lũng Tình Yêu trail (Valley of Love)</span>
                   <span class="num" data-i18n="location.trail.dist">~1.8 km</span>
                   <span class="distance-time" data-i18n="location.trail.time">24 min walk, route about 12 km</span>
-                </li>
-                <li>
-                  <span class="distance-name" data-i18n="location.dalat.name">Đà Lạt City Center</span>
-                  <span class="num" data-i18n="location.dalat.dist">~3 km</span>
-                  <span class="distance-time" data-i18n="location.dalat.time">10 min by motorbike</span>
                 </li>
                 <li>
                   <span class="distance-name" data-i18n="location.lake.name">Hồ Xuân Hương</span>
@@ -41,9 +36,14 @@
                   <span class="distance-time" data-i18n="location.market.time">11 min by car</span>
                 </li>
                 <li>
+                  <span class="distance-name" data-i18n="location.dalat.name">Đà Lạt city center (Đà Lạt Market)</span>
+                  <span class="num" data-i18n="location.dalat.dist">~4.1 km</span>
+                  <span class="distance-time" data-i18n="location.dalat.time">12 min by car</span>
+                </li>
+                <li>
                   <span class="distance-name" data-i18n="location.airport.name">Liên Khương Airport</span>
-                  <span class="num" data-i18n="location.airport.dist">~30 km</span>
-                  <span class="distance-time" data-i18n="location.airport.time">45 min by taxi</span>
+                  <span class="num" data-i18n="location.airport.dist">~32 km</span>
+                  <span class="distance-time" data-i18n="location.airport.time">44 min by car</span>
                 </li>
               </ul>
               <a

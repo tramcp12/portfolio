@@ -114,11 +114,11 @@
                   </p>
                   <div class="explore-route">
                     <ul class="explore-facts">
-                      <li class="num" data-i18n="explore.card2.dist">3.4 km</li>
-                      <li class="num" data-i18n="explore.card2.time">15–30 min</li>
+                      <li class="num" data-i18n="explore.card2.dist">3.0 km</li>
+                      <li class="num" data-i18n="explore.card2.time">9 min by car</li>
                       <li data-i18n="explore.diff.easy">Easy</li>
                     </ul>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.9483,108.4522" class="text-link" target="_blank" rel="noopener noreferrer"><span data-i18n="explore.routeBtn">Get directions</span><span class="sr-only">: Vườn Hoa Thành Phố Đà Lạt</span></a>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=V%C6%B0%E1%BB%9Dn%20hoa%20th%C3%A0nh%20ph%E1%BB%91%20%C4%90%C3%A0%20L%E1%BA%A1t" class="text-link" target="_blank" rel="noopener noreferrer"><span data-i18n="explore.routeBtn">Get directions</span><span class="sr-only">: Vườn Hoa Thành Phố Đà Lạt</span></a>
                   </div>
                 </div>
               </article>
@@ -135,11 +135,11 @@
                   </p>
                   <div class="explore-route">
                     <ul class="explore-facts">
-                      <li class="num" data-i18n="explore.card3.dist">11.5 km</li>
-                      <li class="num" data-i18n="explore.card3.time">1–2 hours</li>
+                      <li class="num" data-i18n="explore.card3.dist">9.3 km</li>
+                      <li class="num" data-i18n="explore.card3.time">19 min by car to the foot</li>
                       <li data-i18n="explore.diff.hard">Hard</li>
                     </ul>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=12.0454,108.4283" class="text-link" target="_blank" rel="noopener noreferrer"><span data-i18n="explore.routeBtn">Get directions</span><span class="sr-only">: Đỉnh núi Langbiang</span></a>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Khu%20du%20l%E1%BB%8Bch%20Langbiang%2C%20%C4%90%C3%A0%20L%E1%BA%A1t" class="text-link" target="_blank" rel="noopener noreferrer"><span data-i18n="explore.routeBtn">Get directions</span><span class="sr-only">: Đỉnh núi Langbiang</span></a>
                   </div>
                 </div>
               </article>
@@ -177,11 +177,11 @@
                   </p>
                   <div class="explore-route">
                     <ul class="explore-facts">
-                      <li class="num" data-i18n="explore.card5.dist">26 km</li>
-                      <li class="num" data-i18n="explore.card5.time">1–2 hours</li>
+                      <li class="num" data-i18n="explore.card5.dist">25.7 km</li>
+                      <li class="num" data-i18n="explore.card5.time">54 min by car</li>
                       <li data-i18n="explore.diff.easy">Easy</li>
                     </ul>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.8906,108.5714" class="text-link" target="_blank" rel="noopener noreferrer"><span data-i18n="explore.routeBtn">Get directions</span><span class="sr-only">: Đồi chè Cầu Đất Đà Lạt</span></a>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%E1%BB%93i%20ch%C3%A8%20C%E1%BA%A7u%20%C4%90%E1%BA%A5t%20%C4%90%C3%A0%20L%E1%BA%A1t" class="text-link" target="_blank" rel="noopener noreferrer"><span data-i18n="explore.routeBtn">Get directions</span><span class="sr-only">: Đồi chè Cầu Đất Đà Lạt</span></a>
                   </div>
                 </div>
               </article>
@@ -198,8 +198,8 @@
                   </p>
                   <div class="explore-route">
                     <ul class="explore-facts">
-                      <li class="num" data-i18n="explore.card6.dist">7.4 km</li>
-                      <li class="num" data-i18n="explore.card6.time">30–45 min</li>
+                      <li class="num" data-i18n="explore.card6.dist">9.2 km</li>
+                      <li class="num" data-i18n="explore.card6.time">25 min by car</li>
                       <li data-i18n="explore.diff.easyMed">Easy–medium</li>
                     </ul>
                     <a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.9037,108.4352" class="text-link" target="_blank" rel="noopener noreferrer"><span data-i18n="explore.routeBtn">Get directions</span><span class="sr-only">: Thiền viện Trúc Lâm Đà Lạt</span></a>
