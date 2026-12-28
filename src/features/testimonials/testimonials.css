@@ -15,8 +15,9 @@
   margin: 0 auto;
 }
 
-#cp12-wrap .testimonials-intro .text-link {
+#cp12-wrap .testimonials-score {
   margin-top: var(--sp-3);
+  color: var(--text-primary);
 }
 
 #cp12-wrap .testimonials-list {
@@ -32,7 +33,7 @@
   font-size: 1.125rem;
 }
 
-/* The first review is the fullest one, so it leads */
+/* The first review leads */
 #cp12-wrap .testimonial-card:first-child .testimonial-text {
   font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
   line-height: 1.55;
@@ -52,6 +53,16 @@
 
 #cp12-wrap .testimonial-stars {
   color: var(--text-accent);
+}
+
+@media (width <= 480px) {
+  #cp12-wrap .testimonials-list {
+    gap: var(--sp-6);
+  }
+
+  #cp12-wrap .testimonial-card:not(:first-child) .testimonial-text {
+    font-size: var(--fs-body);
+  }
 }
 
 @media (width <= 900px) {

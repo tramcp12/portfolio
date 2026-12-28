@@ -11,6 +11,9 @@
               <h2 class="section-heading" id="testimonialsHeading" data-i18n-html="testimonials.heading">
                 What our guests say
               </h2>
+              <p class="testimonials-score" data-i18n="testimonials.score">
+                5.0 on Google, 18 reviews (December 2026)
+              </p>
               <a
                 href="https://maps.app.goo.gl/9VyG6C782t5F1vPw6"
                 class="text-link"
@@ -23,12 +26,46 @@
             <div class="testimonials-list">
               <article class="testimonial-card">
                 <blockquote class="testimonial-text" lang="vi">
+                  <p>Phòng sạch sẽ, bạn chủ nhà thân thiện, dễ mến, cực kì tận tâm, có một khu vườn rộng rãi phù hợp cho đại tiệc bbq đối với những gia đình đông. Vị trí gần với nhiều địa điểm du lịch nổi tiếng của Đà Lạt, Lang Biang, Vườn Ánh Sáng và Thung Lũng Tình Yêu Đà Lạt,...</p>
+                  <p>Đối với trail runner đây là một homestay tuyệt vời gần expo của những giải chạy trail lớn nhất Việt Nam!</p>
+                </blockquote>
+                <footer class="testimonial-by">
+                  <strong>Tu Khuu</strong>
+                  <span>2026</span>
+                  <span class="testimonial-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only" data-i18n="testimonials.stars">5 out of 5 stars</span></span>
+                </footer>
+              </article>
+
+              <article class="testimonial-card">
+                <blockquote class="testimonial-text" lang="vi">
+                  <p>quả homestay gì mà chu đáo, cô chủ luôn chào đón mọi người, thoải mái như nhà ( tôi mở tủ lạnh ăn đồ ăn luôn), buồn vui cô chủ gủ chạy trail chung. Nhà sạch sẽ, hẻm vừa đủ 1 xe hơi lùi xe nên lưu ý</p>
+                </blockquote>
+                <footer class="testimonial-by">
+                  <strong>Phúc Trần</strong>
+                  <span>2026</span>
+                  <span class="testimonial-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only" data-i18n="testimonials.stars">5 out of 5 stars</span></span>
+                </footer>
+              </article>
+
+              <article class="testimonial-card">
+                <blockquote class="testimonial-text" lang="vi">
+                  <p>Trạm CP12. 1 nơi dừng chân với đủ tiện ích. Sạch sẽ,bạn chủ siêu nhiệt tình,vừa đưa mình đi chơi,vừa set up cho mình buổi BBQ rất là ngon. Tks Trạm rất nhiều. Mình sẽ quay lại khi có dịp về Đà Lạt</p>
+                </blockquote>
+                <footer class="testimonial-by">
+                  <strong>Ngan Tran</strong>
+                  <span>2026</span>
+                  <span class="testimonial-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only" data-i18n="testimonials.stars">5 out of 5 stars</span></span>
+                </footer>
+              </article>
+
+              <article class="testimonial-card">
+                <blockquote class="testimonial-text" lang="vi">
                   <p>Homestay sạch sẽ, đầy đủ tiện nghi. Chị chủ so dễ thương và tâm lý. Bạn nào hay đi Đà Lạt cùng gia đình hay đi một mình cũng có thể tham khảo ở đây, ở một lần là sẽ muốn back lại lần 2.</p>
                   <p>Cảm ơn chị chủ rất nhiều vì những kỉ niệm đẹp trong khoảng lưu trú vừa qua. Hẹn gặp lại Trạm CP12 vào một ngày sớm nhất 🧚🏻‍♀️</p>
                 </blockquote>
                 <footer class="testimonial-by">
                   <strong>Nhân Ái Nguyễn</strong>
-                  <span data-i18n="testimonials.r3.meta">November 2025</span>
+                  <span data-i18n="testimonials.date.2025-11">November 2025</span>
                   <span class="testimonial-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only" data-i18n="testimonials.stars">5 out of 5 stars</span></span>
                 </footer>
               </article>
@@ -39,18 +76,7 @@
                 </blockquote>
                 <footer class="testimonial-by">
                   <strong>Hồng Luân Vi</strong>
-                  <span data-i18n="testimonials.r2.meta">October 2025</span>
-                  <span class="testimonial-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only" data-i18n="testimonials.stars">5 out of 5 stars</span></span>
-                </footer>
-              </article>
-
-              <article class="testimonial-card">
-                <blockquote class="testimonial-text" lang="vi">
-                  <p>Mới được giấc hơn 9 tiếng nên vote 5* vậy</p>
-                </blockquote>
-                <footer class="testimonial-by">
-                  <strong>Khoa Vũ</strong>
-                  <span data-i18n="testimonials.r1.meta">September 2025</span>
+                  <span data-i18n="testimonials.date.2025-10">October 2025</span>
                   <span class="testimonial-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only" data-i18n="testimonials.stars">5 out of 5 stars</span></span>
                 </footer>
               </article>
