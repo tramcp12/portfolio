@@ -46,6 +46,8 @@ Build guards that run **before writing outputs** (failures abort the build):
 - **Phase 7**: Every `photos[].src` path in `rooms.json` must exist on disk
 - **Phase 8a**: Every `coverPhoto` path in `rooms.json` must exist on disk
 - **Phase 8b**: No room in `rooms.json` may have empty `name` or `price` (bypass with `--allow-draft`)
+- **Phase 8e**: Every resized copy that `rooms.js` / `room-modal.js` derive from `coverPhoto` and `photos[].src` must exist on disk
+- **Phase 8f**: Rooms in the same `group` must have the same `price` and `priceWeekend`, and each group needs `rooms.group.<id>` and `.facts` strings
 - **Phase 10**: Every `data-bg="static/img/..."` attribute in HTML must point to an existing file
 - **CRIT-1**: i18n strings may only contain `<br>`, `<em>`, `<strong>` tags (XSS guard)
 
@@ -106,11 +108,11 @@ The dot-nav (`#cp12-dots`) and `chrome.html.partial` (nav bar) are also outside 
 
 | IIFE | Source | Responsibility |
 | ---- | ------ | -------------- |
-| 0 | `src/shared/lang-switcher.js` | i18n — reads `#lang-vi-data`/`#lang-en-data` JSON; applies `[data-i18n]`, `[data-i18n-html]`, `[data-i18n-aria-label]` swaps; re-renders rooms on lang change; exposes `window.cp12Esc` XSS escaper |
-| 1 | `src/features/rooms/rooms.js` | Renders `#rooms-grid` from `#rooms-data` JSON; XSS-safe via `window.cp12Esc`; caches i18n strings per language in `roomStringsCache` |
+| 0 | `src/shared/lang-switcher.js` | i18n — reads `#lang-vi-data`/`#lang-en-data` JSON; applies `[data-i18n]`, `[data-i18n-html]`, `[data-i18n-aria-label]` swaps; re-renders rooms on lang change; exposes `window.cp12Esc` XSS escaper and `window.cp12FormatPrice` |
+| 1 | `src/features/rooms/rooms.js` | Renders `#rooms-grid` from `#rooms-data` JSON, grouped by `group` (prices stated once per group); XSS-safe via `window.cp12Esc` |
 | 2 | `src/features/faq/faq.js` | Renders `#faq-accordion` from `#faq-data` JSON; handles expansion toggle and aria states |
 | 3 | `src/features/rooms/room-modal.js` | Room detail modal — photo gallery navigation, focus trap; exposes `window.cp12OpenRoomModal`, `window.cp12CloseRoomModal`, `window.cp12RefreshModalLang` |
-| 4 | `src/features/video/video.js` | Hero play button and video iframe handlers |
+| 4 | `src/features/video/video.js` | Opens the welcome-film modal from `#heroPlayBtn` if that button exists (it is not on the page: the film is not published yet) |
 | 5 | `src/features/explore/explore.js` | Travel filter tabs (`data-filter`, `aria-selected`, live count) — W3C APG Tabs pattern |
 | 6 | `src/shared/scroll-reveal.js` | Video modal, mobile nav (focus save/restore), IntersectionObserver reveal, scroll RAF, dot-nav, anchor scroll; exposes `window.cp12OpenModal` |
 | 7 | `src/shared/lazy-loader.js` | Lazy-loads CSS backgrounds via `[data-bg]` + IntersectionObserver; **must be last IIFE** |
@@ -151,14 +153,18 @@ Each room object:
 ```json
 {
   "id": "jan-01",
-  "coverPhoto": "static/img/rooms/catalog/jan-01.jpg",
+  "coverPhoto": "static/img/rooms/catalog/photos/jan-01.jpg",
   "name": "Jan 01",
   "name_vi": "Jan 01",
-  "bestFor": "…",
-  "bestFor_vi": "…",
+  "group": "single-balcony",
+  "type": "Single room",
+  "type_vi": "Phòng đơn",
   "price": "585K",
+  "priceWeekend": "650K",
   "featured": true,
   "comingSoon": false,
+  "summary": "…",
+  "summary_vi": "…",
   "desc": "…",
   "desc_vi": "…",
   "meta": [{ "icon": "👥", "text": "2 guests" }],
@@ -173,8 +179,11 @@ Each room object:
 
 - Rooms with no photos use `"photos": []` (gradient card fallback)
 - `comingSoon: true` suppresses the booking CTA in the modal
-- `coverPhoto` drives a `<link rel="preload">` for the first room (Phase 8c)
-- Photo assets: `static/img/rooms/catalog/` (card covers), `static/img/rooms/details/{id}/` (gallery)
+- Groups: `single-balcony`, `double`, `single`, `single-outside` (toilet outside the room). They appear in the order they first occur in the file
+- `price` is Sunday to Thursday; `priceWeekend` is Friday, Saturday, public holidays and Tết. `cp12FormatPrice` turns `585K` into `585.000đ` / `585,000 VND`
+- Cards show `summary`; the modal shows `desc`. `meta[].icon` is required by `test.js` but not displayed
+- Photo assets: `static/img/rooms/catalog/photos/` (card covers and resized copies), `static/img/rooms/details/{id}/` (gallery originals, 3–7 MB each, never loaded by the page)
+- Adding a photo means adding its copies: `catalog/photos/gallery/{id}-{name}.webp` (1280px) and `-thumb.webp` (144×112), or for a cover `catalog/photos/variants/{id}-{360,540,720,1080}.{avif,webp,jpg}`
 
 Current rooms: `jan-01`, `feb-02`, `mar-03`, `aug-08`, `sep-09`, `oct-10`, `nov-11`, `dorm`
 
@@ -188,9 +197,10 @@ Cascade order is defined in the `cssSources` array in `build.js`. Key rules:
 - All colours must use CSS tokens — no hard-coded hex values
 - Feature/layout CSS must use semantic color tokens only; raw palette tokens are restricted to `src/core/*` (INV-18)
 - `.section-heading` is a shared component defined in `src/core/section-labels.css` — do not redefine in feature files
-- Section animation signatures (`.sect-X .card { opacity: 0 }` + `.sect-X.animated .card { animation: … }`) go at the **bottom** of each feature's CSS file
+- Content is visible by default: never gate a section or card on `opacity: 0`. Motion (`.fade-up`, `.cp12-reveal` in `src/core/animations.css`) only shifts position
 - Cross-cutting `@media (max-width: 768px)` rules go in `src/core/responsive-sentinel.css`
 - `@supports backdrop-filter` must remain last (`src/core/supports.css`)
+- `#book` and the footer are the only dark surface; on it use `--text-inverse*` and override `--focus-color`
 
 **Hamburger nav breakpoint is 900px** (not 768px). Language switcher appears in mobile overlay at ≤900px and is hidden in the desktop nav bar at that width.
 
@@ -200,12 +210,14 @@ Cascade order is defined in the `cssSources` array in `build.js`. Key rules:
 
 ```
 static/img/
-├── hero-cover.jpg          # Hero section background
+├── hero/view-*             # Hero (view from room Mar 03); view-phone-* is the tall crop for ≤768px
+├── hero-cover.jpg          # Earlier hero, not shown on the page
 ├── hero-logo.jpg           # Hero section logo
 ├── travel/                 # 6 self-hosted travel images (explore section)
 └── rooms/
-    ├── catalog/            # Room card cover photos ({id}.jpg)
-    └── details/{id}/       # Room gallery photos
+    ├── catalog/            # Price posters ({id}.jpg), not shown on the page
+    │   └── photos/         # Room covers, variants/, gallery/, scenes/ (about, location, journal)
+    └── details/{id}/       # Room gallery originals
 ```
 
 All `url("static/img/...")` in CSS and `data-bg="static/img/..."` in HTML are validated at build time.
