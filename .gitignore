@@ -4,6 +4,7 @@ node_modules/
 .codex
 .playwright-mcp/
 claudedocs/
+.taste-skill/
 agent-docs/
 verify-*.png
 .DS_Store
