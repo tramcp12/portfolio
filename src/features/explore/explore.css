@@ -108,14 +108,15 @@
 }
 
 #cp12-wrap .explore-cat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
   margin-top: var(--sp-1);
   color: var(--text-accent);
   font-size: var(--fs-caption);
 }
 
 #cp12-wrap .explore-pick {
-  display: inline-block;
-  margin-inline-start: var(--sp-2);
   padding: 2px var(--sp-2);
   border-radius: var(--radius-1);
   background: var(--surface-muted);
