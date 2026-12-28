@@ -12,7 +12,7 @@
                 At the edge of the city
               </h2>
               <p class="location-intro" data-i18n="location.intro">
-                228/6 Đường Phù Đổng Thiên Vương, Lâm Viên - Đà Lạt, Lâm Đồng, Việt Nam — 3km from the center, 10 minutes from the night market, and right beside some of the best trails in the highlands.
+                228/6 Đường Phù Đổng Thiên Vương, Lâm Viên - Đà Lạt, Lâm Đồng, Việt Nam — 3 km from the center, 11 minutes by car from the night market, and 1.8 km from the Thung Lũng Tình Yêu trail.
               </p>
               <ul class="location-distances">
                 <li>
@@ -21,9 +21,9 @@
                   <span class="distance-time" data-i18n="location.bus.time">2 min walk</span>
                 </li>
                 <li>
-                  <span class="distance-name" data-i18n="location.trail.name">Nearest Trail</span>
-                  <span class="num" data-i18n="location.trail.dist">~2 km</span>
-                  <span class="distance-time" data-i18n="location.trail.time">10 min walk</span>
+                  <span class="distance-name" data-i18n="location.trail.name">Thung Lũng Tình Yêu trail (Valley of Love)</span>
+                  <span class="num" data-i18n="location.trail.dist">~1.8 km</span>
+                  <span class="distance-time" data-i18n="location.trail.time">24 min walk, route about 12 km</span>
                 </li>
                 <li>
                   <span class="distance-name" data-i18n="location.dalat.name">Đà Lạt City Center</span>
@@ -37,8 +37,8 @@
                 </li>
                 <li>
                   <span class="distance-name" data-i18n="location.market.name">Night Market</span>
-                  <span class="num" data-i18n="location.market.dist">~4.4 km</span>
-                  <span class="distance-time" data-i18n="location.market.time">15 min by motorbike</span>
+                  <span class="num" data-i18n="location.market.dist">~3.9 km</span>
+                  <span class="distance-time" data-i18n="location.market.time">11 min by car</span>
                 </li>
                 <li>
                   <span class="distance-name" data-i18n="location.airport.name">Liên Khương Airport</span>

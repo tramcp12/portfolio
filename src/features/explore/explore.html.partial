@@ -94,7 +94,7 @@
                   <div class="explore-route">
                     <ul class="explore-facts">
                       <li class="num" data-i18n="explore.card1.dist">3.4 km</li>
-                      <li class="num" data-i18n="explore.card1.time">15–30 min</li>
+                      <li class="num" data-i18n="explore.card1.time">10 min by car</li>
                       <li data-i18n="explore.diff.easy">Easy</li>
                     </ul>
                     <a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.9427,108.4485" class="text-link" target="_blank" rel="noopener noreferrer"><span data-i18n="explore.routeBtn">Get directions</span><span class="sr-only">: Hồ Xuân Hương</span></a>
@@ -156,8 +156,8 @@
                   </p>
                   <div class="explore-route">
                     <ul class="explore-facts">
-                      <li class="num" data-i18n="explore.card4.dist">4.4 km</li>
-                      <li class="num" data-i18n="explore.card4.time">20–30 min</li>
+                      <li class="num" data-i18n="explore.card4.dist">3.9 km</li>
+                      <li class="num" data-i18n="explore.card4.time">11 min by car</li>
                       <li data-i18n="explore.diff.easy">Easy</li>
                     </ul>
                     <a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.9416,108.4383" class="text-link" target="_blank" rel="noopener noreferrer"><span data-i18n="explore.routeBtn">Get directions</span><span class="sr-only">: Chợ đêm thành phố Đà Lạt</span></a>
