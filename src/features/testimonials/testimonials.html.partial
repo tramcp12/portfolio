@@ -28,7 +28,7 @@
                 </blockquote>
                 <footer class="testimonial-by">
                   <strong>Nhân Ái Nguyễn</strong>
-                  <span data-i18n="testimonials.r3.meta">November 2025 · Room 205</span>
+                  <span data-i18n="testimonials.r3.meta">November 2025</span>
                   <span class="testimonial-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only" data-i18n="testimonials.stars">5 out of 5 stars</span></span>
                 </footer>
               </article>
@@ -39,7 +39,7 @@
                 </blockquote>
                 <footer class="testimonial-by">
                   <strong>Hồng Luân Vi</strong>
-                  <span data-i18n="testimonials.r2.meta">October 2025 · Room 201</span>
+                  <span data-i18n="testimonials.r2.meta">October 2025</span>
                   <span class="testimonial-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only" data-i18n="testimonials.stars">5 out of 5 stars</span></span>
                 </footer>
               </article>
@@ -50,7 +50,7 @@
                 </blockquote>
                 <footer class="testimonial-by">
                   <strong>Khoa Vũ</strong>
-                  <span data-i18n="testimonials.r1.meta">September 2025 · Room 204</span>
+                  <span data-i18n="testimonials.r1.meta">September 2025</span>
                   <span class="testimonial-stars"><span aria-hidden="true">★★★★★</span><span class="sr-only" data-i18n="testimonials.stars">5 out of 5 stars</span></span>
                 </footer>
               </article>

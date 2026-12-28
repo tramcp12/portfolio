@@ -15,6 +15,9 @@
                 <p data-i18n="rooms.intro">
                   Every room has WiFi and basic furniture. The kitchen, BBQ area and parking are shared, and a 7-seat car fits.
                 </p>
+                <p data-i18n="rooms.notIncluded">
+                  Rooms have no air conditioning. Breakfast is not included.
+                </p>
                 <p data-i18n="rooms.priceTerms">
                   Prices are per night. 10% off when you book 3 days or more. No surcharge at full occupancy.
                 </p>

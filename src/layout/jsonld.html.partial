@@ -13,7 +13,7 @@
       "email": "cp12tramdungchill@gmail.com",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "228/6 Đường Phú Đồng Thiên Vương",
+        "streetAddress": "228/6 Đường Phù Đổng Thiên Vương",
         "addressLocality": "Lâm Viên - Đà Lạt",
         "addressRegion": "Lâm Đồng",
         "addressCountry": "VN"
@@ -30,9 +30,7 @@
       "checkoutTime": "12:00",
       "numberOfRooms": @ROOMS_COUNT@,
       "amenityFeature": [
-        {"@type": "LocationFeatureSpecification", "name": "WiFi", "value": true},
-        {"@type": "LocationFeatureSpecification", "name": "Air conditioning", "value": true},
-        {"@type": "LocationFeatureSpecification", "name": "Breakfast", "value": true}
+        {"@type": "LocationFeatureSpecification", "name": "WiFi", "value": true}
       ],
       "sameAs": [
         "https://www.facebook.com/tramcp12",
