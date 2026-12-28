@@ -9,113 +9,35 @@
   --cream: #f4ecd8;
   --warm-white: #fcf8ed;
   --pine: #5b6425;
-  --pine-light: #6e7354;
   --pine-dark: #31371a;
-  --pine-mid: #8c926c;
   --mist: #e4e6d2;
 
   /* Earths */
-  --earth: #8b6347;
-  --terracotta: #c4724a;
   --gold: #b3a05b;
 
   /* Darks */
   --charcoal: #2a2522;
-  --charcoal-deep: #1a1a17;
-  --slate: #4a5568;
-  --slate-light: #718096;
   --text-warm: #46413a;
-
-  /* Blues */
-  --slate-blue: #2d4a7a;
-  --slate-blue-mid: #4a6aad;
 
   /* Typography */
   --font-serif: "Palmore", "Cormorant Garamond", "Times New Roman", serif;
   --font-sans: "Fz poppin", "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-body: var(--font-sans); /* alias — faq.css and rooms.css use this name */
 
   /* Semi-transparent alpha variants (CSS-3) — derived from --gold: #b3a05b = rgb(179,160,91) */
-  --gold-10: rgba(179, 160, 91, 0.1);
   --gold-20: rgba(179, 160, 91, 0.2);
-  --gold-25: rgba(179, 160, 91, 0.25);
-  --gold-30: rgba(179, 160, 91, 0.3);
-  --gold-35: rgba(179, 160, 91, 0.35);
-  --gold-40: rgba(179, 160, 91, 0.4);
 
-  /* Gold warm — UI accent shade #c9a96e (distinct from --gold brand) */
-  --gold-warm: #c9a96e;
-  --gold-warm-3:  rgba(201, 169, 110, 0.03);
-  --gold-warm-18: rgba(201, 169, 110, 0.18);
-  --gold-warm-20: rgba(201, 169, 110, 0.2);
-  --gold-warm-25: rgba(201, 169, 110, 0.25);
-  --gold-warm-28: rgba(201, 169, 110, 0.28);
-  --gold-warm-32: rgba(201, 169, 110, 0.32);
-  --gold-warm-40: rgba(201, 169, 110, 0.4);
-
-  --mist-20: rgba(184, 202, 189, 0.2);
-  --mist-30: rgba(184, 202, 189, 0.3);
-  --mist-50: rgba(184, 202, 189, 0.5);
-
-  --pine-dark-7:  rgba(26, 48, 40, 0.07);
-  --pine-dark-80: rgba(26, 48, 40, 0.8);
   --pine-dark-85: rgba(33, 37, 18, 0.85);
   --pine-dark-88: rgba(33, 37, 18, 0.88);
   --pine-dark-90: rgba(33, 37, 18, 0.9);
-  --pine-dark-92: rgba(26, 48, 40, 0.92);
-  --pine-dark-94: rgba(33, 37, 18, 0.94);
   --pine-dark-solid: rgb(33, 37, 18);
 
-  /* Pine base shade — #2d4a3e theme-color, distinct from --pine and --pine-dark */
-  --pine-base-8:  rgba(45, 74, 62, 0.08);
-
-  --pine-29: rgba(29, 42, 38, 0.9);
-  --pine-29-25: rgba(29, 42, 38, 0.25);
-  --pine-29-75: rgba(29, 42, 38, 0.75);
-
-  /* Charcoal alpha variants — #2a2522 (matches --charcoal) */
-  --charcoal-6:  rgba(42, 37, 34, 0.06);
-  --charcoal-13: rgba(42, 37, 34, 0.13);
   --charcoal-deep-95: rgba(26, 26, 23, 0.95);
-
-  /* Terracotta alpha variants — #c4724a (matches --terracotta) */
-  --terracotta-30: rgba(196, 114, 74, 0.3);
-  --terracotta-40: rgba(196, 114, 74, 0.4);
 
   /* Cream alpha variants — derived from --warm-white: #fcf8ed = rgb(253,250,245) */
   --cream-90: rgba(253, 250, 245, 0.9);
-  --cream-95: rgba(253, 250, 245, 0.95);
-  --cream-warm-15: rgba(245, 240, 232, 0.15);
 
   /* White surface overlays — used over dark sections (footer, video, dots) */
-  --white: #fff;
-  --white-2:  rgba(255, 255, 255, 0.02);
-  --white-5:  rgba(255, 255, 255, 0.05);
-  --white-10: rgba(255, 255, 255, 0.1);
   --white-15: rgba(255, 255, 255, 0.15);
-  --white-80: rgba(255, 255, 255, 0.8);
-
-  /* Black overlays — for image/video tone-down */
-  --black-30: rgba(0, 0, 0, 0.3);
-  --black-40: rgba(0, 0, 0, 0.4);
-  --black-50: rgba(0, 0, 0, 0.5);
-
-  /* Single-use gradient stops — kept as tokens so INV-18 stays strict */
-  --cool-blue-20: rgba(74, 106, 173, 0.2);
-  --cool-blue-light-30: rgba(150, 170, 230, 0.3);
-  --sun-highlight-6: rgba(255, 200, 130, 0.06);
-
-  /* Gradient interpolation stops (used in room/blog card backgrounds) */
-  --brown-deep: #6b3a22;
-  --terracotta-dark: #c45a30;
-  --pine-deep: #243d38;
-  --slate-mid: #5a6a84;
-  --brown-dark: #5c3318;
-  --earth-warm: #b86040;
-  --blue-deep: #3a5a9a;
-  --indigo-muted: #3d5490;
-
-  /* Layout */
 
   /* ============================================================
    * Design system v2 — UX/UI redesign foundations (T1.1)
@@ -136,13 +58,7 @@
   --fs-h4: 1.5rem;
   --fs-h3: 1.95rem;
   --fs-h2: 2.45rem;
-  --fs-h1: 3.05rem;
-  --fs-display: 4.8rem;
   --fs-display-fluid: clamp(2.5rem, 1.55rem + 4.1vw, 5rem);
-
-  /* Numeric data display — used with .num class */
-  --fs-data-sm: 1.4rem;
-  --fs-data-lg: 2.6rem;
 
   /* Line-height ladder */
   --lh-tight: 1.08;
@@ -150,20 +66,13 @@
   --lh-body: 1.65;
   --lh-loose: 1.35;
 
-  /* Letter-spacing ladder */
-  --ls-tight: -0.02em;
-  --ls-wide: 0.18em;
-
   /* Z-index stacking ladder — canonical, single declaration.
      Hierarchy: in-flow → sticky → nav → dots → modal (modal dominates). */
-  --z-base:      0;        /* default flow */
-  --z-content:   1;        /* in-flow stacked elements (cards, overlays) */
   --z-raised:    2;        /* raised elements within a section */
   --z-sticky:    10;       /* sticky elements within scroll containers (e.g., modal close btn) */
   --z-nav:       1000;     /* top-level navigation bar */
   --z-dots:      2000;     /* page-section dot navigator + next-btn — above nav, below modal */
   --z-modal:     9000;     /* full-screen modal / video overlay — dominates */
-
 
   /* Spacing scale — strict 4px grid */
   --sp-1: 4px;
@@ -175,13 +84,11 @@
   --sp-7: 48px;
   --sp-8: 64px;
   --sp-9: 96px;
-  --sp-10: 128px;
 
   /* Semantic surfaces */
   --surface-base: var(--cream);
   --surface-elevated: var(--warm-white);
   --surface-inverse: var(--pine-dark);
-  --surface-tonal: rgba(26, 48, 40, 0.04);
 
   /* Semantic text */
   --text-primary: var(--charcoal);
@@ -193,12 +100,10 @@
   /* Semantic borders */
   --border-subtle: rgba(49, 55, 26, 0.16);
   --border-default: rgba(49, 55, 26, 0.32);
-  --border-strong: var(--pine);
 
   /* Semantic interactive */
   --interactive-primary: var(--pine);
   --interactive-primary-hover: var(--pine-dark);
-  --interactive-accent: var(--gold);
 
   /* Text and controls on the one dark surface (booking + footer) */
   --text-inverse-accent: #d8c987;
@@ -210,123 +115,36 @@
   /* Semantic bridge aliases for feature/layout migration */
   --surface-muted: var(--mist);
   --surface-inverse-strong: var(--charcoal);
-  --surface-inverse-deep: var(--charcoal-deep);
-  --surface-brand: var(--pine);
-  --surface-brand-light: var(--pine-light);
-  --surface-brand-mid: var(--pine-mid);
-  --surface-accent: var(--terracotta);
-  --surface-earth: var(--earth);
-  --surface-cool: var(--slate-blue);
-  --surface-cool-mid: var(--slate-blue-mid);
-  --text-earth: var(--earth);
-  --text-subtle: var(--slate);
-  --text-soft: var(--slate-light);
-  --border-accent: var(--gold);
-  --border-accent-soft: var(--gold-40);
-  --surface-inverse-translucent: var(--pine-dark-80);
-  --surface-inverse-glass: var(--pine-dark-90);
-  --surface-inverse-solid: var(--pine-dark-92);
   --surface-frosted-nav: var(--cream-90);
-  --surface-dark-nav: var(--pine-dark-92);
   --surface-modal-backdrop: var(--pine-dark-88);
   --surface-video-backdrop: var(--charcoal-deep-95);
-  --border-mobile-divider: var(--cream-warm-15);
-  --surface-modal-chrome: var(--pine-dark-94);
   --surface-modal-control-hover: var(--white-15);
   --surface-modal-close: var(--pine-dark-85);
   --surface-modal-close-hover: var(--pine-dark-solid);
-  --surface-floating-control: var(--pine-29-75);
-  --surface-progress-dot: var(--white-35);
-  --surface-progress-dot-dark: var(--white-40);
-  --surface-progress-dot-light: var(--pine-29-25);
-  --surface-progress-tooltip: var(--pine-29);
-  --surface-dark-card: var(--white-5);
-  --surface-dark-card-hover: var(--white-10);
-  --surface-price-badge: var(--cream-95);
 
   /* Semantic aliases for palette leakage (INV-18 Fix) */
-  --surface-accent-warm: var(--gold-warm);
-  --surface-accent-warm-3: var(--gold-warm-3);
-  --surface-accent-warm-18: var(--gold-warm-18);
-  --surface-accent-warm-20: var(--gold-warm-20);
-  --surface-accent-warm-28: var(--gold-warm-28);
-  --surface-accent-warm-32: var(--gold-warm-32);
-  --surface-accent-warm-40: var(--gold-warm-40);
-  --surface-muted-soft: var(--mist-30);
-  --surface-muted-mid: rgba(184, 202, 189, 0.7); /* Fixed missing --mist-70 */
-  --surface-brand-translucent: var(--pine-29-75);
-  --surface-tonal-soft: var(--pine-base-8);
-  --surface-highlight-soft: var(--sun-highlight-6);
-  --surface-overlay-dark-light: var(--black-30);
-  --surface-overlay-dark: var(--black-40);
-  --surface-cool-soft: var(--cool-blue-20);
-  --surface-cool-light: var(--cool-blue-light-30);
-  --text-inverse-soft: var(--white-80);
-  --typography-body: var(--font-body);
   --typography-sans: var(--font-sans);
   --typography-serif: var(--font-serif);
-  --gradient-earth-deep-semantic: var(--gradient-earth-deep);
-  --gradient-earth-warm-semantic: var(--gradient-earth-warm);
-  --gradient-cool-deep-semantic: var(--gradient-cool-deep);
-  --gradient-cool-indigo-semantic: var(--gradient-cool-indigo);
-
-  --gradient-earth-deep: var(--brown-dark);
-
-  --gradient-earth-warm: var(--earth-warm);
-  --gradient-cool-deep: var(--blue-deep);
-  --gradient-cool-indigo: var(--indigo-muted);
 
   /* Motion — easing curves */
   --ease-default: ease;
-  --ease-in-out: ease-in-out;
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);   /* Material standard */
   --ease-out-quart: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out-quad: cubic-bezier(0.45, 0, 0.55, 1);
 
   /* Motion — durations */
   --dur-instant: 50ms;
-  --dur-100: 100ms;
-  --dur-1: 120ms;
   --dur-150: 150ms;
   --dur-200: 200ms;
   --dur-2: 220ms;
-  --dur-250: 250ms;
   --dur-280: 280ms;
-  --dur-300: 300ms;
   --dur-320: 320ms;
-  --dur-350: 350ms;
   --dur-3: 380ms;
-  --dur-400: 400ms;
-  --dur-440: 440ms;
-  --dur-450: 450ms;
-  --dur-480: 480ms;
-  --dur-500: 500ms;
-  --dur-550: 550ms;
-  --dur-600: 600ms;
-  --dur-4: 640ms;
   --dur-700: 700ms;
-  --dur-pause: 800ms;     /* held entrance animations */
-  --dur-850: 850ms;
-  --dur-900: 900ms;
-  --dur-scroll-pulse: 2000ms;
-  --dur-cycle: 2400ms;    /* infinite pulse loops */
-
-  /* Elevation */
-  --shadow-1: 0 1px 2px rgba(26, 48, 40, 0.06);
-  --shadow-2: 0 4px 12px rgba(26, 48, 40, 0.08);
-  --shadow-3: 0 12px 32px rgba(26, 48, 40, 0.12);
-  --shadow-room-card: 0 1px 8px var(--pine-dark-7);
-  --shadow-accent-soft: 0 4px 12px var(--gold-25);
-  --shadow-accent-ring: 0 0 0 3px var(--gold-warm-25);
-  --shadow-warm-hover: 0 4px 14px var(--terracotta-30);
-  --shadow-modal-action: 0 6px 20px var(--terracotta-30);
 
   /* Border radius */
-  --radius-0: 0;
   --radius-1: 2px;
   --radius-2: 4px;
-  --radius-3: 8px;
-  --radius-pill: 999px;
 
   /* Page rhythm — shared by every section */
   --page-gutter: clamp(16px, 4vw, 48px);
@@ -336,7 +154,6 @@
   --nav-height: 72px;
 
   /* Container widths */
-  --container-narrow: 720px;
   --container-default: 1200px;
 
   /* Focus ring — dark surfaces override --focus-color */
@@ -378,6 +195,10 @@ body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+#cp12-wrap p {
+  text-wrap: pretty;
 }
 
 #cp12-wrap button {
@@ -1006,6 +827,7 @@ html.i18n-loading [data-i18n-html] {
   font-size: var(--fs-h3);
   font-weight: 600;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
 #cp12-wrap .about-quote figcaption {
@@ -1305,6 +1127,17 @@ html.i18n-loading [data-i18n-html] {
   }
 }
 
+/* Two columns: the sixth place closes the grid at full width */
+@media (640px < width <= 1000px) {
+  #cp12-wrap .explore-card:last-child {
+    grid-column: span 2;
+  }
+
+  #cp12-wrap .explore-card:last-child .explore-card-img {
+    aspect-ratio: 2 / 1;
+  }
+}
+
 @media (width <= 640px) {
   #cp12-wrap .travel-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1459,6 +1292,7 @@ html.i18n-loading [data-i18n-html] {
   font-size: var(--fs-lead);
   font-weight: 500;
   line-height: 1.5;
+  text-wrap: balance;
 }
 
 /* ── Hero responsive rules ───────────────────────────────── */
@@ -1822,6 +1656,11 @@ html.i18n-loading [data-i18n-html] {
 }
 
 
+/* Belongs to the guest count above it */
+#cp12-wrap .room-modal-extra-bed {
+  margin-top: calc(var(--sp-2) * -1);
+}
+
 #cp12-wrap .room-modal-desc {
   line-height: var(--lh-body);
 }
@@ -1987,8 +1826,8 @@ html.i18n-loading [data-i18n-html] {
 
 #cp12-wrap .room-prices {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-6);
+  gap: var(--sp-5);
+  white-space: nowrap;
 }
 
 #cp12-wrap .room-prices dt {
@@ -2094,31 +1933,48 @@ html.i18n-loading [data-i18n-html] {
   aspect-ratio: 3 / 2;
 }
 
-/* ── The double room: one wide photo with its text beside it ── */
+/* ── The double room: one wide photo with everything about it beside it ──
+ * The list and card dissolve into the group's grid so the photo can sit next
+ * to the heading and prices while the reading order stays heading, prices, room. */
 
-#cp12-wrap .room-group--double .room-list {
-  grid-template-columns: 1fr;
-}
+@media (width > 1000px) {
+  #cp12-wrap .room-group--double {
+    position: relative;
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+  }
 
-#cp12-wrap .room-group--double .room-card {
-  display: grid;
-  grid-template-columns: calc((200% - var(--sp-6)) / 3) minmax(0, 1fr);
-  gap: var(--sp-6);
-  align-items: start;
-}
+  #cp12-wrap .room-group--double .room-list,
+  #cp12-wrap .room-group--double .room-card {
+    display: contents;
+  }
 
-#cp12-wrap .room-group--double .room-photo {
-  aspect-ratio: 16 / 9;
-}
+  #cp12-wrap .room-group--double .room-photo {
+    grid-row: 1 / -1;
+    grid-column: 1;
+    aspect-ratio: 2 / 1;
+  }
 
-#cp12-wrap .room-group--double .room-body {
-  padding: 0;
-}
+  #cp12-wrap .room-group--double .room-group-head,
+  #cp12-wrap .room-group--double .room-prices,
+  #cp12-wrap .room-group--double .room-body {
+    grid-column: 2;
+  }
 
-#cp12-wrap .room-group--double .room-photo-btn::before {
-  inset: 0 auto 0 0;
-  inline-size: calc((200% - var(--sp-6)) / 3);
-  aspect-ratio: auto;
+  #cp12-wrap .room-group--double .room-body {
+    align-self: end;
+  }
+
+  /* The card no longer has a box, so measure the photo from the group */
+  #cp12-wrap .room-group--double .room-card {
+    position: static;
+  }
+
+  #cp12-wrap .room-group--double .room-photo-btn::before {
+    inset: 0 auto 0 0;
+    inline-size: calc((200% - var(--sp-6)) / 3);
+    aspect-ratio: auto;
+  }
 }
 
 /* ── Not open yet ── */
@@ -2146,6 +2002,13 @@ html.i18n-loading [data-i18n-html] {
 
 /* ── Rooms responsive rules ──────────────────────────────── */
 
+/* Narrow columns: keep both English prices on one line */
+@media (width <= 1200px) {
+  #cp12-wrap .room-prices dd {
+    font-size: 1.125rem;
+  }
+}
+
 @media (width <= 1000px) {
   #cp12-wrap .rooms-header,
   #cp12-wrap .rooms-groups {
@@ -2158,7 +2021,7 @@ html.i18n-loading [data-i18n-html] {
     grid-column: auto;
     grid-row: auto;
     grid-template-rows: none;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr max-content;
     align-items: end;
   }
 
@@ -2167,11 +2030,35 @@ html.i18n-loading [data-i18n-html] {
   }
 
   #cp12-wrap .room-group--double .room-list {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   #cp12-wrap .room-soon {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Tablet: three rooms in a row, and the only room of its kind beside its photo */
+@media (640px < width <= 1000px) {
+  #cp12-wrap .room-group--single-balcony .room-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #cp12-wrap .room-group--single-outside .room-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #cp12-wrap .room-group--single-outside .room-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--sp-6);
+    align-items: end;
+  }
+
+  #cp12-wrap .room-group--single-outside .room-photo-btn::before {
+    inset: 0 auto 0 0;
+    inline-size: calc((100% - var(--sp-6)) / 2);
+    aspect-ratio: auto;
   }
 }
 
@@ -2183,8 +2070,7 @@ html.i18n-loading [data-i18n-html] {
   #cp12-wrap .room-group,
   #cp12-wrap .room-group--single,
   #cp12-wrap .room-group--single-outside,
-  #cp12-wrap .room-group .room-list,
-  #cp12-wrap .room-group--double .room-card {
+  #cp12-wrap .room-group .room-list {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -2192,34 +2078,15 @@ html.i18n-loading [data-i18n-html] {
     row-gap: var(--sp-2);
   }
 
-  #cp12-wrap .room-group--double .room-card {
-    gap: var(--sp-3);
-  }
-
-  #cp12-wrap .room-group--double .room-photo {
-    aspect-ratio: 3 / 2;
-  }
-
-  #cp12-wrap .room-group--double .room-photo-btn::before {
-    inset: 0 0 auto;
-    inline-size: auto;
-    aspect-ratio: 3 / 2;
-  }
-
   /* Prices stay on screen while you scroll through the rooms they apply to */
   #cp12-wrap .room-group > .room-prices {
     position: sticky;
     top: var(--nav-height);
     z-index: var(--z-raised);
-    flex-wrap: nowrap;
     justify-content: space-between;
     gap: var(--sp-4);
     padding: var(--sp-2) 0;
     background: var(--surface-elevated);
-  }
-
-  #cp12-wrap .room-prices dd {
-    font-size: var(--fs-lead);
   }
 }
 

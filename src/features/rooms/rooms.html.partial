@@ -21,6 +21,9 @@
                 <p data-i18n="rooms.times">
                   Check-in from 14:00, check-out before 12:00.
                 </p>
+                <p data-i18n="rooms.extraBed">
+                  Each bed sleeps 2. Need an extra bed? Tell us before you book.
+                </p>
               </div>
             </header>
 

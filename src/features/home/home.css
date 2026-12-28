@@ -61,6 +61,7 @@
   font-size: var(--fs-lead);
   font-weight: 500;
   line-height: 1.5;
+  text-wrap: balance;
 }
 
 /* ── Hero responsive rules ───────────────────────────────── */

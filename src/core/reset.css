@@ -33,6 +33,10 @@ body {
   box-sizing: border-box;
 }
 
+#cp12-wrap p {
+  text-wrap: pretty;
+}
+
 #cp12-wrap button {
   font-family: inherit;
 }

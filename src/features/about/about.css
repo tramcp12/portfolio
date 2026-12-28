@@ -53,6 +53,7 @@
   font-size: var(--fs-h3);
   font-weight: 600;
   line-height: 1.25;
+  text-wrap: balance;
 }
 
 #cp12-wrap .about-quote figcaption {

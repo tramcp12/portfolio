@@ -161,6 +161,17 @@
   }
 }
 
+/* Two columns: the sixth place closes the grid at full width */
+@media (640px < width <= 1000px) {
+  #cp12-wrap .explore-card:last-child {
+    grid-column: span 2;
+  }
+
+  #cp12-wrap .explore-card:last-child .explore-card-img {
+    aspect-ratio: 2 / 1;
+  }
+}
+
 @media (width <= 640px) {
   #cp12-wrap .travel-grid {
     grid-template-columns: minmax(0, 1fr);

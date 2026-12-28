@@ -200,7 +200,7 @@
                     <ul class="explore-facts">
                       <li class="num" data-i18n="explore.card6.dist">7.4 km</li>
                       <li class="num" data-i18n="explore.card6.time">30–45 min</li>
-                      <li data-i18n="explore.diff.easyMed">Easy to medium</li>
+                      <li data-i18n="explore.diff.easyMed">Easy–medium</li>
                     </ul>
                     <a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.9037,108.4352" class="text-link" target="_blank" rel="noopener noreferrer"><span data-i18n="explore.routeBtn">Get directions</span><span class="sr-only">: Thiền viện Trúc Lâm Đà Lạt</span></a>
                   </div>

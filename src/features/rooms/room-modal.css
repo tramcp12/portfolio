@@ -189,6 +189,11 @@
 }
 
 
+/* Belongs to the guest count above it */
+#cp12-wrap .room-modal-extra-bed {
+  margin-top: calc(var(--sp-2) * -1);
+}
+
 #cp12-wrap .room-modal-desc {
   line-height: var(--lh-body);
 }
