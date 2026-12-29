@@ -128,6 +128,7 @@
   /* Typography scale — modular 1.25 (Major Third) */
   --fs-micro: 0.65rem;
   --fs-caption: 0.8rem;
+  --fs-small: 0.875rem;
   --fs-body: 1rem;
   --fs-lead: 1.25rem;
   --fs-h4: 1.5rem;
@@ -233,6 +234,7 @@
   --surface-dark-card: var(--white-5);
   --surface-dark-card-hover: var(--white-10);
   --surface-price-badge: var(--cream-95);
+  --surface-print: var(--white); /* white border of the photo prints on the room cards */
 
   /* Semantic aliases for palette leakage (INV-18 Fix) */
   --surface-accent-warm: var(--gold-warm);

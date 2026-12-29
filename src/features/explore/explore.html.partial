@@ -24,7 +24,8 @@
                 <div
                   class="filter-tabs"
                   role="tablist"
-                  aria-label="Filter by category"
+                  data-i18n-aria-label="explore.filter.aria"
+                  aria-label="Filter places by type"
                 >
                   <button
                     type="button"
@@ -35,9 +36,8 @@
                     aria-controls="travel-tabpanel"
                     tabindex="0"
                     data-filter="all"
-                    data-i18n="explore.filter.all"
                   >
-                    All
+                    <span data-i18n="explore.filter.all">All</span> <span class="tab-count num"></span>
                   </button>
                   <button
                     type="button"
@@ -49,7 +49,7 @@
                     tabindex="-1"
                     data-filter="running"
                   >
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-runner"></use></svg> <span data-i18n="explore.filter.running">Running</span>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-runner"></use></svg> <span data-i18n="explore.filter.running">Running</span> <span class="tab-count num"></span>
                   </button>
                   <button
                     type="button"
@@ -61,7 +61,7 @@
                     tabindex="-1"
                     data-filter="food"
                   >
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bowl"></use></svg> <span data-i18n="explore.filter.food">Food</span>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bowl"></use></svg> <span data-i18n="explore.filter.food">Food</span> <span class="tab-count num"></span>
                   </button>
                   <button
                     type="button"
@@ -73,7 +73,7 @@
                     tabindex="-1"
                     data-filter="nature"
                   >
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tent"></use></svg> <span data-i18n="explore.filter.nature">Nature</span>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tent"></use></svg> <span data-i18n="explore.filter.nature">Nature</span> <span class="tab-count num"></span>
                   </button>
                 </div>
               </div>
@@ -95,138 +95,180 @@
             >
               <p class="explore-empty sr-only" data-i18n="explore.empty">No places found in this category.</p>
 
-              <!-- Card 1: Hồ Xuân Hương -->
-              <div class="explore-card" data-category="running">
-                <div class="explore-card-img">
-                  <div class="explore-card-img-bg cp12-lazy" data-bg="static/img/travel/lake-run.jpg"></div>
-                  <div class="tag tag--accent"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-runner"></use></svg> <span data-i18n="explore.runnersPick">Runner's Pick</span></div>
-                </div>
+              <!-- Hồ Xuân Hương -->
+              <article class="explore-card is-wide" data-category="running" data-lead>
+                <div class="explore-photo explore-photo--lake-run cp12-lazy" data-bg="static/img/travel/lake-run-large.webp" data-bg-small="static/img/travel/lake-run-small.webp"></div>
                 <div class="explore-body">
-                  <p class="eyebrow" data-i18n="explore.card1.cat">Running &middot; Lakeside</p>
-                  <h3 class="explore-name" data-i18n="explore.card1.name">Hồ Xuân Hương</h3>
-                  <p class="explore-highlight" data-i18n="explore.card1.highlight">
-                    Active recovery done right. Start with an easy, crisp 5km 
-                    shakeout run around the lake. At 1,500m elevation, a morning 
-                    jog here hits different.
-                  </p>
-                  <div class="route-link">
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"></use></svg> <span class="num" data-i18n="explore.card1.dist">3.4 km</span></span>
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span class="num" data-i18n="explore.card1.time">10 min by car</span></span>
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg> <span data-i18n="explore.diff.easy">EASY</span></span>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=H%E1%BB%93%20Xu%C3%A2n%20H%C6%B0%C6%A1ng%2C%20%C4%90%C3%A0%20L%E1%BA%A1t&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg> <span data-i18n="explore.routeBtn">ROUTE</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+                  <div class="explore-head">
+                    <h3 class="explore-name" data-i18n="explore.card1.name">Hồ Xuân Hương</h3>
+                    <p class="explore-type" data-i18n="explore.card1.cat">Running &middot; Lakeside</p>
+                    <p class="explore-pick"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-runner"></use></svg><span data-i18n="explore.runnersPick">Runner's pick</span></p>
+                  </div>
+                  <p class="explore-desc" data-i18n="explore.card1.highlight">A gentle loop around the lake, good for a morning run. The Trạm group runs here too: message us about the next run.</p>
+                  <dl class="explore-run">
+                    <div class="explore-fact explore-fact--span2">
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-loop"></use></svg><span data-i18n="explore.fact.loop">Loop</span></dt>
+                      <dd class="num" data-i18n="explore.card1.run">5 km</dd>
+                    </div>
+                    <div class="explore-fact">
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span data-i18n="explore.fact.diff">Difficulty</span></dt>
+                      <dd data-i18n="explore.diff.easy">Easy</dd>
+                    </div>
+                  </dl>
+                  <div class="explore-from">
+                    <dl>
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-car"></use></svg><span data-i18n="explore.fact.from">From Trạm</span></dt>
+                      <dd class="num"><span data-i18n="explore.card1.dist">3.4 km</span> &middot; <span data-i18n="explore.card1.time">10 min by car</span></dd>
+                    </dl>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=H%E1%BB%93%20Xu%C3%A2n%20H%C6%B0%C6%A1ng%2C%20%C4%90%C3%A0%20L%E1%BA%A1t&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="explore-go" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg><span data-i18n="explore.routeBtn">Directions</span><span class="sr-only">: <span data-i18n="explore.card1.name">Hồ Xuân Hương</span></span></a>
                   </div>
                 </div>
-              </div>
+              </article>
 
-              <!-- Card 2: Vườn Hoa Thành Phố Đà Lạt -->
-              <div class="explore-card" data-category="nature">
-                <div class="explore-card-img">
-                  <div class="explore-card-img-bg cp12-lazy" data-bg="static/img/travel/flower-garden.jpg"></div>
-                </div>
+              <!-- Vườn hoa thành phố Đà Lạt -->
+              <article class="explore-card" data-category="nature">
+                <div class="explore-photo explore-photo--flower-garden cp12-lazy" data-bg="static/img/travel/flower-garden-large.webp" data-bg-small="static/img/travel/flower-garden-small.webp"></div>
                 <div class="explore-body">
-                  <p class="eyebrow" data-i18n="explore.card2.cat">Nature &middot; Photography</p>
-                  <h3 class="explore-name" data-i18n="explore.card2.name">Vườn Hoa Thành Phố Đà Lạt</h3>
-                  <p class="explore-highlight" data-i18n="explore.card2.highlight">
-                    The city's iconic flower park overlooking Xuan Huong Lake. 
-                    Features hundreds of flower species including hydrangeas, 
-                    orchids, and roses perfectly curated.
-                  </p>
-                  <div class="route-link">
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"></use></svg> <span class="num" data-i18n="explore.card2.dist">3.0 km</span></span>
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span class="num" data-i18n="explore.card2.time">9 min by car</span></span>
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg> <span data-i18n="explore.diff.easy">EASY</span></span>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=V%C6%B0%E1%BB%9Dn%20hoa%20th%C3%A0nh%20ph%E1%BB%91%20%C4%90%C3%A0%20L%E1%BA%A1t&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg> <span data-i18n="explore.routeBtn">ROUTE</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+                  <div class="explore-head">
+                    <h3 class="explore-name" data-i18n="explore.card2.name">Vườn hoa thành phố Đà Lạt</h3>
+                    <p class="explore-type" data-i18n="explore.card2.cat">Nature &middot; Photography</p>
+                  </div>
+                  <p class="explore-desc" data-i18n="explore.card2.highlight">A flower park looking out over Xuân Hương Lake, with hundreds of kinds of flowers.</p>
+                  <dl class="explore-offer">
+                    <div class="explore-fact">
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-flower"></use></svg><span data-i18n="explore.fact.see">What's there</span></dt>
+                      <dd data-i18n="explore.card2.see">Hydrangeas, orchids, roses</dd>
+                    </div>
+                  </dl>
+                  <div class="explore-from">
+                    <dl>
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-car"></use></svg><span data-i18n="explore.fact.from">From Trạm</span></dt>
+                      <dd class="num"><span data-i18n="explore.card2.dist">3.0 km</span> &middot; <span data-i18n="explore.card2.time">9 min by car</span></dd>
+                    </dl>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=V%C6%B0%E1%BB%9Dn%20hoa%20th%C3%A0nh%20ph%E1%BB%91%20%C4%90%C3%A0%20L%E1%BA%A1t&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="explore-go" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg><span data-i18n="explore.routeBtn">Directions</span><span class="sr-only">: <span data-i18n="explore.card2.name">Vườn hoa thành phố Đà Lạt</span></span></a>
                   </div>
                 </div>
-              </div>
+              </article>
 
-              <!-- Card 3: Đỉnh núi Langbiang -->
-              <div class="explore-card" data-category="nature">
-                <div class="explore-card-img">
-                  <div class="explore-card-img-bg cp12-lazy" data-bg="static/img/travel/langbiang.jpg"></div>
-                </div>
+              <!-- Chợ đêm thành phố Đà Lạt -->
+              <article class="explore-card" data-category="food">
+                <div class="explore-photo explore-photo--night-market cp12-lazy" data-bg="static/img/travel/night-market-large.webp" data-bg-small="static/img/travel/night-market-small.webp"></div>
                 <div class="explore-body">
-                  <p class="eyebrow" data-i18n="explore.card3.cat">Trail Running &middot; Mountain</p>
-                  <h3 class="explore-name" data-i18n="explore.card3.name">Đỉnh núi Langbiang</h3>
-                  <p class="explore-highlight" data-i18n="explore.card3.highlight">
-                    2,167m - The Roof of Da Lat. Skip the easy Radar Peak road to 
-                    tackle the real 10.6km loop up Ba Mountain. That last 360m push 
-                    with 717m total elevation gain tests every muscle.
-                  </p>
-                  <div class="route-link">
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"></use></svg> <span class="num" data-i18n="explore.card3.dist">9.3 km</span></span>
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span class="num" data-i18n="explore.card3.time">19 min by car to the foot</span></span>
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg> <span data-i18n="explore.diff.hard">HARD</span></span>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Khu%20du%20l%E1%BB%8Bch%20Langbiang%2C%20%C4%90%C3%A0%20L%E1%BA%A1t&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg> <span data-i18n="explore.routeBtn">ROUTE</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+                  <div class="explore-head">
+                    <h3 class="explore-name" data-i18n="explore.card4.name">Chợ đêm thành phố Đà Lạt</h3>
+                    <p class="explore-type" data-i18n="explore.card4.cat">Food and culture</p>
+                  </div>
+                  <p class="explore-desc" data-i18n="explore.card4.highlight">Hot food in the cold mountain air, a good stop after a day of running or hiking.</p>
+                  <dl class="explore-offer">
+                    <div class="explore-fact">
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bowl"></use></svg><span data-i18n="explore.fact.try">Try</span></dt>
+                      <dd data-i18n="explore.card4.try">Bánh tráng nướng (grilled rice paper), hot soy milk</dd>
+                    </div>
+                  </dl>
+                  <div class="explore-from">
+                    <dl>
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-car"></use></svg><span data-i18n="explore.fact.from">From Trạm</span></dt>
+                      <dd class="num"><span data-i18n="explore.card4.dist">3.9 km</span> &middot; <span data-i18n="explore.card4.time">11 min by car</span></dd>
+                    </dl>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.9416,108.4383&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="explore-go" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg><span data-i18n="explore.routeBtn">Directions</span><span class="sr-only">: <span data-i18n="explore.card4.name">Chợ đêm thành phố Đà Lạt</span></span></a>
                   </div>
                 </div>
-              </div>
+              </article>
 
-              <!-- Card 4: Chợ đêm thành phố Đà Lạt -->
-              <div class="explore-card" data-category="food">
-                <div class="explore-card-img">
-                  <div class="explore-card-img-bg cp12-lazy" data-bg="static/img/travel/night-market.jpg"></div>
-                </div>
+              <!-- Thiền viện Trúc Lâm Đà Lạt -->
+              <article class="explore-card" data-category="running nature">
+                <div class="explore-photo explore-photo--zen-monastery cp12-lazy" data-bg="static/img/travel/zen-monastery-large.webp" data-bg-small="static/img/travel/zen-monastery-small.webp"></div>
                 <div class="explore-body">
-                  <p class="eyebrow" data-i18n="explore.card4.cat">Food &amp; Culture</p>
-                  <h3 class="explore-name" data-i18n="explore.card4.name">Chợ đêm thành phố Đà Lạt</h3>
-                  <p class="explore-highlight" data-i18n="explore.card4.highlight">
-                    Swap your trail shoes for sandals. Replenish your calories with 
-                    authentic bánh tráng nướng and hot soy milk in the chilly mountain 
-                    air after a big hike.
-                  </p>
-                  <div class="route-link">
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"></use></svg> <span class="num" data-i18n="explore.card4.dist">3.9 km</span></span>
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span class="num" data-i18n="explore.card4.time">11 min by car</span></span>
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg> <span data-i18n="explore.diff.easy">EASY</span></span>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.9416,108.4383&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg> <span data-i18n="explore.routeBtn">ROUTE</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+                  <div class="explore-head">
+                    <h3 class="explore-name" data-i18n="explore.card6.name">Thiền viện Trúc Lâm Đà Lạt</h3>
+                    <p class="explore-type" data-i18n="explore.card6.cat">Monastery &middot; Trail running</p>
+                  </div>
+                  <p class="explore-desc" data-i18n="explore.card6.highlight">Take the cable car up to the monastery, then run the pine trail back down to town. Go early in the morning, before the tour groups.</p>
+                  <dl class="explore-run">
+                    <div class="explore-fact explore-fact--span2">
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-slope"></use></svg><span data-i18n="explore.fact.down">Downhill run</span></dt>
+                      <dd class="num" data-i18n="explore.card6.run">4 km</dd>
+                    </div>
+                    <div class="explore-fact">
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span data-i18n="explore.fact.diff">Difficulty</span></dt>
+                      <dd data-i18n="explore.diff.easyMed">Easy–medium</dd>
+                    </div>
+                  </dl>
+                  <div class="explore-from">
+                    <dl>
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-car"></use></svg><span data-i18n="explore.fact.from">From Trạm</span></dt>
+                      <dd class="num"><span data-i18n="explore.card6.dist">9.2 km</span> &middot; <span data-i18n="explore.card6.time">25 min by car</span></dd>
+                    </dl>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.9037,108.4352&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="explore-go" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg><span data-i18n="explore.routeBtn">Directions</span><span class="sr-only">: <span data-i18n="explore.card6.name">Thiền viện Trúc Lâm Đà Lạt</span></span></a>
                   </div>
                 </div>
-              </div>
+              </article>
 
-              <!-- Card 5: Đồi chè Cầu Đất Đà Lạt -->
-              <div class="explore-card" data-category="nature">
-                <div class="explore-card-img">
-                  <div class="explore-card-img-bg cp12-lazy" data-bg="static/img/travel/hill-loop.jpg"></div>
-                </div>
+              <!-- Đỉnh núi Langbiang -->
+              <article class="explore-card" data-category="running nature">
+                <div class="explore-photo explore-photo--langbiang cp12-lazy" data-bg="static/img/travel/langbiang-large.webp" data-bg-small="static/img/travel/langbiang-small.webp"></div>
                 <div class="explore-body">
-                  <p class="eyebrow" data-i18n="explore.card5.cat">Nature &middot; Photography</p>
-                  <h3 class="explore-name" data-i18n="explore.card5.name">Đồi chè Cầu Đất Đà Lạt</h3>
-                  <p class="explore-highlight" data-i18n="explore.card5.highlight">
-                    Dial in the vert for Dalat Ultra Trail! The 20.7-mile loop transitions 
-                    from smooth dirt roads to technical rocky descents. Log 1,200m D+ 
-                    before the heat hits.
-                  </p>
-                  <div class="route-link">
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"></use></svg> <span class="num" data-i18n="explore.card5.dist">25.7 km</span></span>
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span class="num" data-i18n="explore.card5.time">54 min by car</span></span>
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg> <span data-i18n="explore.diff.easy">EASY</span></span>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%E1%BB%93i%20ch%C3%A8%20C%E1%BA%A7u%20%C4%90%E1%BA%A5t%20%C4%90%C3%A0%20L%E1%BA%A1t&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg> <span data-i18n="explore.routeBtn">ROUTE</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+                  <div class="explore-head">
+                    <h3 class="explore-name" data-i18n="explore.card3.name">Đỉnh núi Langbiang</h3>
+                    <p class="explore-type" data-i18n="explore.card3.cat">Trail running &middot; Mountain</p>
+                  </div>
+                  <p class="explore-desc" data-i18n="explore.card3.highlight">A trail loop up Bà mountain, with the summit at 2,167 m. For something easier, take the road up Radar Peak.</p>
+                  <dl class="explore-run">
+                    <div class="explore-fact">
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-loop"></use></svg><span data-i18n="explore.fact.loop">Loop</span></dt>
+                      <dd class="num" data-i18n="explore.card3.run">10.6 km</dd>
+                    </div>
+                    <div class="explore-fact">
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg><span data-i18n="explore.fact.climb">Climb</span></dt>
+                      <dd class="num" data-i18n="explore.card3.climb">717 m</dd>
+                    </div>
+                    <div class="explore-fact">
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span data-i18n="explore.fact.diff">Difficulty</span></dt>
+                      <dd data-i18n="explore.diff.hard">Hard</dd>
+                    </div>
+                  </dl>
+                  <div class="explore-from">
+                    <dl>
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-car"></use></svg><span data-i18n="explore.fact.from">From Trạm</span></dt>
+                      <dd class="num"><span data-i18n="explore.card3.dist">9.3 km</span> &middot; <span data-i18n="explore.card3.time">19 min by car to the foot</span></dd>
+                    </dl>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Khu%20du%20l%E1%BB%8Bch%20Langbiang%2C%20%C4%90%C3%A0%20L%E1%BA%A1t&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="explore-go" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg><span data-i18n="explore.routeBtn">Directions</span><span class="sr-only">: <span data-i18n="explore.card3.name">Đỉnh núi Langbiang</span></span></a>
                   </div>
                 </div>
-              </div>
+              </article>
 
-              <!-- Card 6: Thiền viện Trúc Lâm Đà Lạt -->
-              <div class="explore-card" data-category="nature">
-                <div class="explore-card-img">
-                  <div class="explore-card-img-bg cp12-lazy" data-bg="static/img/travel/zen-monastery.jpg"></div>
-                </div>
+              <!-- Đồi chè Cầu Đất Đà Lạt -->
+              <article class="explore-card is-wide is-flipped" data-category="running nature">
+                <div class="explore-photo explore-photo--hill-loop cp12-lazy" data-bg="static/img/travel/hill-loop-large.webp" data-bg-small="static/img/travel/hill-loop-small.webp"></div>
                 <div class="explore-body">
-                  <p class="eyebrow" data-i18n="explore.card6.cat">Culture &amp; Spirituality</p>
-                  <h3 class="explore-name" data-i18n="explore.card6.name">Thiền viện Trúc Lâm Đà Lạt</h3>
-                  <p class="explore-highlight" data-i18n="explore.card6.highlight">
-                    Take the cable car up; earn the 4km pine-trail descent back to
-                    town. Fully runnable with switchbacks — time it early morning
-                    before tour groups hit the trail.
-                  </p>
-                  <div class="route-link">
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"></use></svg> <span class="num" data-i18n="explore.card6.dist">9.2 km</span></span>
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span class="num" data-i18n="explore.card6.time">25 min by car</span></span>
-                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg> <span data-i18n="explore.diff.easyMed">EASY-MED</span></span>
-                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.9037,108.4352&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg> <span data-i18n="explore.routeBtn">ROUTE</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
+                  <div class="explore-head">
+                    <h3 class="explore-name" data-i18n="explore.card5.name">Đồi chè Cầu Đất Đà Lạt</h3>
+                    <p class="explore-type" data-i18n="explore.card5.cat">Trail running &middot; Tea hills</p>
+                  </div>
+                  <p class="explore-desc" data-i18n="explore.card5.highlight">A long loop to train for Dalat Ultra Trail, from smooth dirt roads to rocky descents. Start early, before it gets hot.</p>
+                  <dl class="explore-run">
+                    <div class="explore-fact">
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-loop"></use></svg><span data-i18n="explore.fact.loop">Loop</span></dt>
+                      <dd class="num" data-i18n="explore.card5.run">33.3 km</dd>
+                    </div>
+                    <div class="explore-fact">
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg><span data-i18n="explore.fact.climb">Climb</span></dt>
+                      <dd class="num" data-i18n="explore.card5.climb">1,200 m</dd>
+                    </div>
+                    <div class="explore-fact">
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-gauge"></use></svg><span data-i18n="explore.fact.diff">Difficulty</span></dt>
+                      <dd data-i18n="explore.diff.hard">Hard</dd>
+                    </div>
+                  </dl>
+                  <div class="explore-from">
+                    <dl>
+                      <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-car"></use></svg><span data-i18n="explore.fact.from">From Trạm</span></dt>
+                      <dd class="num"><span data-i18n="explore.card5.dist">25.7 km</span> &middot; <span data-i18n="explore.card5.time">54 min by car</span></dd>
+                    </dl>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%E1%BB%93i%20ch%C3%A8%20C%E1%BA%A7u%20%C4%90%E1%BA%A5t%20%C4%90%C3%A0%20L%E1%BA%A1t&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="explore-go" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg><span data-i18n="explore.routeBtn">Directions</span><span class="sr-only">: <span data-i18n="explore.card5.name">Đồi chè Cầu Đất Đà Lạt</span></span></a>
                   </div>
                 </div>
-              </div>
+              </article>
             </div>
             <!-- /.travel-grid -->
           </div>

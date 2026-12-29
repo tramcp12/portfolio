@@ -19,7 +19,9 @@
 
   /* Apply background-image for one element and mark it loaded */
   function loadBg(el) {
-    const src = el.dataset.bg; /* dataset read — XSS safe */
+    /* data-bg-small: optional lighter copy for phones. dataset read — XSS safe */
+    const small = window.matchMedia("(width <= 480px)").matches && el.dataset.bgSmall;
+    const src = small || el.dataset.bg;
     if (!src) return;
 
     const preload = new Image(); /* off-DOM — never inserted (P-1 safe) */

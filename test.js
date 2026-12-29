@@ -119,6 +119,32 @@ rooms.forEach(function(r, i) {
   /* Phase 8: photos must be an array (empty is allowed for draft rooms) */
   ok("rooms[" + i + "].photos is array", Array.isArray(r.photos));
 });
+rooms.filter(function(r) { return !r.comingSoon; }).forEach(function(r) {
+  var tag = "rooms.json " + r.id;
+  ok(tag + " — both prices like 585K", /^\d+K$/.test(r.price) && /^\d+K$/.test(r.priceWeekend));
+  ok(tag + " — weekend price is higher", parseInt(r.priceWeekend, 10) > parseInt(r.price, 10));
+  var keys = (r.facts || []).map(function(f) { return f.key; });
+  ok(tag + " — five facts in order", /^guests,toilet,(balcony|window),furniture,bestFor$/.test(keys.join(",")));
+  ok(tag + " — facts in both languages", (r.facts || []).every(function(f) { return f.value && f.value_vi; }));
+  ok(tag + " — balcony fact matches group", (keys.indexOf("balcony") !== -1) === (r.group === "single-balcony" || r.group === "double"));
+  var names = r.photos.map(function(p) { return path.basename(p.src, ".jpg"); });
+  ok(tag + " — four strip photos from photos[]", r.strip.length === 4 && r.strip.every(function(s) { return names.indexOf(s.photo) !== -1; }));
+  ok(tag + " — strip labels in both languages", r.strip.every(function(s) { return s.label && s.label_vi; }));
+  ok(tag + " — strip shows the bathroom only if it is in the room",
+    r.strip.some(function(s) { return /^toilet/.test(s.photo); }) === (r.group !== "single-outside"));
+  ok(tag + " — photo alt text in both languages", r.photos.every(function(p) { return p.alt && p.alt_vi; }));
+  names.forEach(function(name) {
+    ["", "-thumb"].forEach(function(suffix) {
+      var copy = "static/img/rooms/catalog/photos/gallery/" + r.id + "-" + name + suffix + ".webp";
+      ok(copy + " exists", fs.existsSync(path.join(__dirname, copy)));
+    });
+  });
+});
+["guests","toilet","balcony","window","furniture","bestFor"].forEach(function(k) {
+  ok("strings.vi/en — rooms.fact." + k, [ "vi", "en" ].every(function(l) {
+    return !!JSON.parse(fs.readFileSync("src/data/strings." + l + ".json", "utf8"))["rooms.fact." + k];
+  }));
+});
 ok("rooms.json — at least 1 featured", rooms.filter(function(r){ return r.featured; }).length >= 1);
 
 // travel.json
@@ -182,6 +208,24 @@ travel.forEach(function(t, i) {
   ok("explore fallback card" + n + " distance matches strings.en",  fallbackText(explorePartial, "explore.card" + n + ".dist")      === normalizeText(stringsEn["explore.card" + n + ".dist"]));
   ok("explore fallback card" + n + " duration matches strings.en",  fallbackText(explorePartial, "explore.card" + n + ".time")      === normalizeText(stringsEn["explore.card" + n + ".time"]));
   ok("explore fallback card" + n + " highlight matches strings.en", fallbackText(explorePartial, "explore.card" + n + ".highlight") === normalizeText(stringsEn["explore.card" + n + ".highlight"]));
+});
+
+// Each explore card: filters as in travel.json, and climb / difficulty only where there is a run
+var exploreCards = explorePartial.split("<article ").slice(1);
+ok("explore — 6 cards", exploreCards.length === 6);
+travel.forEach(function(t, i) {
+  var key = "explore.card" + (i + 1);
+  var card = exploreCards.filter(function(c) { return c.indexOf('data-i18n="' + key + '.name"') !== -1; })[0] || "";
+  var isRun = t.category.split(" ").indexOf("running") !== -1;
+  ok(key + " data-category matches travel.json", card.indexOf('data-category="' + t.category + '"') !== -1);
+  ok(key + " difficulty only on runs", isRun === !!t.difficulty && isRun === (card.indexOf("explore.fact.diff") !== -1));
+  ok(key + " run length matches travel.json", isRun ? stringsEn[key + ".run"] === t.run_km + " km" : !("run_km" in t));
+  ok(key + " climb matches travel.json", t.run_climb_m
+    ? stringsEn[key + ".climb"] === t.run_climb_m.toLocaleString("en-US") + " m"
+    : card.indexOf("explore.fact.climb") === -1);
+  if (isRun) ok(key + " difficulty matches travel.json", fallbackText(card, Object.keys(stringsEn).filter(function(k) {
+    return /^explore\.diff\./.test(k) && card.indexOf('data-i18n="' + k + '"') !== -1;
+  })[0]) === t.difficulty);
 });
 
 journal.forEach(function(j, i) {
@@ -286,6 +330,7 @@ ok("cp12.js — IIFE 6 lazy shimmer cp12-loaded", js.indexOf("cp12-loaded") !== 
 console.log("\n\u2500\u2500 IIFE source files");
 var switcherJs = fs.readFileSync("src/shared/lang-switcher.js",   "utf8");
 var roomsJs    = fs.readFileSync("src/features/rooms/rooms.js",    "utf8");
+var roomModalJs = fs.readFileSync("src/features/rooms/room-modal.js", "utf8");
 var videoJs    = fs.readFileSync("src/features/video/video.js",    "utf8");
 var exploreJs  = fs.readFileSync("src/features/explore/explore.js","utf8");
 var revealJs   = fs.readFileSync("src/shared/scroll-reveal.js",    "utf8");
@@ -302,6 +347,8 @@ ok("lang-switcher.js — XSS &amp; replacement", switcherJs.indexOf("&amp;") !==
 ok("rooms.js — cp12RenderRooms export",roomsJs.indexOf("window.cp12RenderRooms") !== -1);
 ok("rooms.js — lang-aware desc_vi",    roomsJs.indexOf("desc_vi") !== -1);
 ok("rooms.js — native photo button",   roomsJs.indexOf("room-photo-btn") !== -1);
+ok("rooms.js — never uses camera originals", roomsJs.indexOf("details/") === -1);
+ok("room-modal.js — loads resized copies only", /galleryPath\(photo\.src, ""\)/.test(roomModalJs) && !/JSON\.stringify\(photo\.src\)/.test(roomModalJs));
 ok("rooms.js — no card role button",   roomsJs.indexOf('setAttribute("role", "button")') === -1);
 ok("video.js — self-contained IIFE",   /\(function\s*\(\)/.test(videoJs));
 ok("video.js — cp12OpenModal guard",   videoJs.indexOf("window.cp12OpenModal") !== -1);
@@ -343,6 +390,10 @@ var staticImgs = [
   "static/img/travel/hill-loop.jpg",
   "static/img/travel/zen-monastery.jpg"
 ];
+var travelPhotos = ["lake-run","flower-garden","langbiang","night-market","hill-loop","zen-monastery"];
+travelPhotos.forEach(function(name) {
+  staticImgs.push("static/img/travel/" + name + "-large.webp", "static/img/travel/" + name + "-small.webp");
+});
 staticImgs.forEach(function(f) {
   ok(f + " exists", fs.existsSync(path.join(__dirname, f)));
 });
@@ -367,12 +418,30 @@ ok("index.html — CSP allows same-origin connect", /connect-src 'self'/.test(ht
 ok("cp12.css — A-2: no legacy url(img/...) paths", !/url\(["']?img\//.test(css));
 
 // Phase 10: Travel images moved from CSS url() to HTML data-bg (lazy-loaded by IIFE 6)
-ok("index.html — data-bg static/img/travel/lake-run.jpg",      html.indexOf('data-bg="static/img/travel/lake-run.jpg"')      !== -1);
-ok("index.html — data-bg static/img/travel/flower-garden.jpg", html.indexOf('data-bg="static/img/travel/flower-garden.jpg"') !== -1);
-ok("index.html — data-bg static/img/travel/langbiang.jpg",     html.indexOf('data-bg="static/img/travel/langbiang.jpg"')     !== -1);
-ok("index.html — data-bg static/img/travel/night-market.jpg",  html.indexOf('data-bg="static/img/travel/night-market.jpg"')  !== -1);
-ok("index.html — data-bg static/img/travel/hill-loop.jpg",     html.indexOf('data-bg="static/img/travel/hill-loop.jpg"')     !== -1);
-ok("index.html — data-bg static/img/travel/zen-monastery.jpg", html.indexOf('data-bg="static/img/travel/zen-monastery.jpg"') !== -1);
+travelPhotos.forEach(function(name) {
+  var large = "static/img/travel/" + name + "-large.webp";
+  var small = "static/img/travel/" + name + "-small.webp";
+  ok("index.html — data-bg " + large,       html.indexOf('data-bg="' + large + '"') !== -1);
+  ok("index.html — data-bg-small " + small, html.indexOf('data-bg-small="' + small + '"') !== -1);
+  ok(large + " under 150 KB", fs.statSync(path.join(__dirname, large)).size < 150 * 1024);
+});
+
+// Hero preload must pick the same file as the hero <picture>, or phones download the photo twice
+var heroPreloads = (html.match(/<link\b[^>]*>/g) || []).filter(function (tag) {
+  return tag.indexOf('rel="preload"') !== -1 && tag.indexOf("hero-cover") !== -1;
+});
+var heroAvif = (html.match(/<source\b[^>]*>/g) || []).filter(function (tag) {
+  return tag.indexOf('type="image/avif"') !== -1 && tag.indexOf("hero-cover") !== -1;
+})[0] || "";
+var heroPreload = heroPreloads[0] || "";
+ok("index.html — one hero preload, AVIF with fetchpriority=high",
+  heroPreloads.length === 1 && attrValues(heroPreload, "type")[0] === "image/avif" &&
+  attrValues(heroPreload, "fetchpriority")[0] === "high");
+[["imagesrcset", "srcset"], ["imagesizes", "sizes"]].forEach(function (pair) {
+  var preloadValue = attrValues(heroPreload, pair[0])[0];
+  ok("index.html — hero preload " + pair[0] + " equals the picture's AVIF " + pair[1],
+    !!preloadValue && preloadValue === attrValues(heroAvif, " " + pair[1])[0]);
+});
 
 /* ── Report ──────────────────────────────────────────────────────────────── */
 console.log("\n\u2500\u2500 Results");

@@ -61,7 +61,7 @@
   transition: opacity var(--dur-3) var(--ease-in-out-quad);
 }
 
-/* ── Gallery column (left 55%) ── */
+/* ── Gallery column ── */
 
 #cp12-wrap .room-modal-gallery {
   display: flex;
@@ -72,7 +72,10 @@
 
 #cp12-wrap .room-modal-main-img {
   flex: 1;
-  background-size: cover;
+
+  /* Whole photo, never cropped: the poster is tall, the photos are both ways */
+  background-size: contain;
+  background-repeat: no-repeat;
   background-position: center;
   background-color: var(--surface-inverse);
   min-height: min(480px, calc(90vh - 200px));
@@ -80,13 +83,11 @@
 }
 
 #cp12-wrap .room-modal-caption {
-  font-size: var(--fs-micro);
+  font-size: var(--fs-small);
   color: var(--text-inverse);
   padding: var(--sp-2) var(--sp-5);
-  min-height: 28px;
-  letter-spacing: 0.04em;
+  min-height: 36px;
   line-height: var(--lh-loose);
-  opacity: 0.72;
 }
 
 #cp12-wrap .room-modal-photo-nav {
@@ -128,13 +129,12 @@
 #cp12-wrap .room-modal-counter {
   flex: 1;
   text-align: center;
-  font-size: var(--fs-micro);
-  letter-spacing: var(--ls-wide);
+  font-size: var(--fs-small);
   color: var(--text-inverse);
-  opacity: 0.72;
 }
 
 #cp12-wrap .room-modal-thumbs {
+  position: relative; /* offsetLeft of the thumbs is measured from here */
   display: flex;
   gap: var(--sp-1);
   padding: var(--sp-2) var(--sp-5) var(--sp-3);
@@ -165,7 +165,7 @@
   opacity: 1;
 }
 
-/* ── Content column (right 45%) ── */
+/* ── Content column ── */
 
 #cp12-wrap .room-modal-content {
   padding: var(--sp-7) var(--sp-6);
@@ -184,51 +184,17 @@
   line-height: 1.15;
 }
 
-#cp12-wrap .room-modal-price {
-  font-family: var(--typography-serif);
-  font-size: var(--fs-lead);
-  color: var(--surface-earth);
-  font-weight: 600;
-}
-
-#cp12-wrap .room-modal-meta {
-  display: flex;
-  gap: var(--sp-5);
-  flex-wrap: wrap;
-  font-size: var(--fs-caption);
-  color: var(--text-subtle);
-  letter-spacing: 0.06em;
-}
-
-#cp12-wrap .room-modal-meta span {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-1);
+#cp12-wrap .room-modal-type {
+  margin-block-start: calc(-1 * var(--sp-3));
+  color: var(--text-earth);
+  font-size: var(--fs-body);
+  font-weight: 500;
 }
 
 #cp12-wrap .room-modal-desc {
   font-size: var(--fs-body);
-  line-height: 1.8;
+  line-height: var(--lh-body);
   color: var(--text-secondary);
-  opacity: 0.85;
-  flex: 1;
-}
-
-#cp12-wrap .room-modal-amenities {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2);
-}
-
-#cp12-wrap .room-modal-amenity-chip {
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--surface-base);
-  color: var(--surface-brand);
-  border: 1px solid var(--border-subtle);
 }
 
 #cp12-wrap .room-modal-book-btn {
@@ -238,8 +204,8 @@
   padding: var(--sp-4) var(--sp-7);
   background: var(--surface-brand);
   color: var(--surface-elevated);
-  font-size: var(--fs-caption);
-  letter-spacing: 0.2em;
+  font-size: var(--fs-small);
+  letter-spacing: var(--ls-wide);
   text-transform: uppercase;
   text-decoration: none;
   font-weight: 500;
@@ -352,12 +318,13 @@
     align-items: flex-end;
   }
 
-  /* Column layout so the content below the gallery can scroll */
+  /* One scrolling column: a tall picture area, then the details */
   #cp12-wrap .room-modal-inner {
     display: flex;
     flex-direction: column;
     max-width: 100%;
     max-height: 95vh;
+    overflow-y: auto;
     width: 100%;
     border-radius: var(--radius-2) var(--radius-2) 0 0;
 
@@ -370,12 +337,22 @@
   }
 
   #cp12-wrap .room-modal-main-img {
-    min-height: min(220px, 30vh);
+    flex: none;
+    min-height: 50vh;
   }
 
   #cp12-wrap .room-modal-content {
-    flex: 1 1 auto;
+    flex: none;
     padding: var(--sp-5);
+    overflow: visible;
+  }
+
+  /* Stays in the corner while the column scrolls, without taking up a row */
+  #cp12-wrap .room-modal-close {
+    position: sticky;
+    flex: none;
+    align-self: flex-end;
+    margin: 0 var(--sp-3) -44px 0;
   }
 
   #cp12-wrap .room-modal-book-btn {
@@ -396,13 +373,10 @@
     gap: var(--sp-3);
   }
 
-  /* Caption becomes very tight — reduce font slightly */
   #cp12-wrap .room-modal-caption {
-    font-size: var(--fs-micro);
     padding: var(--sp-2) var(--sp-4);
   }
 
-  /* Limit modal height so content is scrollable rather than compressed */
   #cp12-wrap .room-modal-inner {
     max-height: 92vh;
   }

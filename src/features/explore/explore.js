@@ -8,37 +8,39 @@
   const status = document.getElementById("travel-filter-status");
   const emptyState = wrap ? wrap.querySelector(".explore-empty") : null;
 
-  /* IMPORTANT-3: duration must match CSS opacity transition on .travel-card */
-  const FILTER_FADE_MS = window.cp12CssDuration("--dur-2", 220);
-
   /* CRIT-3: Initialise tabpanel aria-labelledby to the default active tab */
   if (grid) grid.setAttribute("aria-labelledby", "tab-all");
 
-  function filterCards(f, activeTabId) {
-    let count = 0;
-    cards.forEach(function (c) {
-      const cat = c.getAttribute("data-category");
-      const show = f === "all" || cat === f;
-      if (show) {
-        count++;
-        /* IMPORTANT-3: show first, then fade in via rAF (allows CSS transition) */
-        c.style.display = "";
-        requestAnimationFrame(function () {
-          c.classList.remove("is-filtered");
-        });
-      } else {
-        /* IMPORTANT-3: fade out, then hide after transition completes */
-        c.classList.add("is-filtered");
-        (function (card) {
-          setTimeout(function () {
-            if (card.classList.contains("is-filtered")) {
-              card.style.display = "none";
-            }
-          }, FILTER_FADE_MS);
-        }(c));
-      }
+  /* data-category holds one or more filters, e.g. "running nature" */
+  function matches(card, f) {
+    return f === "all" || card.getAttribute("data-category").split(" ").includes(f);
+  }
+
+  /* The lead card spans the row. The rest pair up, and an odd last one spans
+   * the row too, so no filter leaves half a row empty. */
+  function layOut(shown) {
+    const hasLead = shown.length > 0 && shown[0].hasAttribute("data-lead");
+    const oddOut = (shown.length - (hasLead ? 1 : 0)) % 2 === 1;
+    shown.forEach(function (card, i) {
+      const isLast = oddOut && i === shown.length - 1;
+      card.classList.toggle("is-wide", (hasLead && i === 0) || isLast);
+      card.classList.toggle("is-flipped", isLast && i > 0);
     });
-    
+  }
+
+  tabs.forEach(function (tab) {
+    const count = tab.querySelector(".tab-count");
+    if (!count) return;
+    count.textContent = cards.filter(function (card) {
+      return matches(card, tab.getAttribute("data-filter"));
+    }).length;
+  });
+
+  function filterCards(f, activeTabId) {
+    const shown = cards.filter(function (card) { return matches(card, f); });
+    const count = shown.length;
+    cards.forEach(function (card) { card.hidden = !shown.includes(card); });
+    layOut(shown);
 
     if (emptyState) {
       if (count === 0) {
