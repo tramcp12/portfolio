@@ -16,16 +16,17 @@
 
               <article class="testimonial-card cp12-reveal">
                 <header class="testimonial-header">
-                  <div class="testimonial-avatar testimonial-avatar-pine" aria-hidden="true">K</div>
+                  <div class="testimonial-avatar testimonial-avatar-pine" aria-hidden="true">T</div>
                   <div class="testimonial-meta">
-                    <span class="testimonial-name">Khoa Vũ</span>
-                    <span class="testimonial-badge">September 2025 · Room 204</span>
+                    <span class="testimonial-name">Tu Khuu</span>
+                    <span class="testimonial-badge">2026</span>
                     <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
                   </div>
                   <svg class="icon testimonial-maps-icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg>
                 </header>
-                <blockquote class="testimonial-text">
-                  <p>Mới được giấc hơn 9 tiếng nên vote 5* vậy</p>
+                <blockquote class="testimonial-text" lang="vi">
+                  <p>Phòng sạch sẽ, bạn chủ nhà thân thiện, dễ mến, cực kì tận tâm, có một khu vườn rộng rãi phù hợp cho đại tiệc bbq đối với những gia đình đông. Vị trí gần với nhiều địa điểm du lịch nổi tiếng của Đà Lạt, Lang Biang, Vườn Ánh Sáng và Thung Lũng Tình Yêu Đà Lạt,...</p>
+                  <p>Đối với trail runner đây là một homestay tuyệt vời gần expo của những giải chạy trail lớn nhất Việt Nam!</p>
                 </blockquote>
               </article>
 
@@ -34,12 +35,12 @@
                   <div class="testimonial-avatar testimonial-avatar-terracotta" aria-hidden="true">H</div>
                   <div class="testimonial-meta">
                     <span class="testimonial-name">Hồng Luân Vi</span>
-                    <span class="testimonial-badge">October 2025 · Room 201</span>
+                    <span class="testimonial-badge" data-i18n="testimonials.date.2025-10">October 2025</span>
                     <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
                   </div>
                   <svg class="icon testimonial-maps-icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg>
                 </header>
-                <blockquote class="testimonial-text">
+                <blockquote class="testimonial-text" lang="vi">
                   <p>Bị cô chủ ép ăn cơm, ún trà sáng ạ. Phòng thì sạch sẽ, thơm tho, view thoáng và yên tĩnh. Thật sự thư giãn khi ở đây.</p>
                 </blockquote>
               </article>
@@ -49,12 +50,12 @@
                   <div class="testimonial-avatar testimonial-avatar-gold" aria-hidden="true">N</div>
                   <div class="testimonial-meta">
                     <span class="testimonial-name">Nhân Ái Nguyễn</span>
-                    <span class="testimonial-badge">November 2025 · Room 205</span>
+                    <span class="testimonial-badge" data-i18n="testimonials.date.2025-11">November 2025</span>
                     <div class="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</div>
                   </div>
                   <svg class="icon testimonial-maps-icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg>
                 </header>
-                <blockquote class="testimonial-text">
+                <blockquote class="testimonial-text" lang="vi">
                   <p>Homestay sạch sẽ, đầy đủ tiện nghi. Chị chủ so dễ thương và tâm lý. Bạn nào hay đi Đà Lạt cùng gia đình hay đi một mình cũng có thể tham khảo ở đây, ở một lần là sẽ muốn back lại lần 2.</p>
                   <p>Cảm ơn chị chủ rất nhiều vì những kỉ niệm đẹp trong khoảng lưu trú vừa qua. Hẹn gặp lại Trạm CP12 vào một ngày sớm nhất 🧚🏻‍♀️</p>
                 </blockquote>
