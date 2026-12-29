@@ -9,7 +9,7 @@
       >
         <div class="room-modal-inner">
           <button type="button" class="room-modal-close">
-            <span aria-hidden="true">✕</span>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
           </button>
 
           <div class="room-modal-gallery">
@@ -17,11 +17,11 @@
             <p class="room-modal-caption"></p>
             <div class="room-modal-photo-nav">
               <button type="button" class="room-modal-prev">
-                <span aria-hidden="true">←</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-left"></use></svg>
               </button>
               <span class="room-modal-counter" aria-live="polite"></span>
               <button type="button" class="room-modal-next">
-                <span aria-hidden="true">→</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
               </button>
             </div>
             <div class="room-modal-thumbs"></div>
@@ -33,7 +33,7 @@
             <div class="room-modal-meta"></div>
             <p class="room-modal-desc"></p>
             <div class="room-modal-amenities"></div>
-            <a href="#book" class="room-modal-book-btn btn-primary"></a>
+            <a href="https://zalo.me/84765679228" class="room-modal-book-btn btn-primary" target="_blank" rel="noopener noreferrer"></a>
           </div>
         </div>
       </div>

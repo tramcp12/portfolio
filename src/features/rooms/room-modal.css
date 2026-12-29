@@ -39,6 +39,8 @@
   overflow: hidden;
   position: relative;
   animation: room-modal-in var(--dur-320) var(--ease-out-quart) both;
+  grid-template-rows: minmax(0, 1fr);
+  border-radius: var(--radius-2);
 }
 
 @keyframes room-modal-in {
@@ -73,7 +75,7 @@
   background-size: cover;
   background-position: center;
   background-color: var(--surface-inverse);
-  min-height: 480px;
+  min-height: min(480px, calc(90vh - 200px));
   transition: background-image var(--dur-3) var(--ease-in-out-quad);
 }
 
@@ -97,6 +99,7 @@
 
 #cp12-wrap .room-modal-prev,
 #cp12-wrap .room-modal-next {
+  border-radius: var(--radius-2);
   background: transparent;
   border: 1px solid var(--border-accent-soft);
   color: var(--surface-elevated);
@@ -150,16 +153,16 @@
   cursor: pointer;
   transition:
     border-color var(--dur-200) var(--ease-standard),
-    opacity var(--dur-200) var(--ease-standard),
-    transform var(--dur-200) var(--ease-standard);
-  opacity: 0.52;
+    opacity var(--dur-200) var(--ease-standard);
+  background-origin: border-box;
+  border-radius: var(--radius-2);
+  opacity: 0.7;
 }
 
 #cp12-wrap .room-modal-thumb.active,
 #cp12-wrap .room-modal-thumb:hover {
   border-color: var(--interactive-accent);
   opacity: 1;
-  transform: scale(1.06);
 }
 
 /* ── Content column (right 45%) ── */
@@ -170,6 +173,7 @@
   flex-direction: column;
   gap: var(--sp-5);
   overflow-y: auto;
+  min-height: 0;
 }
 
 #cp12-wrap .room-modal-name {
@@ -217,6 +221,7 @@
 }
 
 #cp12-wrap .room-modal-amenity-chip {
+  border-radius: var(--radius-pill);
   font-size: var(--fs-micro);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -241,6 +246,7 @@
   transition: background var(--dur-300) var(--ease-standard),
               transform var(--dur-300) var(--ease-standard),
               box-shadow var(--dur-300) var(--ease-standard);
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .room-modal-book-btn:hover {
@@ -275,6 +281,7 @@
   z-index: var(--z-sticky);
   transition: background var(--dur-200) var(--ease-standard),
               transform var(--dur-200) var(--ease-standard);
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .room-modal-close:hover {
@@ -287,6 +294,13 @@
   outline-offset: 2px;
 }
 
+
+#cp12-wrap .room-modal-prev .icon,
+#cp12-wrap .room-modal-next .icon,
+#cp12-wrap .room-modal-close .icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
 
 /* ── Reduced-motion guard ── */
 
@@ -305,12 +319,6 @@
 
   #cp12-wrap .room-modal-thumb {
     transition: none;
-    transform: none;
-  }
-
-  #cp12-wrap .room-modal-thumb.active,
-  #cp12-wrap .room-modal-thumb:hover {
-    transform: none;
   }
 
   #cp12-wrap .room-modal-prev,
@@ -344,22 +352,29 @@
     align-items: flex-end;
   }
 
+  /* Column layout so the content below the gallery can scroll */
   #cp12-wrap .room-modal-inner {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     max-width: 100%;
     max-height: 95vh;
     width: 100%;
-    border-radius: 0;
+    border-radius: var(--radius-2) var(--radius-2) 0 0;
 
     /* CRIT-4: avoid content being hidden behind iOS home indicator */
     padding-bottom: env(safe-area-inset-bottom, 0);
   }
 
+  #cp12-wrap .room-modal-gallery {
+    flex: none;
+  }
+
   #cp12-wrap .room-modal-main-img {
-    min-height: 220px;
+    min-height: min(220px, 30vh);
   }
 
   #cp12-wrap .room-modal-content {
+    flex: 1 1 auto;
     padding: var(--sp-5);
   }
 

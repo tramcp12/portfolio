@@ -91,3 +91,7 @@
     gap: var(--sp-6);
   }
 }
+
+#cp12-wrap .nav-mobile-overlay a.nav-mobile-cta {
+  border-radius: var(--radius-2);
+}

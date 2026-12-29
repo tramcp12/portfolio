@@ -18,7 +18,6 @@
   inset: 0;
   z-index: var(--z-base);
   display: block;
-  aspect-ratio: 16 / 9;
   min-block-size: 100svh;
   overflow: hidden;
   background: var(--surface-inverse);
@@ -26,11 +25,15 @@
 
 #cp12-wrap .hero-media-img {
   display: block;
-  inline-size: 100%;
+  /* The photo carries lettering at 60–94% of its width. By default the box is
+   * 167% wide and left-anchored, so the lettering starts past the right edge
+   * at any aspect ratio instead of being cut. */
+  inline-size: 167%;
+  max-inline-size: none;
   block-size: 100%;
   min-block-size: 100svh;
   object-fit: cover;
-  object-position: center;
+  object-position: left center;
 }
 
 #cp12-wrap .hero-overlay {
@@ -199,6 +202,14 @@
 
 /* ── Hero responsive rules ───────────────────────────────── */
 
+/* Wide enough for the whole lettering beside the headline, above the stats */
+@media (width >= 1280px) and (aspect-ratio >= 8/5) {
+  #cp12-wrap .hero-media-img {
+    inline-size: 100%;
+    object-position: 65% center;
+  }
+}
+
 @media (width <= 900px) {
   #cp12-wrap .hero-content {
     justify-content: end;
@@ -233,7 +244,7 @@
 
 @media (width <= 480px) {
   #cp12-wrap .hero-content {
-    padding: var(--sp-9) var(--sp-4) var(--sp-7);
+    padding: var(--sp-9) var(--sp-5) var(--sp-7);
   }
 
   #cp12-wrap .hero-tag {
@@ -260,5 +271,20 @@
 
   #cp12-wrap .hero-tag {
     max-inline-size: 28ch;
+  }
+}
+
+/* The stats box is pinned to the bottom right: reserve its height so it does
+ * not cover the hero buttons while the two columns share horizontal space */
+@media (480px < width <= 1100px) {
+  #cp12-wrap .hero-content {
+    padding-bottom: calc(var(--sp-10) + var(--sp-7));
+  }
+}
+
+/* Below this width the centred scroll hint runs into the stats box */
+@media (width <= 1260px) {
+  #cp12-wrap .scroll-hint {
+    display: none;
   }
 }

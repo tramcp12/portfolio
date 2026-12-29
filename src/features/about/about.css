@@ -34,6 +34,7 @@
     var(--surface-brand)
   );
   overflow: hidden;
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .about-img-accent {
@@ -49,6 +50,7 @@
   flex-direction: column;
   text-align: center;
   padding: var(--sp-6);
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .about-img-accent .big-num {
@@ -116,6 +118,7 @@
   justify-content: center;
   font-size: var(--fs-body);
   flex-shrink: 0;
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .perk-text strong {
@@ -140,10 +143,10 @@
   font-size: var(--fs-caption);
   color: var(--text-subtle);
   background: var(--surface-base);
-  border-left: 3px solid var(--interactive-accent);
   padding: var(--sp-2) var(--sp-3);
   margin: var(--sp-2) 0 var(--sp-5);
   flex-wrap: wrap;
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .checkin-strip strong {
@@ -158,6 +161,16 @@
 
 #cp12-wrap .about-content > .btn-primary {
   margin-top: 0;
+}
+
+#cp12-wrap .perk-icon .icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+#cp12-wrap .checkin-strip .icon {
+  color: var(--surface-brand);
+  margin-right: var(--sp-1);
 }
 
 /* ── Pull Quote ────────────────────────────────────────────── */
@@ -287,6 +300,15 @@
     height: 280px;
   }
 
+  /* "1500m" at display size is wider than its half-width block */
+  #cp12-wrap .about-img-accent {
+    padding: var(--sp-3);
+  }
+
+  #cp12-wrap .about-img-accent .big-num {
+    font-size: var(--fs-h2);
+  }
+
   #cp12-wrap .about-heading {
     font-size: var(--fs-h3);
   }
@@ -330,6 +352,7 @@
   flex-direction: column;
   gap: var(--sp-4);
   transition: transform var(--dur-300) ease;
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .rule-card:hover {
@@ -346,7 +369,12 @@
   justify-content: center;
   font-size: var(--fs-h4);
   border-radius: 50%;
-  color: var(--interactive-accent);
+  color: var(--surface-accent);
+}
+
+#cp12-wrap .rule-icon .icon {
+  inline-size: 24px;
+  block-size: 24px;
 }
 
 #cp12-wrap .rule-card h4 {

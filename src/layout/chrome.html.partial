@@ -9,7 +9,7 @@
         data-i18n-aria-label="nav.nextSection"
         tabindex="-1"
       >
-        &#8595;
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-down"></use></svg>
       </button>
 
       <!-- Navigation -->
@@ -49,7 +49,7 @@
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            stroke-width="2"
+            stroke-width="1.75"
             stroke-linecap="round"
             aria-hidden="true"
           >
@@ -74,7 +74,7 @@
           aria-label="Close navigation menu"
           data-i18n-aria-label="nav.closeMenu"
         >
-          &times;
+          <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
         </button>
         <a href="#rooms" data-i18n="nav.rooms">Rooms</a>
         <a href="#explore" data-i18n="nav.explore">Explore</a>

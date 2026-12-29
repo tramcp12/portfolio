@@ -4,7 +4,7 @@
 
 #cp12-dots {
   position: fixed;
-  right: 1.25rem;
+  right: var(--sp-5);
   top: 50%;
   transform: translateY(-50%);
   z-index: var(--z-dots);

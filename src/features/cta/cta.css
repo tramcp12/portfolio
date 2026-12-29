@@ -82,6 +82,12 @@
   font-size: var(--fs-h3);
   color: var(--interactive-accent);
   margin-bottom: var(--sp-1);
+  line-height: 1;
+}
+
+#cp12-wrap .channel-icon .icon {
+  inline-size: 28px;
+  block-size: 28px;
 }
 
 #cp12-wrap .channel-body {

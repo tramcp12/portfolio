@@ -14,12 +14,12 @@
           </h2>
           <p class="cta-sub" data-i18n="cta.sub">
             Whether you're chasing trails, chasing peace, or just chasing a
-            really good cup of cà phê — Trạm CP12 is ready for you. From 180,000
-            VND/night.
+            really good cup of cà phê — Trạm CP12 is ready for you. Private
+            rooms from 450,000 VND per night.
           </p>
           <div class="channel-grid">
             <a href="https://zalo.me/84765679228" class="channel-card touch-target" target="_blank" rel="noopener noreferrer">
-              <div class="channel-icon" aria-hidden="true">💬</div>
+              <div class="channel-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-message"></use></svg></div>
               <div class="channel-body">
                 <strong data-i18n="cta.zalo.label">Zalo Message</strong>
                 <span class="channel-contact" data-i18n="cta.zalo.contact">+84 76 567 9228</span>
@@ -27,7 +27,7 @@
               </div>
             </a>
             <a href="tel:+84765679228" class="channel-card touch-target">
-              <div class="channel-icon" aria-hidden="true">📞</div>
+              <div class="channel-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg></div>
               <div class="channel-body">
                 <strong data-i18n="cta.phone.label">Direct Call</strong>
                 <span class="channel-contact" data-i18n="cta.phone.contact">+84 76 567 9228</span>
@@ -35,7 +35,7 @@
               </div>
             </a>
             <a href="mailto:cp12tramdungchill@gmail.com" class="channel-card touch-target">
-              <div class="channel-icon" aria-hidden="true">✉️</div>
+              <div class="channel-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"></use></svg></div>
               <div class="channel-body">
                 <strong data-i18n="cta.email.label">Email Us</strong>
                 <span class="channel-contact" data-i18n="cta.email.contact">cp12tramdungchill@gmail.com</span>
@@ -44,8 +44,8 @@
             </a>
           </div>
           <div class="cta-practical-strip">
-            <span class="practical-item"><span aria-hidden="true">✓</span> <span data-i18n="cta.practical.deposit">No deposit required</span></span>
-            <span class="practical-item"><span aria-hidden="true">🕑</span> <span data-i18n="cta.practical.hours">Check-in: 14:00 | Check-out: 12:00</span></span>
+            <span class="practical-item"><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg></span> <span data-i18n="cta.practical.deposit">No deposit required</span></span>
+            <span class="practical-item"><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg></span> <span data-i18n="cta.practical.hours">Check-in: 14:00 | Check-out: 12:00</span></span>
           </div>
         </div>
       </section>

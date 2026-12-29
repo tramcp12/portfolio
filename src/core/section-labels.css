@@ -35,7 +35,7 @@
 }
 
 #cp12-wrap .section-label--gold {
-  color: var(--pine);
+  color: var(--gold);
 }
 
 #cp12-wrap .section-label--cta {
@@ -89,7 +89,7 @@
   margin-bottom: 0.5rem;
 }
 
-/* ── Shared inline arrow link — text + animated → arrow ───────
+/* ── Shared inline arrow link — text + animated arrow ───────
  * Used by: .room-link (rooms), .blog-link (journal).
  * Feature files set the base color; hover color is terracotta or pine
  * depending on context, so color overrides stay in feature CSS. */
@@ -105,8 +105,18 @@
   transition: color 0.3s, gap 0.3s;
 }
 
+#cp12-wrap .card-arrow-link::after,
+#cp12-wrap .room-link::after,
+#cp12-wrap .blog-link::after {
+  content: "";
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  background: currentcolor;
+  mask: var(--icon-arrow-right) center / contain no-repeat;
+}
+
 #cp12-wrap .card-arrow-link::after {
-  content: "\2192"; /* → */
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 

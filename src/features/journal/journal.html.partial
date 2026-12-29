@@ -45,8 +45,7 @@
                   </p>
                   <a href="#book" class="blog-link">
                     <span data-i18n="journal.readMore">Read More</span>
-                    <span class="sr-only">about Dalat trail running guide</span
-                    >&rarr;
+                    <span class="sr-only">about Dalat trail running guide</span>
                   </a>
                 </div>
               </article>
@@ -69,13 +68,13 @@
                     <span class="blog-card-read">4 min read</span>
                   </div>
                   <p class="blog-card-excerpt" data-i18n="journal.card2.excerpt">
-                    There's a particular kind of freedom in traveling alone. Our
-                    dorm, morning walks, and weekly Trạm Nights are designed so
-                    connections happen naturally.
+                    There's a particular kind of freedom in traveling alone. When
+                    you want company, you can run with the Trạm group around Hồ
+                    Xuân Hương.
                   </p>
                   <a href="#book" class="blog-link">
                     <span data-i18n="journal.readMore">Read More</span>
-                    <span class="sr-only">about solo travel at CP12</span>&rarr;
+                    <span class="sr-only">about solo travel at CP12</span>
                   </a>
                 </div>
               </article>
@@ -104,7 +103,7 @@
                   </p>
                   <a href="#book" class="blog-link">
                     <span data-i18n="journal.readMore">Read More</span>
-                    <span class="sr-only">about Đà Lạt hidden gems</span>&rarr;
+                    <span class="sr-only">about Đà Lạt hidden gems</span>
                   </a>
                 </div>
               </article>

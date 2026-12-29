@@ -12,10 +12,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--sp-2);
   min-block-size: 44px;
   padding: var(--sp-4) var(--sp-6);
   border: 1px solid transparent;
-  border-radius: var(--radius-3);
+  border-radius: var(--radius-2);
   font-size: var(--fs-caption);
   line-height: var(--lh-loose);
   letter-spacing: var(--ls-wide);
@@ -67,6 +68,18 @@
   color: var(--warm-white);
   transform: translateY(-2px);
   box-shadow: var(--shadow-2);
+}
+
+/* Outline button on cream surfaces */
+#cp12-wrap .btn-outline.btn-outline--on-light {
+  border-color: var(--border-strong);
+  color: var(--interactive-primary);
+}
+
+#cp12-wrap .btn-outline.btn-outline--on-light:hover {
+  border-color: var(--interactive-primary-hover);
+  background: var(--surface-brand);
+  color: var(--surface-elevated);
 }
 
 #cp12-wrap .btn-ghost {

@@ -49,7 +49,7 @@
                     tabindex="-1"
                     data-filter="running"
                   >
-                    <span aria-hidden="true">🏃</span> <span data-i18n="explore.filter.running">Running</span>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-runner"></use></svg> <span data-i18n="explore.filter.running">Running</span>
                   </button>
                   <button
                     type="button"
@@ -61,7 +61,7 @@
                     tabindex="-1"
                     data-filter="food"
                   >
-                    <span aria-hidden="true">🍜</span> <span data-i18n="explore.filter.food">Food</span>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bowl"></use></svg> <span data-i18n="explore.filter.food">Food</span>
                   </button>
                   <button
                     type="button"
@@ -73,7 +73,7 @@
                     tabindex="-1"
                     data-filter="nature"
                   >
-                    <span aria-hidden="true">⛺</span> <span data-i18n="explore.filter.nature">Nature</span>
+                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tent"></use></svg> <span data-i18n="explore.filter.nature">Nature</span>
                   </button>
                 </div>
               </div>
@@ -99,7 +99,7 @@
               <div class="explore-card" data-category="running">
                 <div class="explore-card-img">
                   <div class="explore-card-img-bg cp12-lazy" data-bg="static/img/travel/lake-run.jpg"></div>
-                  <div class="tag tag--accent"><span aria-hidden="true">🏃</span> <span data-i18n="explore.runnersPick">Runner's Pick</span></div>
+                  <div class="tag tag--accent"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-runner"></use></svg> <span data-i18n="explore.runnersPick">Runner's Pick</span></div>
                 </div>
                 <div class="explore-body">
                   <p class="eyebrow" data-i18n="explore.card1.cat">Running &middot; Lakeside</p>
@@ -110,10 +110,10 @@
                     jog here hits different.
                   </p>
                   <div class="route-link">
-                    <span class="route-item"><span aria-hidden="true">◆</span> <span class="num" data-i18n="explore.card1.dist">3.4 KM</span></span>
-                    <span class="route-item"><span aria-hidden="true">◷</span> <span class="num" data-i18n="explore.card1.time">15–30 MIN</span></span>
-                    <span class="route-item"><span aria-hidden="true">▲</span> <span data-i18n="explore.diff.easy">EASY</span></span>
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=11.9427,108.4485" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📍</span> <span data-i18n="explore.routeBtn">ROUTE &rarr;</span></a>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"></use></svg> <span class="num" data-i18n="explore.card1.dist">3.4 km</span></span>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span class="num" data-i18n="explore.card1.time">10 min by car</span></span>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg> <span data-i18n="explore.diff.easy">EASY</span></span>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=H%E1%BB%93%20Xu%C3%A2n%20H%C6%B0%C6%A1ng%2C%20%C4%90%C3%A0%20L%E1%BA%A1t&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg> <span data-i18n="explore.routeBtn">ROUTE</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
                   </div>
                 </div>
               </div>
@@ -132,10 +132,10 @@
                     orchids, and roses perfectly curated.
                   </p>
                   <div class="route-link">
-                    <span class="route-item"><span aria-hidden="true">◆</span> <span class="num" data-i18n="explore.card2.dist">3.4 KM</span></span>
-                    <span class="route-item"><span aria-hidden="true">◷</span> <span class="num" data-i18n="explore.card2.time">15-30 MIN</span></span>
-                    <span class="route-item"><span aria-hidden="true">▲</span> <span data-i18n="explore.diff.easy">EASY</span></span>
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=11.9483,108.4522" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📍</span> <span data-i18n="explore.routeBtn">ROUTE &rarr;</span></a>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"></use></svg> <span class="num" data-i18n="explore.card2.dist">3.0 km</span></span>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span class="num" data-i18n="explore.card2.time">9 min by car</span></span>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg> <span data-i18n="explore.diff.easy">EASY</span></span>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=V%C6%B0%E1%BB%9Dn%20hoa%20th%C3%A0nh%20ph%E1%BB%91%20%C4%90%C3%A0%20L%E1%BA%A1t&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg> <span data-i18n="explore.routeBtn">ROUTE</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
                   </div>
                 </div>
               </div>
@@ -154,10 +154,10 @@
                     with 717m total elevation gain tests every muscle.
                   </p>
                   <div class="route-link">
-                    <span class="route-item"><span aria-hidden="true">◆</span> <span class="num" data-i18n="explore.card3.dist">11.5 KM</span></span>
-                    <span class="route-item"><span aria-hidden="true">◷</span> <span class="num" data-i18n="explore.card3.time">1-2 HRS</span></span>
-                    <span class="route-item"><span aria-hidden="true">▲</span> <span data-i18n="explore.diff.hard">HARD</span></span>
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=12.0454,108.4283" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📍</span> <span data-i18n="explore.routeBtn">ROUTE &rarr;</span></a>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"></use></svg> <span class="num" data-i18n="explore.card3.dist">9.3 km</span></span>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span class="num" data-i18n="explore.card3.time">19 min by car to the foot</span></span>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg> <span data-i18n="explore.diff.hard">HARD</span></span>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Khu%20du%20l%E1%BB%8Bch%20Langbiang%2C%20%C4%90%C3%A0%20L%E1%BA%A1t&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg> <span data-i18n="explore.routeBtn">ROUTE</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
                   </div>
                 </div>
               </div>
@@ -176,10 +176,10 @@
                     air after a big hike.
                   </p>
                   <div class="route-link">
-                    <span class="route-item"><span aria-hidden="true">◆</span> <span class="num" data-i18n="explore.card4.dist">4.4 KM</span></span>
-                    <span class="route-item"><span aria-hidden="true">◷</span> <span class="num" data-i18n="explore.card4.time">20-30 MIN</span></span>
-                    <span class="route-item"><span aria-hidden="true">▲</span> <span data-i18n="explore.diff.easy">EASY</span></span>
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=11.9416,108.4383" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📍</span> <span data-i18n="explore.routeBtn">ROUTE &rarr;</span></a>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"></use></svg> <span class="num" data-i18n="explore.card4.dist">3.9 km</span></span>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span class="num" data-i18n="explore.card4.time">11 min by car</span></span>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg> <span data-i18n="explore.diff.easy">EASY</span></span>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.9416,108.4383&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg> <span data-i18n="explore.routeBtn">ROUTE</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
                   </div>
                 </div>
               </div>
@@ -198,10 +198,10 @@
                     before the heat hits.
                   </p>
                   <div class="route-link">
-                    <span class="route-item"><span aria-hidden="true">◆</span> <span class="num" data-i18n="explore.card5.dist">26 KM</span></span>
-                    <span class="route-item"><span aria-hidden="true">◷</span> <span class="num" data-i18n="explore.card5.time">1-2 HRS</span></span>
-                    <span class="route-item"><span aria-hidden="true">▲</span> <span data-i18n="explore.diff.easy">EASY</span></span>
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=11.8906,108.5714" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📍</span> <span data-i18n="explore.routeBtn">ROUTE &rarr;</span></a>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"></use></svg> <span class="num" data-i18n="explore.card5.dist">25.7 km</span></span>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span class="num" data-i18n="explore.card5.time">54 min by car</span></span>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg> <span data-i18n="explore.diff.easy">EASY</span></span>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%E1%BB%93i%20ch%C3%A8%20C%E1%BA%A7u%20%C4%90%E1%BA%A5t%20%C4%90%C3%A0%20L%E1%BA%A1t&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg> <span data-i18n="explore.routeBtn">ROUTE</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
                   </div>
                 </div>
               </div>
@@ -220,10 +220,10 @@
                     before tour groups hit the trail.
                   </p>
                   <div class="route-link">
-                    <span class="route-item"><span aria-hidden="true">◆</span> <span class="num" data-i18n="explore.card6.dist">7.4 KM</span></span>
-                    <span class="route-item"><span aria-hidden="true">◷</span> <span class="num" data-i18n="explore.card6.time">30-45 MIN</span></span>
-                    <span class="route-item"><span aria-hidden="true">▲</span> <span data-i18n="explore.diff.easyMed">EASY-MED</span></span>
-                    <a href="https://www.google.com/maps/dir/?api=1&destination=11.9037,108.4352" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">📍</span> <span data-i18n="explore.routeBtn">ROUTE &rarr;</span></a>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-route"></use></svg> <span class="num" data-i18n="explore.card6.dist">9.2 km</span></span>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg> <span class="num" data-i18n="explore.card6.time">25 min by car</span></span>
+                    <span class="route-item"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mountain"></use></svg> <span data-i18n="explore.diff.easyMed">EASY-MED</span></span>
+                    <a href="https://www.google.com/maps/dir/?api=1&amp;destination=11.9037,108.4352&amp;origin=11.9699365,108.4442988&amp;travelmode=driving" class="route-action touch-target" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg> <span data-i18n="explore.routeBtn">ROUTE</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
                   </div>
                 </div>
               </div>
