@@ -30,12 +30,18 @@
   border: 1px solid var(--surface-accent-warm-20);
   padding: var(--sp-6);
   position: relative;
+  border-radius: var(--radius-2);
+}
+
+/* Room for the close button above the video, at every width */
+#cp12-wrap .modal .modal-inner {
+  padding-top: var(--sp-8);
 }
 
 #cp12-wrap .modal-close {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: var(--sp-2);
+  right: var(--sp-2);
   background: none;
   border: none;
   color: var(--interactive-accent);
@@ -48,10 +54,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .modal-video-placeholder {
   aspect-ratio: 16/9;
+  border-radius: var(--radius-2);
   background: var(--surface-brand);
   display: flex;
   align-items: center;

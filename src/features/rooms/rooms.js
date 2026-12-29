@@ -89,12 +89,12 @@
         const csAmenities = (isVi && r.amenities_vi) ? r.amenities_vi : (r.amenities || []);
         const csPills = csAmenities.map(function (a) { return '<span class="tag">' + escHtml(a) + "</span>"; }).join("\n                  ");
         const csMeta = ((isVi && r.meta_vi) ? r.meta_vi : (r.meta || [])).map(function (m) {
-          return '<span><span aria-hidden="true">' + escHtml(m.icon) + "</span> " + escHtml(m.text) + "</span>";
+          return "<span>" + window.cp12MetaIcon(m.icon) + " " + escHtml(m.text) + "</span>";
         }).join("\n                  ");
         return (
           '<div class="room-card room-card-coming-soon">' +
           '<div class="room-img">' +
-          '<div class="room-img-bg"><div class="room-coming-soon-overlay" aria-hidden="true"><span class="room-coming-soon-icon">🛏️</span></div></div>' +
+          '<div class="room-img-bg"><div class="room-coming-soon-overlay" aria-hidden="true"><span class="room-coming-soon-icon">' + window.cp12Icon("bed") + '</span></div></div>' +
           priceStrip(r.price) +
           "</div>" +
           '<div class="room-body">' +
@@ -103,7 +103,7 @@
           '<div class="room-meta">' + csMeta + "</div>" +
           '<p class="room-desc">' + escHtml(csDesc) + "</p>" +
           '<div class="amenity-tags">' + csPills + "</div>" +
-          '<span class="room-link room-link-soon" aria-disabled="true">' + escHtml(comingSoonText) + " →</span>" +
+          '<span class="room-link room-link-soon" aria-disabled="true">' + escHtml(comingSoonText) + "</span>" +
           "</div>" +
           "</div>"
         );
@@ -120,7 +120,7 @@
 
       const metaList = (isVi && r.meta_vi) ? r.meta_vi : (r.meta || []);
       const metaItems = metaList.map(function (m) {
-        return '<span><span aria-hidden="true">' + escHtml(m.icon) + "</span> " + escHtml(m.text) + "</span>";
+        return "<span>" + window.cp12MetaIcon(m.icon) + " " + escHtml(m.text) + "</span>";
       }).join("\n                  ");
 
       const desc = (isVi && r.desc_vi) ? r.desc_vi : r.desc;
@@ -128,15 +128,6 @@
       const bestForHtml = bestFor
         ? '<p class="room-best-for">' + escHtml(bestFor) + "</p>"
         : "";
-
-      /* Pre-filled booking deeplink: mailto with room name in subject */
-      const bookSubject = (isVi && r.bookSubject_vi) ? r.bookSubject_vi
-                      : r.bookSubject ? r.bookSubject
-                      : (isVi ? "Đặt phòng — " : "Booking — ") + name;
-      const bookGreeting = isVi ? "Xin%20ch%C3%A0o%20CP12%2C" : "Hi%20CP12%2C";
-      const bookHref = "mailto:cp12tramdungchill@gmail.com?subject=" +
-                     encodeURIComponent(bookSubject) +
-                     "&body=" + bookGreeting;
 
       /* Native lazy loading instead of intersection observer data-bg */
       const hasCover    = !!r.coverPhoto;
@@ -158,7 +149,7 @@
         '<div class="amenity-tags">' + pills + "</div>" +
         '<div class="room-actions">' +
         '<button type="button" class="room-link room-photo-btn" data-room-id="' + escHtml(r.id || "") + '" aria-label="' + escHtml(viewPhotosPrefix + " " + name) + '">' + escHtml(viewPhotosText) + "</button>" +
-        '<a href="' + escHtml(bookHref) + '" class="room-link">' + bookLinkText + "</a>" +
+        '<a href="https://zalo.me/84765679228" class="room-link" target="_blank" rel="noopener noreferrer">' + bookLinkText + '<span class="sr-only">: ' + escHtml(name) + "</span></a>" +
         "</div>" +
         "</div>" +
         "</div>"

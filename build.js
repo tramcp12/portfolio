@@ -129,6 +129,7 @@ function injectJson(id, data) {
  */
 var htmlParts = [
   readSrc("shell-head.html"),
+  readSrc("layout/icons.html.partial"),
   readSrc("layout/dots.html.partial"),
   readSrc("layout/chrome.html.partial"),
   "\n      <main id=\"cp12-main\">",

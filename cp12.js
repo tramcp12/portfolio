@@ -106,6 +106,18 @@
       .replace(/'/g, "&#39;");
   };
 
+  /* ── Shared line-icon helpers — exposed for IIFEs 1, 2 ──
+   * Icons are <symbol>s in layout/icons.html.partial. rooms.json keeps its
+   * meta[].icon emoji as a key; it is mapped to a symbol here (escaped so no
+   * emoji is written in source). */
+  const META_ICONS = { "\uD83D\uDC65": "users", "\uD83D\uDECF\uFE0F": "bed" };
+  window.cp12Icon = function (name) {
+    return '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-' + name + '"></use></svg>';
+  };
+  window.cp12MetaIcon = function (key) {
+    return META_ICONS[key] ? window.cp12Icon(META_ICONS[key]) : "";
+  };
+
   /* ── Shared i18n string accessor — exposed for IIFEs 1, 2, 7 ──
    * Single source of truth: stringsMap is parsed once at IIFE-0 init.
    * Downstream IIFEs avoid re-parsing the same JSON.
@@ -410,7 +422,7 @@
 
     if (modalMeta) {
       modalMeta.innerHTML = metaList.map(function (m) {
-        return "<span><span aria-hidden=\"true\">" + escHtml(m.icon) + "</span> " + escHtml(m.text) + "</span>";
+        return "<span>" + window.cp12MetaIcon(m.icon) + " " + escHtml(m.text) + "</span>";
       }).join("");
     }
     if (modalAmen) {
@@ -429,14 +441,10 @@
     buildThumbs();
     if (currentPhotos.length > 0) showPhoto(0);
 
-    /* i18n labels + pre-filled booking href */
+    /* i18n labels; the room name stays in the booking link's accessible name */
     if (bookBtn) {
-      bookBtn.textContent = getString("panel.bookBtn");
-      const bookSubject = (isVi && r.bookSubject_vi) ? r.bookSubject_vi
-                      : r.bookSubject ? r.bookSubject
-                      : (isVi ? "Đặt phòng — " : "Booking — ") + name;
-      bookBtn.href = "mailto:cp12tramdungchill@gmail.com?subject=" +
-                     encodeURIComponent(bookSubject);
+      bookBtn.innerHTML = escHtml(getString("panel.bookBtn")) +
+        "<span class=\"sr-only\">: " + escHtml(name) + "</span>";
     }
     if (closeBtn) closeBtn.setAttribute("aria-label", getString("panel.close"));
     if (prevBtn)  prevBtn.setAttribute("aria-label", getString("panel.prevPhoto"));
@@ -660,12 +668,12 @@
         const csAmenities = (isVi && r.amenities_vi) ? r.amenities_vi : (r.amenities || []);
         const csPills = csAmenities.map(function (a) { return '<span class="tag">' + escHtml(a) + "</span>"; }).join("\n                  ");
         const csMeta = ((isVi && r.meta_vi) ? r.meta_vi : (r.meta || [])).map(function (m) {
-          return '<span><span aria-hidden="true">' + escHtml(m.icon) + "</span> " + escHtml(m.text) + "</span>";
+          return "<span>" + window.cp12MetaIcon(m.icon) + " " + escHtml(m.text) + "</span>";
         }).join("\n                  ");
         return (
           '<div class="room-card room-card-coming-soon">' +
           '<div class="room-img">' +
-          '<div class="room-img-bg"><div class="room-coming-soon-overlay" aria-hidden="true"><span class="room-coming-soon-icon">🛏️</span></div></div>' +
+          '<div class="room-img-bg"><div class="room-coming-soon-overlay" aria-hidden="true"><span class="room-coming-soon-icon">' + window.cp12Icon("bed") + '</span></div></div>' +
           priceStrip(r.price) +
           "</div>" +
           '<div class="room-body">' +
@@ -674,7 +682,7 @@
           '<div class="room-meta">' + csMeta + "</div>" +
           '<p class="room-desc">' + escHtml(csDesc) + "</p>" +
           '<div class="amenity-tags">' + csPills + "</div>" +
-          '<span class="room-link room-link-soon" aria-disabled="true">' + escHtml(comingSoonText) + " →</span>" +
+          '<span class="room-link room-link-soon" aria-disabled="true">' + escHtml(comingSoonText) + "</span>" +
           "</div>" +
           "</div>"
         );
@@ -691,7 +699,7 @@
 
       const metaList = (isVi && r.meta_vi) ? r.meta_vi : (r.meta || []);
       const metaItems = metaList.map(function (m) {
-        return '<span><span aria-hidden="true">' + escHtml(m.icon) + "</span> " + escHtml(m.text) + "</span>";
+        return "<span>" + window.cp12MetaIcon(m.icon) + " " + escHtml(m.text) + "</span>";
       }).join("\n                  ");
 
       const desc = (isVi && r.desc_vi) ? r.desc_vi : r.desc;
@@ -699,15 +707,6 @@
       const bestForHtml = bestFor
         ? '<p class="room-best-for">' + escHtml(bestFor) + "</p>"
         : "";
-
-      /* Pre-filled booking deeplink: mailto with room name in subject */
-      const bookSubject = (isVi && r.bookSubject_vi) ? r.bookSubject_vi
-                      : r.bookSubject ? r.bookSubject
-                      : (isVi ? "Đặt phòng — " : "Booking — ") + name;
-      const bookGreeting = isVi ? "Xin%20ch%C3%A0o%20CP12%2C" : "Hi%20CP12%2C";
-      const bookHref = "mailto:cp12tramdungchill@gmail.com?subject=" +
-                     encodeURIComponent(bookSubject) +
-                     "&body=" + bookGreeting;
 
       /* Native lazy loading instead of intersection observer data-bg */
       const hasCover    = !!r.coverPhoto;
@@ -729,7 +728,7 @@
         '<div class="amenity-tags">' + pills + "</div>" +
         '<div class="room-actions">' +
         '<button type="button" class="room-link room-photo-btn" data-room-id="' + escHtml(r.id || "") + '" aria-label="' + escHtml(viewPhotosPrefix + " " + name) + '">' + escHtml(viewPhotosText) + "</button>" +
-        '<a href="' + escHtml(bookHref) + '" class="room-link">' + bookLinkText + "</a>" +
+        '<a href="https://zalo.me/84765679228" class="room-link" target="_blank" rel="noopener noreferrer">' + bookLinkText + '<span class="sr-only">: ' + escHtml(name) + "</span></a>" +
         "</div>" +
         "</div>" +
         "</div>"

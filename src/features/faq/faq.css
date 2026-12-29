@@ -79,18 +79,18 @@
 
 /* Custom toggle icon via ::after */
 #cp12-wrap .faq-question::after {
-  content: "+";
-  font-family: var(--typography-body);
-  font-size: var(--fs-h4);
-  font-weight: 300;
+  content: "";
+  inline-size: var(--fs-h4);
+  block-size: var(--fs-h4);
+  background: currentcolor;
+  mask: var(--icon-plus) center / contain no-repeat;
   color: var(--text-brand);
-  line-height: 1;
   flex-shrink: 0;
   transition: transform var(--dur-2) var(--ease-default), color var(--dur-2) var(--ease-default);
 }
 
 #cp12-wrap .faq-item[open] > .faq-question::after {
-  content: "\00D7";
+  mask-image: var(--icon-x);
   color: var(--text-accent);
 }
 
@@ -107,7 +107,7 @@
 /* ── Responsive ── */
 @media (width <= 768px) {
   #cp12-wrap .faq-section {
-    padding: var(--sp-8) var(--sp-4);
+    padding: var(--sp-8) var(--sp-5);
   }
 
   #cp12-wrap .faq-question h3 {
@@ -117,7 +117,7 @@
 
 @media (width <= 480px) {
   #cp12-wrap .faq-section {
-    padding: var(--sp-8) var(--sp-3);
+    padding: var(--sp-8) var(--sp-5);
   }
 }
 

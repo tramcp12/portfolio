@@ -104,6 +104,7 @@
     border-color var(--dur-300) var(--ease-default),
     box-shadow var(--dur-300) var(--ease-default),
     transform var(--dur-300) var(--ease-default);
+  border-radius: var(--radius-2);
 }
 
 /* Nav CTA — no underline pseudo-element */

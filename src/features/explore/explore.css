@@ -78,6 +78,11 @@
               box-shadow var(--dur-2) var(--ease-default);
   font-family: var(--typography-sans);
   min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .tab.active,
@@ -145,7 +150,6 @@
   height: 240px;
   position: relative;
   overflow: hidden;
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 #cp12-wrap .explore-card-img-bg {
@@ -161,6 +165,19 @@
 #cp12-wrap .explore-card:hover .explore-card-img-bg {
   transform: scale(1.05);
   filter: brightness(1.05);
+}
+
+/* Runner's Pick badge sits on the photo, above the background layer */
+#cp12-wrap .explore-card-img .tag {
+  position: absolute;
+  top: var(--sp-4);
+  left: var(--sp-4);
+  z-index: var(--z-content);
+  gap: var(--sp-2);
+  border-color: transparent;
+  border-radius: var(--radius-2);
+  background: var(--surface-price-badge);
+  color: var(--interactive-primary);
 }
 
 #cp12-wrap .explore-body {
@@ -193,7 +210,6 @@
   align-items: center;
   gap: var(--sp-3);
   padding-top: var(--sp-4);
-  border-top: 1px solid var(--border-subtle);
   font-size: var(--fs-caption);
   letter-spacing: 0.05em;
   color: var(--text-muted);
@@ -362,5 +378,24 @@
 
     /* WCAG 2.5.5: maintain minimum 44px touch target even on very narrow screens */
     min-height: 44px;
+  }
+}
+
+/* Small labels need a fixed icon box so the line stays visible */
+#cp12-wrap .tab .icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+#cp12-wrap .route-link .icon {
+  inline-size: 15px;
+  block-size: 15px;
+}
+
+/* Four filters as an even 2x2 block on phones */
+@media (width <= 480px) {
+  #cp12-wrap .filter-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }

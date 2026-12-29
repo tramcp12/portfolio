@@ -109,7 +109,7 @@
 
     if (modalMeta) {
       modalMeta.innerHTML = metaList.map(function (m) {
-        return "<span><span aria-hidden=\"true\">" + escHtml(m.icon) + "</span> " + escHtml(m.text) + "</span>";
+        return "<span>" + window.cp12MetaIcon(m.icon) + " " + escHtml(m.text) + "</span>";
       }).join("");
     }
     if (modalAmen) {
@@ -128,14 +128,10 @@
     buildThumbs();
     if (currentPhotos.length > 0) showPhoto(0);
 
-    /* i18n labels + pre-filled booking href */
+    /* i18n labels; the room name stays in the booking link's accessible name */
     if (bookBtn) {
-      bookBtn.textContent = getString("panel.bookBtn");
-      const bookSubject = (isVi && r.bookSubject_vi) ? r.bookSubject_vi
-                      : r.bookSubject ? r.bookSubject
-                      : (isVi ? "Đặt phòng — " : "Booking — ") + name;
-      bookBtn.href = "mailto:cp12tramdungchill@gmail.com?subject=" +
-                     encodeURIComponent(bookSubject);
+      bookBtn.innerHTML = escHtml(getString("panel.bookBtn")) +
+        "<span class=\"sr-only\">: " + escHtml(name) + "</span>";
     }
     if (closeBtn) closeBtn.setAttribute("aria-label", getString("panel.close"));
     if (prevBtn)  prevBtn.setAttribute("aria-label", getString("panel.prevPhoto"));

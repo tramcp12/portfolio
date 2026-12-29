@@ -15,11 +15,11 @@
             aria-label="Close video"
             data-i18n-aria-label="modal.close"
           >
-            &times;
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg>
           </button>
           <div class="modal-video-placeholder">
             <span id="modalTitle"
-              ><span aria-hidden="true">🎥</span> <span data-i18n="modal.title">CP12 Welcome Film</span></span
+              ><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-video"></use></svg> <span data-i18n="modal.title">CP12 Welcome Film</span></span
             >
             <p class="modal-note" data-i18n="modal.note">
               Video coming soon — follow us on Instagram for behind-the-scenes

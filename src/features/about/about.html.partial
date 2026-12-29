@@ -26,7 +26,7 @@
               </p>
               <div class="perks">
                 <div class="perk">
-                  <div class="perk-icon" aria-hidden="true">🗺</div>
+                  <div class="perk-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-map"></use></svg></div>
                   <div class="perk-text">
                     <strong data-i18n="about.perk1.title">Local expertise, freely shared</strong>
                     <p data-i18n="about.perk1.desc">
@@ -36,7 +36,7 @@
                   </div>
                 </div>
                 <div class="perk">
-                  <div class="perk-icon" aria-hidden="true">🏃</div>
+                  <div class="perk-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-runner"></use></svg></div>
                   <div class="perk-text">
                     <strong data-i18n="about.perk2.title">Built for runners</strong>
                     <p data-i18n="about.perk2.desc">
@@ -46,7 +46,7 @@
                   </div>
                 </div>
                 <div class="perk">
-                  <div class="perk-icon" aria-hidden="true">🤝</div>
+                  <div class="perk-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-handshake"></use></svg></div>
                   <div class="perk-text">
                     <strong data-i18n="about.perk3.title">Solo-traveler focused</strong>
                     <p data-i18n="about.perk3.desc">
@@ -57,12 +57,12 @@
                 </div>
               </div>
               <div class="checkin-strip" aria-label="Check-in and check-out times">
-                <span aria-hidden="true">🕑</span>
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg>
                 <span data-i18n="about.checkin">Check-in from</span> <strong>14:00</strong>
                 <span class="strip-divider" aria-hidden="true">&middot;</span>
                 <span data-i18n="about.checkout">Check-out by</span> <strong>12:00</strong>
               </div>
-              <a href="#book" class="btn-primary" data-i18n="about.bookBtn">Book Your Stay &rarr;</a>
+              <a href="#book" class="btn-primary"><span data-i18n="about.bookBtn">Book Your Stay</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
             </div>
             
             <div class="about-visual cp12-reveal">
@@ -93,32 +93,32 @@
             
             <div class="rules-grid">
               <div class="rule-card">
-                <div class="rule-icon" aria-hidden="true">🕒</div>
+                <div class="rule-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg></div>
                 <h4 data-i18n="rules.general.title">General Rules & Quiet Hours</h4>
                 <p data-i18n-html="rules.general.desc">Quiet Time is strictly enforced from <strong>10:00 PM to 7:00 AM</strong>. Please keep voices, music, and TV volumes low. Check-in from 14:00, check-out by 12:00. Turn off AC and lights when leaving.</p>
               </div>
               <div class="rule-card">
-                <div class="rule-icon" aria-hidden="true">🍳</div>
+                <div class="rule-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-utensils"></use></svg></div>
                 <h4 data-i18n="rules.kitchen.title">Shared Kitchen & BBQ Area</h4>
                 <p data-i18n-html="rules.kitchen.desc">Clean all dishes and the grill immediately after use. Return items to their original places. Do not move furniture. A cleaning penalty of <strong>200,000 VND</strong> applies if left uncleaned.</p>
               </div>
               <div class="rule-card">
-                <div class="rule-icon" aria-hidden="true">🎤</div>
+                <div class="rule-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg></div>
                 <h4 data-i18n="rules.karaoke.title">Karaoke & Entertainment</h4>
                 <p data-i18n-html="rules.karaoke.desc">All Karaoke and loud music must completely stop by <strong>9:30 PM</strong>. Please close doors and windows while singing.</p>
               </div>
               <div class="rule-card">
-                <div class="rule-icon" aria-hidden="true">🧺</div>
+                <div class="rule-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-washer"></use></svg></div>
                 <h4 data-i18n="rules.laundry.title">Laundry & Wash Area</h4>
                 <p data-i18n-html="rules.laundry.desc">Operating hours: <strong>7:00 AM to 9:30 PM</strong>. Please promptly remove clothes once the cycle is complete.</p>
               </div>
               <div class="rule-card">
-                <div class="rule-icon" aria-hidden="true">🚭</div>
+                <div class="rule-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-no-smoking"></use></svg></div>
                 <h4 data-i18n="rules.smoking.title">Smoking Policy</h4>
                 <p data-i18n-html="rules.smoking.desc">Smoking is <strong>100% prohibited</strong> indoors. Designated outdoor areas only. Please maintain general cleanliness.</p>
               </div>
               <div class="rule-card">
-                <div class="rule-icon" aria-hidden="true">🌲</div>
+                <div class="rule-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tree"></use></svg></div>
                 <h4 data-i18n="rules.garden.title">Garden & Outdoor Areas</h4>
                 <p data-i18n-html="rules.garden.desc">Please respect our plants and landscaping. Do not pick flowers or branches. Clean up any trash after enjoying the outdoor spaces.</p>
               </div>

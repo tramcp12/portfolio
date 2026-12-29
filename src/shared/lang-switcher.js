@@ -106,6 +106,18 @@
       .replace(/'/g, "&#39;");
   };
 
+  /* ── Shared line-icon helpers — exposed for IIFEs 1, 2 ──
+   * Icons are <symbol>s in layout/icons.html.partial. rooms.json keeps its
+   * meta[].icon emoji as a key; it is mapped to a symbol here (escaped so no
+   * emoji is written in source). */
+  const META_ICONS = { "\uD83D\uDC65": "users", "\uD83D\uDECF\uFE0F": "bed" };
+  window.cp12Icon = function (name) {
+    return '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-' + name + '"></use></svg>';
+  };
+  window.cp12MetaIcon = function (key) {
+    return META_ICONS[key] ? window.cp12Icon(META_ICONS[key]) : "";
+  };
+
   /* ── Shared i18n string accessor — exposed for IIFEs 1, 2, 7 ──
    * Single source of truth: stringsMap is parsed once at IIFE-0 init.
    * Downstream IIFEs avoid re-parsing the same JSON.

@@ -4,7 +4,7 @@
 
 #cp12-wrap .testimonials-section {
   background: var(--surface-elevated);
-  padding: var(--sp-9) var(--sp-6) var(--sp-9);
+  padding: var(--sp-9) var(--sp-7); /* 48px side margin clears #cp12-next-btn */
 }
 
 #cp12-wrap .testimonials-inner {
@@ -136,7 +136,7 @@
 /* ── Responsive ── */
 @media (width <= 768px) {
   #cp12-wrap .testimonials-section {
-    padding: var(--sp-8) var(--sp-4) var(--sp-9);
+    padding: var(--sp-8) var(--sp-5) var(--sp-9);
   }
 
   #cp12-wrap .testimonials-grid {

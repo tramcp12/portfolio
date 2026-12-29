@@ -311,6 +311,11 @@
   --shadow-warm-hover: 0 4px 14px var(--terracotta-30);
   --shadow-modal-action: 0 6px 20px var(--terracotta-30);
 
+  /* Line icons drawn from CSS; same geometry as layout/icons.html.partial */
+  --icon-arrow-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M12 5l7 7-7 7'/%3E%3C/svg%3E");
+  --icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  --icon-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+
   /* Border radius */
   --radius-0: 0;
   --radius-1: 2px;
@@ -331,6 +336,11 @@
  * src/core/reset.css
  * ──────────────────────────────────────────────────────────── */
 
+/* The page frame is #cp12-wrap; drop the browser's default body margin */
+body {
+  margin: 0;
+}
+
 #cp12-wrap {
   position: relative;
   min-height: 100vh;
@@ -341,6 +351,13 @@
   font-family: var(--font-sans);
   font-weight: 300;
   color: var(--text-warm);
+
+  /* The serif face defaults to old-style figures ("01" reads as "oi") */
+  font-variant-numeric: lining-nums;
+}
+
+#cp12-wrap button {
+  font-variant-numeric: inherit;
 }
 
 #cp12-wrap * {
@@ -386,6 +403,22 @@
   line-height: var(--lh-loose);
   letter-spacing: var(--ls-wide);
   text-transform: uppercase;
+}
+
+/* Line icons — <svg class="icon"><use href="#i-name"></use></svg> */
+#cp12-wrap .icon-sprite {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
+
+#cp12-wrap .icon {
+  display: inline-block;
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  vertical-align: -0.2em;
 }
 
 /* ── 4. Navigation (desktop) ─────────────────────────────────
@@ -494,6 +527,7 @@
     border-color var(--dur-300) var(--ease-default),
     box-shadow var(--dur-300) var(--ease-default),
     transform var(--dur-300) var(--ease-default);
+  border-radius: var(--radius-2);
 }
 
 /* Nav CTA — no underline pseudo-element */
@@ -794,13 +828,17 @@
   }
 }
 
+#cp12-wrap .nav-mobile-overlay a.nav-mobile-cta {
+  border-radius: var(--radius-2);
+}
+
 /* ── Section progress dots ───────────────────────────────────
  * src/layout/dots.css
  * ──────────────────────────────────────────────────────────── */
 
 #cp12-dots {
   position: fixed;
-  right: 1.25rem;
+  right: var(--sp-5);
   top: 50%;
   transform: translateY(-50%);
   z-index: var(--z-dots);
@@ -904,16 +942,18 @@
 
 #cp12-next-btn {
   position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%) translateY(0);
+  /* centred on the #cp12-dots column: 24px offset + half of an 8px dot */
+  right: var(--sp-2);
+  bottom: var(--sp-6);
+  transform: translateY(0);
   z-index: var(--z-dots);
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--surface-floating-control);
   border: 1px solid var(--surface-accent-warm-40);
   color: var(--interactive-accent);
+  padding: 0;
   font-size: var(--fs-lead);
   cursor: pointer;
   display: flex;
@@ -937,7 +977,7 @@
 #cp12-next-btn:hover {
   background: var(--surface-brand);
   border-color: var(--interactive-accent);
-  transform: translateX(-50%) translateY(4px);
+  transform: translateY(4px);
   animation: none;
 }
 
@@ -946,7 +986,8 @@
   outline-offset: 3px;
 }
 
-@media (width <= 600px) {
+/* Hidden with the dots: below this the side margin is too narrow */
+@media (width <= 900px) {
   #cp12-next-btn {
     display: none;
   }
@@ -966,10 +1007,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--sp-2);
   min-block-size: 44px;
   padding: var(--sp-4) var(--sp-6);
   border: 1px solid transparent;
-  border-radius: var(--radius-3);
+  border-radius: var(--radius-2);
   font-size: var(--fs-caption);
   line-height: var(--lh-loose);
   letter-spacing: var(--ls-wide);
@@ -1021,6 +1063,18 @@
   color: var(--warm-white);
   transform: translateY(-2px);
   box-shadow: var(--shadow-2);
+}
+
+/* Outline button on cream surfaces */
+#cp12-wrap .btn-outline.btn-outline--on-light {
+  border-color: var(--border-strong);
+  color: var(--interactive-primary);
+}
+
+#cp12-wrap .btn-outline.btn-outline--on-light:hover {
+  border-color: var(--interactive-primary-hover);
+  background: var(--surface-brand);
+  color: var(--surface-elevated);
 }
 
 #cp12-wrap .btn-ghost {
@@ -1228,7 +1282,7 @@ html.i18n-loading [data-i18n-html] {
 }
 
 #cp12-wrap .section-label--gold {
-  color: var(--pine);
+  color: var(--gold);
 }
 
 #cp12-wrap .section-label--cta {
@@ -1282,7 +1336,7 @@ html.i18n-loading [data-i18n-html] {
   margin-bottom: 0.5rem;
 }
 
-/* ── Shared inline arrow link — text + animated → arrow ───────
+/* ── Shared inline arrow link — text + animated arrow ───────
  * Used by: .room-link (rooms), .blog-link (journal).
  * Feature files set the base color; hover color is terracotta or pine
  * depending on context, so color overrides stay in feature CSS. */
@@ -1298,8 +1352,18 @@ html.i18n-loading [data-i18n-html] {
   transition: color 0.3s, gap 0.3s;
 }
 
+#cp12-wrap .card-arrow-link::after,
+#cp12-wrap .room-link::after,
+#cp12-wrap .blog-link::after {
+  content: "";
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  background: currentcolor;
+  mask: var(--icon-arrow-right) center / contain no-repeat;
+}
+
 #cp12-wrap .card-arrow-link::after {
-  content: "\2192"; /* → */
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -1408,10 +1472,10 @@ html.i18n-loading [data-i18n-html] {
 @keyframes cp12BobDown {
   0%,
   100% {
-    transform: translateX(-50%) translateY(0);
+    transform: translateY(0);
   }
   50% {
-    transform: translateX(-50%) translateY(7px);
+    transform: translateY(7px);
   }
 }
 
@@ -1641,6 +1705,7 @@ html.i18n-loading [data-i18n-html] {
     var(--surface-brand)
   );
   overflow: hidden;
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .about-img-accent {
@@ -1656,6 +1721,7 @@ html.i18n-loading [data-i18n-html] {
   flex-direction: column;
   text-align: center;
   padding: var(--sp-6);
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .about-img-accent .big-num {
@@ -1723,6 +1789,7 @@ html.i18n-loading [data-i18n-html] {
   justify-content: center;
   font-size: var(--fs-body);
   flex-shrink: 0;
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .perk-text strong {
@@ -1747,10 +1814,10 @@ html.i18n-loading [data-i18n-html] {
   font-size: var(--fs-caption);
   color: var(--text-subtle);
   background: var(--surface-base);
-  border-left: 3px solid var(--interactive-accent);
   padding: var(--sp-2) var(--sp-3);
   margin: var(--sp-2) 0 var(--sp-5);
   flex-wrap: wrap;
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .checkin-strip strong {
@@ -1765,6 +1832,16 @@ html.i18n-loading [data-i18n-html] {
 
 #cp12-wrap .about-content > .btn-primary {
   margin-top: 0;
+}
+
+#cp12-wrap .perk-icon .icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+#cp12-wrap .checkin-strip .icon {
+  color: var(--surface-brand);
+  margin-right: var(--sp-1);
 }
 
 /* ── Pull Quote ────────────────────────────────────────────── */
@@ -1894,6 +1971,15 @@ html.i18n-loading [data-i18n-html] {
     height: 280px;
   }
 
+  /* "1500m" at display size is wider than its half-width block */
+  #cp12-wrap .about-img-accent {
+    padding: var(--sp-3);
+  }
+
+  #cp12-wrap .about-img-accent .big-num {
+    font-size: var(--fs-h2);
+  }
+
   #cp12-wrap .about-heading {
     font-size: var(--fs-h3);
   }
@@ -1937,6 +2023,7 @@ html.i18n-loading [data-i18n-html] {
   flex-direction: column;
   gap: var(--sp-4);
   transition: transform var(--dur-300) ease;
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .rule-card:hover {
@@ -1953,7 +2040,12 @@ html.i18n-loading [data-i18n-html] {
   justify-content: center;
   font-size: var(--fs-h4);
   border-radius: 50%;
-  color: var(--interactive-accent);
+  color: var(--surface-accent);
+}
+
+#cp12-wrap .rule-icon .icon {
+  inline-size: 24px;
+  block-size: 24px;
 }
 
 #cp12-wrap .rule-card h4 {
@@ -2078,6 +2170,12 @@ html.i18n-loading [data-i18n-html] {
   font-size: var(--fs-h3);
   color: var(--interactive-accent);
   margin-bottom: var(--sp-1);
+  line-height: 1;
+}
+
+#cp12-wrap .channel-icon .icon {
+  inline-size: 28px;
+  block-size: 28px;
 }
 
 #cp12-wrap .channel-body {
@@ -2286,6 +2384,11 @@ html.i18n-loading [data-i18n-html] {
               box-shadow var(--dur-2) var(--ease-default);
   font-family: var(--typography-sans);
   min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .tab.active,
@@ -2353,7 +2456,6 @@ html.i18n-loading [data-i18n-html] {
   height: 240px;
   position: relative;
   overflow: hidden;
-  border-bottom: 1px solid var(--border-subtle);
 }
 
 #cp12-wrap .explore-card-img-bg {
@@ -2369,6 +2471,19 @@ html.i18n-loading [data-i18n-html] {
 #cp12-wrap .explore-card:hover .explore-card-img-bg {
   transform: scale(1.05);
   filter: brightness(1.05);
+}
+
+/* Runner's Pick badge sits on the photo, above the background layer */
+#cp12-wrap .explore-card-img .tag {
+  position: absolute;
+  top: var(--sp-4);
+  left: var(--sp-4);
+  z-index: var(--z-content);
+  gap: var(--sp-2);
+  border-color: transparent;
+  border-radius: var(--radius-2);
+  background: var(--surface-price-badge);
+  color: var(--interactive-primary);
 }
 
 #cp12-wrap .explore-body {
@@ -2401,7 +2516,6 @@ html.i18n-loading [data-i18n-html] {
   align-items: center;
   gap: var(--sp-3);
   padding-top: var(--sp-4);
-  border-top: 1px solid var(--border-subtle);
   font-size: var(--fs-caption);
   letter-spacing: 0.05em;
   color: var(--text-muted);
@@ -2573,6 +2687,25 @@ html.i18n-loading [data-i18n-html] {
   }
 }
 
+/* Small labels need a fixed icon box so the line stays visible */
+#cp12-wrap .tab .icon {
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+#cp12-wrap .route-link .icon {
+  inline-size: 15px;
+  block-size: 15px;
+}
+
+/* Four filters as an even 2x2 block on phones */
+@media (width <= 480px) {
+  #cp12-wrap .filter-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 /* ── FAQ section ───────────────────────────────────────────────
  * src/features/faq/faq.css
  * ──────────────────────────────────────────────────────────── */
@@ -2654,18 +2787,18 @@ html.i18n-loading [data-i18n-html] {
 
 /* Custom toggle icon via ::after */
 #cp12-wrap .faq-question::after {
-  content: "+";
-  font-family: var(--typography-body);
-  font-size: var(--fs-h4);
-  font-weight: 300;
+  content: "";
+  inline-size: var(--fs-h4);
+  block-size: var(--fs-h4);
+  background: currentcolor;
+  mask: var(--icon-plus) center / contain no-repeat;
   color: var(--text-brand);
-  line-height: 1;
   flex-shrink: 0;
   transition: transform var(--dur-2) var(--ease-default), color var(--dur-2) var(--ease-default);
 }
 
 #cp12-wrap .faq-item[open] > .faq-question::after {
-  content: "\00D7";
+  mask-image: var(--icon-x);
   color: var(--text-accent);
 }
 
@@ -2682,7 +2815,7 @@ html.i18n-loading [data-i18n-html] {
 /* ── Responsive ── */
 @media (width <= 768px) {
   #cp12-wrap .faq-section {
-    padding: var(--sp-8) var(--sp-4);
+    padding: var(--sp-8) var(--sp-5);
   }
 
   #cp12-wrap .faq-question h3 {
@@ -2692,7 +2825,7 @@ html.i18n-loading [data-i18n-html] {
 
 @media (width <= 480px) {
   #cp12-wrap .faq-section {
-    padding: var(--sp-8) var(--sp-3);
+    padding: var(--sp-8) var(--sp-5);
   }
 }
 
@@ -2731,7 +2864,6 @@ html.i18n-loading [data-i18n-html] {
   inset: 0;
   z-index: var(--z-base);
   display: block;
-  aspect-ratio: 16 / 9;
   min-block-size: 100svh;
   overflow: hidden;
   background: var(--surface-inverse);
@@ -2739,11 +2871,15 @@ html.i18n-loading [data-i18n-html] {
 
 #cp12-wrap .hero-media-img {
   display: block;
-  inline-size: 100%;
+  /* The photo carries lettering at 60–94% of its width. By default the box is
+   * 167% wide and left-anchored, so the lettering starts past the right edge
+   * at any aspect ratio instead of being cut. */
+  inline-size: 167%;
+  max-inline-size: none;
   block-size: 100%;
   min-block-size: 100svh;
   object-fit: cover;
-  object-position: center;
+  object-position: left center;
 }
 
 #cp12-wrap .hero-overlay {
@@ -2912,6 +3048,14 @@ html.i18n-loading [data-i18n-html] {
 
 /* ── Hero responsive rules ───────────────────────────────── */
 
+/* Wide enough for the whole lettering beside the headline, above the stats */
+@media (width >= 1280px) and (aspect-ratio >= 8/5) {
+  #cp12-wrap .hero-media-img {
+    inline-size: 100%;
+    object-position: 65% center;
+  }
+}
+
 @media (width <= 900px) {
   #cp12-wrap .hero-content {
     justify-content: end;
@@ -2946,7 +3090,7 @@ html.i18n-loading [data-i18n-html] {
 
 @media (width <= 480px) {
   #cp12-wrap .hero-content {
-    padding: var(--sp-9) var(--sp-4) var(--sp-7);
+    padding: var(--sp-9) var(--sp-5) var(--sp-7);
   }
 
   #cp12-wrap .hero-tag {
@@ -2976,13 +3120,28 @@ html.i18n-loading [data-i18n-html] {
   }
 }
 
+/* The stats box is pinned to the bottom right: reserve its height so it does
+ * not cover the hero buttons while the two columns share horizontal space */
+@media (480px < width <= 1100px) {
+  #cp12-wrap .hero-content {
+    padding-bottom: calc(var(--sp-10) + var(--sp-7));
+  }
+}
+
+/* Below this width the centred scroll hint runs into the stats box */
+@media (width <= 1260px) {
+  #cp12-wrap .scroll-hint {
+    display: none;
+  }
+}
+
 /* ── 13. Blog / Journal section ───────────────────────────────
  * src/features/journal/journal.css
  * ──────────────────────────────────────────────────────────── */
 
 #cp12-wrap .blog-section {
   background: var(--surface-base);
-  padding: var(--sp-9) var(--sp-6);
+  padding: var(--sp-9) var(--sp-7); /* 48px side margin clears #cp12-next-btn */
   position: relative;
   overflow: hidden;
 }
@@ -3161,7 +3320,6 @@ html.i18n-loading [data-i18n-html] {
 }
 
 #cp12-wrap .blog-link::after {
-  content: "\2192";
   transition: transform var(--dur-3) var(--ease-standard);
 }
 
@@ -3215,13 +3373,13 @@ html.i18n-loading [data-i18n-html] {
 
 @media (width <= 768px) {
   #cp12-wrap .blog-section {
-    padding: var(--sp-8) var(--sp-4);
+    padding: var(--sp-8) var(--sp-5);
   }
 }
 
 @media (width <= 480px) {
   #cp12-wrap .blog-section {
-    padding: var(--sp-8) var(--sp-3);
+    padding: var(--sp-8) var(--sp-5);
   }
 }
 
@@ -3231,7 +3389,7 @@ html.i18n-loading [data-i18n-html] {
 
 #cp12-wrap .location-section {
   background: var(--surface-elevated);
-  padding: var(--sp-9) var(--sp-6);
+  padding: var(--sp-9) var(--sp-7); /* 48px side margin keeps #cp12-next-btn off the cards */
 }
 
 #cp12-wrap .location-inner {
@@ -3241,11 +3399,12 @@ html.i18n-loading [data-i18n-html] {
 
 #cp12-wrap .location-intro {
   font-size: var(--fs-body);
-  line-height: var(--lh-relaxed);
+  line-height: var(--lh-body);
   color: var(--text-secondary);
   opacity: 0.8;
-  max-width: 680px;
-  margin: 0 0 var(--sp-8);
+  max-width: var(--container-narrow);
+  margin: var(--sp-5) 0 var(--sp-8);
+  text-wrap: pretty;
 }
 
 #cp12-wrap .location-grid {
@@ -3268,7 +3427,7 @@ html.i18n-loading [data-i18n-html] {
   gap: var(--sp-3);
   padding: var(--sp-4) var(--sp-5);
   background: var(--surface-elevated);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-2);
   border: 1px solid var(--border-subtle);
 }
 
@@ -3276,6 +3435,7 @@ html.i18n-loading [data-i18n-html] {
   font-size: var(--fs-h4);
   line-height: 1;
   flex-shrink: 0;
+  color: var(--surface-brand);
   margin-top: calc(var(--sp-1) / 2);
 }
 
@@ -3283,6 +3443,7 @@ html.i18n-loading [data-i18n-html] {
   display: flex;
   flex-direction: column;
   gap: calc(var(--sp-1) / 2);
+  min-width: 0;
 }
 
 #cp12-wrap .dist-name {
@@ -3300,6 +3461,7 @@ html.i18n-loading [data-i18n-html] {
 }
 
 #cp12-wrap .dist-time {
+  text-wrap: balance;
   font-size: var(--fs-micro);
   color: var(--text-muted);
 }
@@ -3315,7 +3477,7 @@ html.i18n-loading [data-i18n-html] {
 #cp12-wrap .location-map-link:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .location-map-placeholder {
@@ -3324,7 +3486,7 @@ html.i18n-loading [data-i18n-html] {
     radial-gradient(circle at 60% 40%, var(--surface-inverse-glass) 0%, transparent 60%),
     linear-gradient(135deg, var(--surface-brand) 0%, var(--surface-inverse) 100%);
   min-height: 260px;
-  border-radius: var(--radius-1);
+  border-radius: var(--radius-2);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3350,6 +3512,7 @@ html.i18n-loading [data-i18n-html] {
 
 #cp12-wrap .map-pin-icon {
   font-size: var(--fs-h2);
+  color: var(--interactive-accent);
   position: relative;
   z-index: var(--z-content);
   filter: drop-shadow(0 2px 8px var(--surface-overlay-dark));
@@ -3359,7 +3522,7 @@ html.i18n-loading [data-i18n-html] {
   color: var(--text-inverse);
   opacity: 0.8;
   font-size: var(--fs-body);
-  line-height: var(--lh-relaxed);
+  line-height: var(--lh-body);
   text-align: center;
   font-style: normal;
   position: relative;
@@ -3367,14 +3530,14 @@ html.i18n-loading [data-i18n-html] {
 }
 
 #cp12-wrap .location-map-btn {
-  display: block;
+  display: flex;
   text-align: center;
 }
 
 /* ── Responsive ── */
 @media (width <= 768px) {
   #cp12-wrap .location-section {
-    padding: var(--sp-8) var(--sp-4);
+    padding: var(--sp-8) var(--sp-5);
   }
 
   #cp12-wrap .location-grid {
@@ -3393,7 +3556,7 @@ html.i18n-loading [data-i18n-html] {
 
 @media (width <= 480px) {
   #cp12-wrap .location-section {
-    padding: var(--sp-8) var(--sp-3);
+    padding: var(--sp-8) var(--sp-5);
   }
 
   #cp12-wrap .location-distances {
@@ -3449,6 +3612,8 @@ html.i18n-loading [data-i18n-html] {
   overflow: hidden;
   position: relative;
   animation: room-modal-in var(--dur-320) var(--ease-out-quart) both;
+  grid-template-rows: minmax(0, 1fr);
+  border-radius: var(--radius-2);
 }
 
 @keyframes room-modal-in {
@@ -3483,7 +3648,7 @@ html.i18n-loading [data-i18n-html] {
   background-size: cover;
   background-position: center;
   background-color: var(--surface-inverse);
-  min-height: 480px;
+  min-height: min(480px, calc(90vh - 200px));
   transition: background-image var(--dur-3) var(--ease-in-out-quad);
 }
 
@@ -3507,6 +3672,7 @@ html.i18n-loading [data-i18n-html] {
 
 #cp12-wrap .room-modal-prev,
 #cp12-wrap .room-modal-next {
+  border-radius: var(--radius-2);
   background: transparent;
   border: 1px solid var(--border-accent-soft);
   color: var(--surface-elevated);
@@ -3560,16 +3726,16 @@ html.i18n-loading [data-i18n-html] {
   cursor: pointer;
   transition:
     border-color var(--dur-200) var(--ease-standard),
-    opacity var(--dur-200) var(--ease-standard),
-    transform var(--dur-200) var(--ease-standard);
-  opacity: 0.52;
+    opacity var(--dur-200) var(--ease-standard);
+  background-origin: border-box;
+  border-radius: var(--radius-2);
+  opacity: 0.7;
 }
 
 #cp12-wrap .room-modal-thumb.active,
 #cp12-wrap .room-modal-thumb:hover {
   border-color: var(--interactive-accent);
   opacity: 1;
-  transform: scale(1.06);
 }
 
 /* ── Content column (right 45%) ── */
@@ -3580,6 +3746,7 @@ html.i18n-loading [data-i18n-html] {
   flex-direction: column;
   gap: var(--sp-5);
   overflow-y: auto;
+  min-height: 0;
 }
 
 #cp12-wrap .room-modal-name {
@@ -3627,6 +3794,7 @@ html.i18n-loading [data-i18n-html] {
 }
 
 #cp12-wrap .room-modal-amenity-chip {
+  border-radius: var(--radius-pill);
   font-size: var(--fs-micro);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -3651,6 +3819,7 @@ html.i18n-loading [data-i18n-html] {
   transition: background var(--dur-300) var(--ease-standard),
               transform var(--dur-300) var(--ease-standard),
               box-shadow var(--dur-300) var(--ease-standard);
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .room-modal-book-btn:hover {
@@ -3685,6 +3854,7 @@ html.i18n-loading [data-i18n-html] {
   z-index: var(--z-sticky);
   transition: background var(--dur-200) var(--ease-standard),
               transform var(--dur-200) var(--ease-standard);
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .room-modal-close:hover {
@@ -3697,6 +3867,13 @@ html.i18n-loading [data-i18n-html] {
   outline-offset: 2px;
 }
 
+
+#cp12-wrap .room-modal-prev .icon,
+#cp12-wrap .room-modal-next .icon,
+#cp12-wrap .room-modal-close .icon {
+  inline-size: 20px;
+  block-size: 20px;
+}
 
 /* ── Reduced-motion guard ── */
 
@@ -3715,12 +3892,6 @@ html.i18n-loading [data-i18n-html] {
 
   #cp12-wrap .room-modal-thumb {
     transition: none;
-    transform: none;
-  }
-
-  #cp12-wrap .room-modal-thumb.active,
-  #cp12-wrap .room-modal-thumb:hover {
-    transform: none;
   }
 
   #cp12-wrap .room-modal-prev,
@@ -3754,22 +3925,29 @@ html.i18n-loading [data-i18n-html] {
     align-items: flex-end;
   }
 
+  /* Column layout so the content below the gallery can scroll */
   #cp12-wrap .room-modal-inner {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     max-width: 100%;
     max-height: 95vh;
     width: 100%;
-    border-radius: 0;
+    border-radius: var(--radius-2) var(--radius-2) 0 0;
 
     /* CRIT-4: avoid content being hidden behind iOS home indicator */
     padding-bottom: env(safe-area-inset-bottom, 0);
   }
 
+  #cp12-wrap .room-modal-gallery {
+    flex: none;
+  }
+
   #cp12-wrap .room-modal-main-img {
-    min-height: 220px;
+    min-height: min(220px, 30vh);
   }
 
   #cp12-wrap .room-modal-content {
+    flex: 1 1 auto;
     padding: var(--sp-5);
   }
 
@@ -3852,6 +4030,7 @@ html.i18n-loading [data-i18n-html] {
   transition:
     box-shadow var(--dur-3) var(--ease-out-quart),
     transform var(--dur-3) var(--ease-out-quart);
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .room-card:hover {
@@ -3917,6 +4096,7 @@ html.i18n-loading [data-i18n-html] {
   padding: var(--sp-3) var(--sp-4);
   background: var(--surface-price-badge);
   box-shadow: var(--shadow-1);
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .price-strip-value {
@@ -3944,7 +4124,7 @@ html.i18n-loading [data-i18n-html] {
   backdrop-filter: blur(12px);
   color: var(--surface-accent-warm);
   border: 1px solid var(--white-15);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-2);
   box-shadow: var(--shadow-2);
   font-size: var(--fs-micro);
   font-weight: 600;
@@ -4009,8 +4189,6 @@ html.i18n-loading [data-i18n-html] {
 
 #cp12-wrap .room-best-for {
   margin: 0 0 var(--sp-5);
-  padding-left: var(--sp-4);
-  border-left: 2px solid var(--interactive-accent);
   color: var(--surface-brand);
   font-size: var(--fs-caption);
   line-height: var(--lh-body);
@@ -4053,7 +4231,6 @@ html.i18n-loading [data-i18n-html] {
 }
 
 #cp12-wrap .room-link::after {
-  content: "\2192";
   transition: transform var(--dur-300) var(--ease-standard);
 }
 
@@ -4079,6 +4256,7 @@ html.i18n-loading [data-i18n-html] {
 
 #cp12-wrap .room-coming-soon-icon {
   font-size: var(--fs-h2);
+  color: var(--text-inverse);
   opacity: 0.7;
 }
 
@@ -4094,6 +4272,7 @@ html.i18n-loading [data-i18n-html] {
   font-weight: 500;
   letter-spacing: var(--ls-wide);
   text-transform: uppercase;
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .room-link-soon {
@@ -4101,6 +4280,15 @@ html.i18n-loading [data-i18n-html] {
   color: var(--text-soft);
   cursor: default;
   opacity: 0.6;
+}
+
+#cp12-wrap .room-link-soon::after {
+  display: none;
+}
+
+#cp12-wrap .room-meta .icon {
+  inline-size: 1.3em;
+  block-size: 1.3em;
 }
 
 /* ── Rooms section animation signatures ───────────────────── */
@@ -4159,7 +4347,7 @@ html.i18n-loading [data-i18n-html] {
 
 @media (width <= 480px) {
   #cp12-wrap .rooms-section {
-    padding: var(--sp-7) var(--sp-4);
+    padding: var(--sp-7) var(--sp-5);
   }
 
   #cp12-wrap .price-strip {
@@ -4192,7 +4380,7 @@ html.i18n-loading [data-i18n-html] {
 
 #cp12-wrap .testimonials-section {
   background: var(--surface-elevated);
-  padding: var(--sp-9) var(--sp-6) var(--sp-9);
+  padding: var(--sp-9) var(--sp-7); /* 48px side margin clears #cp12-next-btn */
 }
 
 #cp12-wrap .testimonials-inner {
@@ -4324,7 +4512,7 @@ html.i18n-loading [data-i18n-html] {
 /* ── Responsive ── */
 @media (width <= 768px) {
   #cp12-wrap .testimonials-section {
-    padding: var(--sp-8) var(--sp-4) var(--sp-9);
+    padding: var(--sp-8) var(--sp-5) var(--sp-9);
   }
 
   #cp12-wrap .testimonials-grid {
@@ -4352,7 +4540,7 @@ html.i18n-loading [data-i18n-html] {
 
 #cp12-wrap footer {
   background: var(--surface-inverse-deep);
-  padding: var(--sp-9) var(--sp-6) var(--sp-7);
+  padding: var(--sp-9) var(--sp-7) var(--sp-7); /* 48px side margin clears #cp12-next-btn */
   color: var(--text-inverse);
 }
 
@@ -4502,7 +4690,7 @@ html.i18n-loading [data-i18n-html] {
   }
 
   #cp12-wrap footer {
-    padding: var(--sp-7) var(--sp-4) var(--sp-6);
+    padding: var(--sp-7) var(--sp-5) var(--sp-6);
   }
 }
 
@@ -4538,12 +4726,18 @@ html.i18n-loading [data-i18n-html] {
   border: 1px solid var(--surface-accent-warm-20);
   padding: var(--sp-6);
   position: relative;
+  border-radius: var(--radius-2);
+}
+
+/* Room for the close button above the video, at every width */
+#cp12-wrap .modal .modal-inner {
+  padding-top: var(--sp-8);
 }
 
 #cp12-wrap .modal-close {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
+  top: var(--sp-2);
+  right: var(--sp-2);
   background: none;
   border: none;
   color: var(--interactive-accent);
@@ -4556,10 +4750,12 @@ html.i18n-loading [data-i18n-html] {
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .modal-video-placeholder {
   aspect-ratio: 16/9;
+  border-radius: var(--radius-2);
   background: var(--surface-brand);
   display: flex;
   align-items: center;
@@ -4641,13 +4837,6 @@ html.i18n-loading [data-i18n-html] {
   #cp12-wrap .travel-header {
     gap: 2rem;
   }
-
-  /* Cross-cutting section padding reduction — sections that don't define their own */
-  #cp12-wrap .blog-section,
-  #cp12-wrap .cta-section {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
 }
 
 /* ── Mid-breakpoint (≤640px) ──────────────────────────────── */
@@ -4661,7 +4850,10 @@ html.i18n-loading [data-i18n-html] {
 @media (max-width: 480px) {
   /* Cross-cutting: full-width buttons when stacked on narrow screens */
   #cp12-wrap .hero-btns .btn-primary,
-  #cp12-wrap .hero-btns .btn-outline,
+  #cp12-wrap .hero-btns .btn-ghost {
+    width: 100%;
+  }
+
   #cp12-wrap .cta-btns .btn-primary,
   #cp12-wrap .cta-btns .btn-ghost {
     width: 100%;

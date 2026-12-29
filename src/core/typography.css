@@ -32,3 +32,19 @@
   letter-spacing: var(--ls-wide);
   text-transform: uppercase;
 }
+
+/* Line icons — <svg class="icon"><use href="#i-name"></use></svg> */
+#cp12-wrap .icon-sprite {
+  position: absolute;
+  inline-size: 0;
+  block-size: 0;
+  overflow: hidden;
+}
+
+#cp12-wrap .icon {
+  display: inline-block;
+  flex: none;
+  inline-size: 1.15em;
+  block-size: 1.15em;
+  vertical-align: -0.2em;
+}

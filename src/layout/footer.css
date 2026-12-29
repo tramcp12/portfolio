@@ -4,7 +4,7 @@
 
 #cp12-wrap footer {
   background: var(--surface-inverse-deep);
-  padding: var(--sp-9) var(--sp-6) var(--sp-7);
+  padding: var(--sp-9) var(--sp-7) var(--sp-7); /* 48px side margin clears #cp12-next-btn */
   color: var(--text-inverse);
 }
 
@@ -154,6 +154,6 @@
   }
 
   #cp12-wrap footer {
-    padding: var(--sp-7) var(--sp-4) var(--sp-6);
+    padding: var(--sp-7) var(--sp-5) var(--sp-6);
   }
 }
