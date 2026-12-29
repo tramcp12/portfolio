@@ -44,6 +44,14 @@
             </div>
           </dl>
 
-          <!-- Rendered at runtime from #rooms-data JSON by cp12.js IIFE 1 -->
+          <!-- Links and cards are rendered at runtime from #rooms-data JSON by cp12.js IIFE 1 -->
+          <nav class="rooms-index" aria-labelledby="roomsIndexLabel">
+            <p class="rooms-index-head">
+              <strong id="roomsIndexLabel" data-i18n="rooms.index.label">Jump to a room</strong>
+              <span data-i18n="rooms.index.note">Price per night, Sunday to Thursday</span>
+            </p>
+            <ul id="rooms-index-list" class="rooms-index-list"></ul>
+          </nav>
+
           <div id="rooms-grid" class="rooms-grid"></div>
         </section>

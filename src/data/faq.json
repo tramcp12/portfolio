@@ -1,10 +1,10 @@
 [
+  { "key": "faq.q5" },
+  { "key": "faq.q3" },
+  { "key": "faq.q8" },
   { "key": "faq.q1" },
   { "key": "faq.q2" },
-  { "key": "faq.q3" },
   { "key": "faq.q4" },
-  { "key": "faq.q5" },
-  { "key": "faq.q6" },
   { "key": "faq.q7" },
-  { "key": "faq.q8" }
+  { "key": "faq.q6" }
 ]

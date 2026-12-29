@@ -135,8 +135,7 @@
   #cp12-wrap .play-btn:hover {
     transform: none;
   }
-  #cp12-wrap .travel-card:hover,
-  #cp12-wrap .blog-card:hover {
+  #cp12-wrap .travel-card:hover {
     transform: none;
     box-shadow: none;
   }
@@ -145,16 +144,12 @@
     transition: none;
   }
   /* Disable image zoom on hover */
-  #cp12-wrap .travel-card:hover .travel-card-img-bg,
-  #cp12-wrap .blog-card:hover .bi1,
-  #cp12-wrap .blog-card:hover .bi2,
-  #cp12-wrap .blog-card:hover .bi3 {
+  #cp12-wrap .travel-card:hover .travel-card-img-bg {
     transform: none;
     filter: none;
   }
   /* Disable overlay fade on hover */
-  #cp12-wrap .travel-card-img::after,
-  #cp12-wrap .blog-card-img::after {
+  #cp12-wrap .travel-card-img::after {
     transition: none;
     opacity: 0;
   }
@@ -178,26 +173,12 @@
     transform: none;
     box-shadow: none;
   }
-  /* Disable blog-link gap animation */
-  #cp12-wrap .blog-link {
-    transition: color 0.3s;
-  }
-  #cp12-wrap .blog-link:hover {
-    gap: 0.5rem;
-  }
-  #cp12-wrap .blog-link::after {
-    transition: none;
-  }
   #cp12-next-btn {
     animation: none;
   }
   /* Disable entrance animations for new light sections (REC-5) */
   #cp12-wrap .sect-testimonials .testimonial-card,
-  #cp12-wrap .sect-testimonials.animated .testimonial-card,
-  #cp12-wrap .sect-location .location-grid,
-  #cp12-wrap .sect-location.animated .location-grid,
-  #cp12-wrap .sect-faq .faq-item,
-  #cp12-wrap .sect-faq.animated .faq-item {
+  #cp12-wrap .sect-testimonials.animated .testimonial-card {
     animation: none;
     opacity: 1;
   }

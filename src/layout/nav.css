@@ -44,7 +44,7 @@
 
 #cp12-wrap .nav-links {
   display: flex;
-  gap: var(--sp-7);
+  gap: clamp(var(--sp-5), 3.2vw - 5px, var(--sp-7));
   list-style: none;
 }
 
@@ -52,6 +52,7 @@
   font-size: var(--fs-micro);
   letter-spacing: 0.18em;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--surface-muted);
   transition: color var(--dur-300) var(--ease-default);
   position: relative;
@@ -292,6 +293,18 @@
 }
 
 /* ── Nav responsive rules ────────────────────────────────── */
+
+/* Seven entries on one line beside the logo and the language button */
+@media (width < 1024px) {
+  #cp12-wrap .nav-links a {
+    letter-spacing: 0.12em;
+  }
+
+  #cp12-wrap .cp12-main-nav a.nav-cta {
+    padding-inline: var(--sp-4);
+    letter-spacing: 0.12em;
+  }
+}
 
 /* Hide desktop lang button when hamburger appears — moved into mobile overlay */
 @media (width <= 900px) {

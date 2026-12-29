@@ -10,6 +10,7 @@
     return;
   }
   const grid = document.getElementById("rooms-grid");
+  const indexList = document.getElementById("rooms-index-list");
   if (!grid || !Array.isArray(rooms)) return;
 
   const escHtml = window.cp12Esc;
@@ -64,6 +65,23 @@
     });
   }
 
+  /* ── Quick list: one link per open room, to its card ── */
+
+  function cardId(room) {
+    return "phong-" + room.id;
+  }
+
+  function indexItem(room, lang) {
+    return (
+      '<li><a href="#' + escHtml(cardId(room)) + '">' +
+      '<span class="rooms-index-name">' + escHtml(localized(room, "name", lang)) + "</span> " +
+      '<span class="rooms-index-type">' + escHtml(text(lang, "rooms.short." + room.group)) + "</span> " +
+      '<span class="rooms-index-price num">' +
+      escHtml(text(lang, "rooms.index.from", { price: window.cp12FormatPrice(room.price, lang) })) +
+      "</span></a></li>"
+    );
+  }
+
   /* ── Card ── */
 
   function posterHtml(room, lang) {
@@ -114,7 +132,8 @@
   function roomCard(room, lang) {
     const name = localized(room, "name", lang);
     return (
-      '<article class="room-card" data-room-id="' + escHtml(room.id) + '">' +
+      '<article class="room-card" id="' + escHtml(cardId(room)) + '" tabindex="-1" aria-label="' + escHtml(name) +
+      '" data-room-id="' + escHtml(room.id) + '">' +
       posterHtml(room, lang) +
       '<div class="room-info">' +
       '<div class="room-head">' +
@@ -156,6 +175,10 @@
       grid.innerHTML = '<p class="rooms-empty">' + emptyMsg + "</p>";
       return;
     }
+    if (indexList) {
+      indexList.innerHTML = rooms.filter(function (room) { return !room.comingSoon; })
+        .map(function (room) { return indexItem(room, lang); }).join("");
+    }
     grid.innerHTML = rooms.map(function (room) {
       return room.comingSoon ? comingSoonRow(room, lang) : roomCard(room, lang);
     }).join("\n");
@@ -186,6 +209,11 @@
 
   function renderInitialRooms() {
     renderRooms(window.cp12Lang || "vi");
+    /* The cards did not exist when the browser looked for a #phong-… address */
+    if (window.location.hash.indexOf("#phong-") === 0) {
+      const card = document.getElementById(window.location.hash.slice(1));
+      if (card) card.scrollIntoView();
+    }
   }
 
   /* Rooms sit below the hero; defer the initial card work until after first paint. */

@@ -11,8 +11,9 @@
   z-index: 1001; /* Must exceed nav bar z-index (1000) so overlay renders above hamburger */
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: var(--sp-7);
+  justify-content: safe center;
+  gap: clamp(var(--sp-1), 3svh, var(--sp-7)); /* eight entries fit a 568px-high phone */
+  overflow-y: auto;
 }
 
 #cp12-wrap .nav-mobile-overlay.open {
@@ -85,10 +86,6 @@
   /* Tighten font size slightly for very narrow screens */
   #cp12-wrap .nav-mobile-overlay a {
     font-size: var(--fs-h4);
-  }
-
-  #cp12-wrap .nav-mobile-overlay {
-    gap: var(--sp-6);
   }
 }
 

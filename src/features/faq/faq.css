@@ -3,135 +3,174 @@
  * ──────────────────────────────────────────────────────────── */
 
 #cp12-wrap .faq-section {
+  --focus-ring: 2px solid var(--border-strong); /* gold is too pale on cream */
+
   background: var(--surface-base);
-  padding: var(--sp-9) var(--sp-6);
+  padding: var(--sp-9) var(--sp-7); /* 48px side margin clears #cp12-next-btn */
 }
 
 #cp12-wrap .faq-inner {
-  max-width: var(--container-narrow);
+  max-width: var(--container-default);
   margin: 0 auto;
 }
 
+/* Break before the accent words, never inside them */
+#cp12-wrap .faq-head em {
+  display: inline-block;
+}
+
+/* flow-root: neighbouring item margins collapse, the outer ones stay inside */
 #cp12-wrap .faq-grid {
-  margin-top: var(--sp-8);
-  display: flex;
-  flex-direction: column;
+  display: flow-root;
+  margin-block-start: var(--sp-5);
 }
 
-/* ── Individual FAQ item ── */
+/* ── One question ──
+ * The box reaches 16px past the column on both sides, so the text lines up
+ * with the heading and does not move when an open item gets its surface. */
 #cp12-wrap .faq-item {
-  border-bottom: 1px solid var(--border-subtle);
-  outline: none; /* Suppress any outline on the <details> element itself */
+  position: relative;
+  margin-inline: calc(-1 * var(--sp-4));
+  padding-inline: var(--sp-4);
+  border-radius: var(--radius-2);
 }
 
-#cp12-wrap .faq-item:first-of-type {
-  border-top: 1px solid var(--border-subtle);
+#cp12-wrap .faq-item + .faq-item::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--sp-4) auto;
+  block-size: 1px;
+  background: var(--border-default);
 }
 
-/* Remove browser default triangle — both Firefox/Chrome and Safari */
-#cp12-wrap .faq-item > summary {
-  list-style: none;
-  cursor: pointer;
-
-  /* Intentional: suppress default browser focus ring on <summary>.
-   * A custom keyboard focus ring is provided via .faq-question:focus-visible
-   * below (2px solid var(--surface-brand)), which activates only for keyboard navigation.
-   * Browsers that don't support :focus-visible lose visible focus here, but
-   * the custom rule on .faq-question provides adequate coverage for modern browsers. */
-  outline: none;
+#cp12-wrap .faq-item[open] {
+  margin-block: var(--sp-2);
+  background: var(--surface-elevated);
 }
 
-#cp12-wrap .faq-item > summary::-webkit-details-marker {
-  display: none;
+#cp12-wrap .faq-item[open]::before,
+#cp12-wrap .faq-item[open] + .faq-item::before {
+  content: none;
 }
-
-/* Intentional keyboard focus ring — only when navigating by keyboard */
 
 #cp12-wrap .faq-question {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--sp-5) 0;
   gap: var(--sp-4);
-  user-select: none;
+  min-block-size: 56px;
+  margin-inline: calc(-1 * var(--sp-4));
+  padding: var(--sp-3) var(--sp-4);
+  border-radius: var(--radius-2);
+  list-style: none;
+  cursor: pointer;
 }
 
-/* Intentional keyboard focus ring — only when navigating by keyboard */
+#cp12-wrap .faq-question::-webkit-details-marker {
+  display: none;
+}
+
 #cp12-wrap .faq-question:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-  border-radius: var(--radius-1);
-}
-
-/* Open-state treatment: subtle background tint + slightly bolder text */
-#cp12-wrap .faq-item[open] > .faq-question {
-  background: var(--surface-elevated);
+  outline-offset: -2px;
+  border-radius: var(--radius-2);
 }
 
 #cp12-wrap .faq-question h3 {
-  font-family: var(--typography-body);
-  font-size: var(--fs-body);
-  font-weight: 500;
-  color: var(--text-primary);
   margin: 0;
-  line-height: var(--lh-snug);
+  font-family: var(--typography-body);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: var(--lh-loose);
+  color: var(--text-primary);
+  text-wrap: pretty;
 }
 
-/* Custom toggle icon via ::after */
+/* Plus sign; an eighth of a turn makes it a close sign */
 #cp12-wrap .faq-question::after {
   content: "";
-  inline-size: var(--fs-h4);
-  block-size: var(--fs-h4);
-  background: currentcolor;
+  flex: none;
+  inline-size: 22px;
+  block-size: 22px;
+  margin-inline-end: calc(-1 * var(--sp-1)); /* the drawn sign ends on the column edge */
+  background: var(--interactive-primary);
   mask: var(--icon-plus) center / contain no-repeat;
-  color: var(--text-brand);
-  flex-shrink: 0;
-  transition: transform var(--dur-2) var(--ease-default), color var(--dur-2) var(--ease-default);
+  transition: transform var(--dur-2) var(--ease-standard);
 }
 
 #cp12-wrap .faq-item[open] > .faq-question::after {
-  mask-image: var(--icon-x);
-  color: var(--text-accent);
+  transform: rotate(45deg);
 }
 
-/* Answer text */
+#cp12-wrap .faq-question:hover h3 {
+  color: var(--interactive-primary);
+}
+
 #cp12-wrap .faq-answer {
+  max-inline-size: 30rem; /* under 65 characters a line */
+  margin: 0;
+  padding-block-end: var(--sp-4);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--text-secondary);
-  padding: 0 var(--sp-4) var(--sp-6) 0;
-  margin: 0;
-  opacity: 0.85;
+  text-wrap: pretty;
 }
 
-/* ── Responsive ── */
+#cp12-wrap .faq-answer strong {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ── For a question that is not listed ── */
+#cp12-wrap .faq-help {
+  margin-block-start: var(--sp-6);
+}
+
+#cp12-wrap .faq-help p {
+  margin: 0 0 var(--sp-4);
+  text-wrap: balance;
+  line-height: var(--lh-body);
+  color: var(--text-secondary);
+}
+
+@media (width >= 1000px) {
+  #cp12-wrap .faq-inner {
+    display: grid;
+    grid-template: auto 1fr / minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--sp-9);
+  }
+
+  /* Keeps "Everything you" on one line in the narrower column */
+  #cp12-wrap .faq-head .section-heading {
+    font-size: clamp(3.2rem, 5.2vw, 3.8rem);
+  }
+
+  /* The first question starts level with the heading column */
+  #cp12-wrap .faq-grid {
+    grid-area: 1 / 2 / span 2;
+    margin-block-start: 0;
+  }
+
+  #cp12-wrap .faq-item:first-child {
+    margin-block-start: 0;
+  }
+
+  #cp12-wrap .faq-help {
+    margin-block-start: var(--sp-5);
+  }
+}
+
 @media (width <= 768px) {
   #cp12-wrap .faq-section {
     padding: var(--sp-8) var(--sp-5);
   }
 
-  #cp12-wrap .faq-question h3 {
-    font-size: var(--fs-body);
+  #cp12-wrap .faq-help .btn-outline {
+    padding-inline: var(--sp-4); /* one line at 320px */
   }
 }
 
-@media (width <= 480px) {
-  #cp12-wrap .faq-section {
-    padding: var(--sp-8) var(--sp-5);
+@media (prefers-reduced-motion: reduce) {
+  #cp12-wrap .faq-question::after {
+    transition: none;
   }
 }
-
-/* ── Section animation signature ── */
-#cp12-wrap .sect-faq .faq-item { opacity: 0; }
-
-#cp12-wrap .sect-faq.animated .faq-item {
-  animation: cp12fu var(--dur-500) var(--ease-default) both;
-}
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(1) { animation-delay: var(--dur-instant); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(2) { animation-delay: var(--dur-100); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(3) { animation-delay: var(--dur-150); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(4) { animation-delay: var(--dur-200); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(5) { animation-delay: var(--dur-250); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(6) { animation-delay: var(--dur-300); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(7) { animation-delay: var(--dur-350); }
-#cp12-wrap .sect-faq.animated .faq-item:nth-child(8) { animation-delay: var(--dur-400); }

@@ -11,7 +11,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: var(--sp-9);
-  max-width: var(--container-default);
+  max-width: calc(var(--container-default) + 2 * var(--sp-7)); /* the side padding is inside this box */
   margin: 0 auto;
   align-items: center;
 }
@@ -192,7 +192,7 @@
 
 #cp12-wrap .rules-section {
   padding: var(--sp-8) var(--sp-7) var(--sp-9);
-  max-width: var(--container-default);
+  max-width: calc(var(--container-default) + 2 * var(--sp-7)); /* the side padding is inside this box */
   margin: 0 auto;
 }
 
@@ -211,7 +211,20 @@
   color: var(--surface-accent);
 }
 
+/* Two groups, each with its rules in two columns that share the row lines */
+#cp12-wrap .rules-group {
+  margin-block: var(--sp-6) var(--sp-3);
+  color: var(--surface-brand);
+  font-family: var(--typography-serif);
+  font-size: var(--fs-h4);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
 #cp12-wrap .rules-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--sp-7);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -219,13 +232,9 @@
 }
 
 #cp12-wrap .rule {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr) minmax(0, 1.7fr);
-  gap: var(--sp-1) var(--sp-6);
-  align-items: start;
-  padding-block: var(--sp-4);
+  padding-block: var(--sp-3);
   border-block-start: 1px solid var(--border-default);
-  line-height: 1.55;
+  line-height: 1.5;
 }
 
 #cp12-wrap .rule-title {
@@ -244,18 +253,29 @@
   color: var(--surface-accent);
 }
 
+/* Key fact and detail line up with the title, past the icon */
+#cp12-wrap .rule-key,
+#cp12-wrap .rule-desc {
+  display: block;
+  padding-inline-start: calc(22px + var(--sp-3));
+}
+
 #cp12-wrap .rule-key {
   font-size: var(--fs-body);
   font-weight: 600;
   color: var(--text-primary);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 #cp12-wrap .rule-desc {
-  margin-block-start: 1px; /* 15px text on the baseline of the 16px columns */
+  max-inline-size: 60ch;
   font-size: 0.9375rem;
   color: var(--text-secondary);
   text-wrap: pretty;
+}
+
+#cp12-wrap .rules-toggle {
+  display: none;
 }
 
 /* ── About responsive rules ──────────────────────────────── */
@@ -263,20 +283,6 @@
 @media (width <= 1024px) {
   #cp12-wrap .about-section {
     gap: var(--sp-7);
-  }
-
-  /* Title over the key fact, detail beside them */
-  #cp12-wrap .rule {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-  }
-
-  #cp12-wrap .rule-key {
-    grid-column: 1;
-    padding-inline-start: calc(22px + var(--sp-3));
-  }
-
-  #cp12-wrap .rule-desc {
-    grid-area: 1 / 2 / span 2;
   }
 }
 
@@ -297,7 +303,7 @@
 
 @media (width <= 768px) {
   #cp12-wrap .about-section {
-    padding: var(--sp-8) var(--sp-6);
+    padding: var(--sp-8) var(--sp-5);
   }
 
   /* Scale down heading to match other sections at tablet */
@@ -306,7 +312,7 @@
   }
 
   #cp12-wrap .about-pullquote {
-    padding: var(--sp-7) var(--sp-6);
+    padding: var(--sp-7) var(--sp-5);
   }
 
   #cp12-wrap .about-pullquote blockquote {
@@ -314,7 +320,7 @@
   }
 
   #cp12-wrap .rules-section {
-    padding: var(--sp-8) var(--sp-6);
+    padding: var(--sp-8) var(--sp-5);
   }
 
   #cp12-wrap .rules-heading {
@@ -377,15 +383,46 @@
   #cp12-wrap .rules-section {
     padding: var(--sp-7) var(--sp-5);
   }
+}
 
-  #cp12-wrap .rule {
-    display: block;
-    padding-block: var(--sp-3);
+/* Phones: one column. Once policies.js has run, the detail lines fold away and
+ * leave every title and key fact, plus the details that are rules themselves. */
+@media (width <= 600px) {
+  #cp12-wrap .rules-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  #cp12-wrap .rule-key,
-  #cp12-wrap .rule-desc {
+  #cp12-wrap .rule {
+    padding-block: var(--sp-2);
+  }
+
+  #cp12-wrap .rules-group {
+    margin-block-start: var(--sp-5);
+  }
+
+  #cp12-wrap .is-folded .rule-desc:not(.rule-desc--keep) {
+    display: none;
+  }
+
+  #cp12-wrap .rules-toggle:not([hidden]) {
     display: block;
-    padding-inline-start: calc(22px + var(--sp-3));
+    inline-size: 100%;
+    min-block-size: 44px;
+    margin-block-start: var(--sp-4);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-2);
+    background: transparent;
+    color: var(--interactive-primary);
+    font: 600 var(--fs-body) / 1.4 var(--typography-sans);
+    cursor: pointer;
+  }
+
+  #cp12-wrap .rules-toggle:focus-visible {
+    outline-color: var(--border-strong);
+  }
+
+  #cp12-wrap .rules-toggle[aria-expanded="false"] .rules-less,
+  #cp12-wrap .rules-toggle[aria-expanded="true"] .rules-more {
+    display: none;
   }
 }

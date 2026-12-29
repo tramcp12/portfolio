@@ -15,28 +15,31 @@
 
     const escHtml = window.cp12Esc;
 
+    /* Answers mark their direct reply with <strong>; everything else stays escaped */
+    function answerHtml(text) {
+      return escHtml(text).replace(/&lt;(\/?)strong&gt;/g, "<$1strong>");
+    }
+
+    /* On wide screens the first question starts open, to show how the list works */
+    const firstOpen = window.matchMedia("(min-width: 1000px)").matches;
+
     function renderFaq(lang) {
       const strings = window.cp12GetStrings(lang);
-      
-      const html = faq.map(function(item) {
-        const qKey = item.key + ".question";
-        const aKey = item.key + ".answer";
-        const question = strings[qKey] || "";
-        const answer = strings[aKey] || "";
+      const shown = grid.querySelectorAll(".faq-item");
+
+      grid.innerHTML = faq.map(function (item, i) {
+        /* A language change keeps the open questions open */
+        const open = shown[i] ? shown[i].open : firstOpen && i === 0;
 
         return (
-          '<details class="faq-item">' +
+          '<details class="faq-item"' + (open ? " open" : "") + '>' +
             '<summary class="faq-question">' +
-              '<h3 data-i18n="' + escHtml(qKey) + '">' + escHtml(question) + '</h3>' +
+              '<h3>' + escHtml(strings[item.key + ".question"] || "") + '</h3>' +
             '</summary>' +
-            '<p class="faq-answer" data-i18n="' + escHtml(aKey) + '">' +
-              escHtml(answer) +
-            '</p>' +
+            '<p class="faq-answer">' + answerHtml(strings[item.key + ".answer"] || "") + '</p>' +
           '</details>'
         );
       }).join("\n");
-
-      grid.innerHTML = html;
     }
 
     /* Expose for lang-switcher to call on language change */

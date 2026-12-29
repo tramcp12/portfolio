@@ -55,6 +55,74 @@
   color: var(--text-secondary);
 }
 
+/* Quick list: a second ruled row, one link per room */
+#cp12-wrap .rooms-index {
+  position: relative;
+  z-index: var(--z-content);
+  max-inline-size: var(--container-default);
+  margin: 0 auto var(--sp-6);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+}
+
+#cp12-wrap .rooms-index-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--sp-3);
+  margin-block-end: var(--sp-2);
+  color: var(--text-secondary);
+}
+
+#cp12-wrap .rooms-index-head strong {
+  color: var(--surface-brand);
+  font-weight: 600;
+}
+
+#cp12-wrap .rooms-index-list {
+  display: grid;
+  grid-template-columns: repeat(7, auto);
+  justify-content: space-between;
+  list-style: none;
+  border-block-end: 1px solid var(--border-default);
+}
+
+#cp12-wrap .rooms-index-list a {
+  display: grid;
+  align-content: start;
+  min-block-size: 44px;
+  padding-block: var(--sp-2) var(--sp-4);
+  color: var(--text-secondary);
+}
+
+#cp12-wrap .rooms-index-name {
+  color: var(--surface-brand);
+  font-family: var(--typography-serif);
+  font-size: var(--fs-lead);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+#cp12-wrap .rooms-index-list a:hover .rooms-index-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+#cp12-wrap .rooms-index-price {
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+#cp12-wrap .rooms-index-list a:focus-visible,
+#cp12-wrap .room-card:focus-visible {
+  outline-color: var(--border-strong);
+}
+
+#cp12-wrap .room-card:focus:not(:focus-visible) {
+  outline: none;
+}
+
 #cp12-wrap .rooms-grid {
   position: relative;
   z-index: var(--z-content);
@@ -67,6 +135,7 @@
 /* ── Room card: poster on the left, information on the right ── */
 
 #cp12-wrap .room-card {
+  scroll-margin-block-start: 96px; /* clears the fixed nav */
   display: grid;
   grid-template: "poster info" auto "poster more" 1fr / 400px minmax(0, 1fr);
   gap: var(--sp-5) 40px;
@@ -366,6 +435,13 @@
   }
 }
 
+@media (width < 1100px) {
+  #cp12-wrap .rooms-index-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--sp-5);
+  }
+}
+
 @media (width <= 900px) {
   #cp12-wrap .rooms-header {
     grid-template-columns: 1fr;
@@ -412,6 +488,19 @@
 
 /* Phone: one column, with a photo strip to swipe */
 @media (width < 720px) {
+  #cp12-wrap .rooms-index-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(var(--sp-2), 4vw - 5px, var(--sp-4));
+  }
+
+  #cp12-wrap .rooms-index-list li {
+    border-block-start: 1px solid var(--border-subtle);
+  }
+
+  #cp12-wrap .rooms-index-list a {
+    padding-block: var(--sp-2);
+  }
+
   #cp12-wrap .rooms-common {
     grid-template-columns: 1fr;
     gap: var(--sp-3);

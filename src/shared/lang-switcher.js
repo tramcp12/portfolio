@@ -76,6 +76,9 @@
     /* Re-render FAQ with the new language */
     if (window.cp12RenderFaq) window.cp12RenderFaq(lang);
 
+    /* Refresh the open journal article, if any */
+    if (window.cp12RenderArticle) window.cp12RenderArticle(lang);
+
     /* Persist preference */
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
 

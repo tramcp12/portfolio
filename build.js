@@ -13,7 +13,9 @@
  *
  * Phase 4 (complete): Data layer
  *   src/data/rooms.json injected as <script id="rooms-data"> for IIFE 1.
- *   src/data/travel.json and src/data/journal.json are reference files
+ *   src/data/journal.json injected as <script id="journal-data"> for the
+ *   reading panel (features/journal/journal.js).
+ *   src/data/travel.json is a reference file
  *   kept aligned with i18n strings by test.js; static HTML partials retained
  *   for SEO and no-JS fallback; no runtime renderers yet.
  *
@@ -92,6 +94,7 @@ console.log("\nBuilding Trạm CP12...\n");
 
 var roomsData  = JSON.parse(fs.readFileSync(path.join(root, "src", "data", "rooms.json"),      "utf8"));
 var faqData    = JSON.parse(fs.readFileSync(path.join(root, "src", "data", "faq.json"),        "utf8"));
+var journalData = JSON.parse(fs.readFileSync(path.join(root, "src", "data", "journal.json"), "utf8"));
 var stringsVi  = JSON.parse(fs.readFileSync(path.join(root, "src", "data", "strings.vi.json"), "utf8"));
 var stringsEn  = JSON.parse(fs.readFileSync(path.join(root, "src", "data", "strings.en.json"), "utf8"));
 
@@ -153,6 +156,7 @@ var htmlParts = [
   injectJson("lang-en-data", stringsEn),
   injectJson("rooms-data",   roomsData),
   injectJson("faq-data",     faqData),
+  injectJson("journal-data", journalData),
   readSrc("layout/jsonld.html.partial"),
 ];
 var html = htmlParts.join("\n");
@@ -321,14 +325,14 @@ roomsData.forEach(function (room) {
 /* ── Phase 10: data-bg HTML asset guard — validate lazy-loaded image paths ── */
 /* Every data-bg="static/img/..." attribute in assembled HTML must point to a
  * file that exists on disk. Mirrors the Phase 6 CSS url() guard.             */
-var dataBgRe = /data-bg="(static\/img\/[^"]+)"/g;
+var dataBgRe = /data-bg(?:-small)?="(static\/img\/[^"]+)"/g;
 var dataBgMatch;
 while ((dataBgMatch = dataBgRe.exec(html)) !== null) {
   var dataBgPath = path.join(root, dataBgMatch[1]);
   if (!fs.existsSync(dataBgPath)) {
     throw new Error(
       "Phase 10 data-bg guard: HTML references missing file:\n" +
-      "  data-bg=\"" + dataBgMatch[1] + "\"\n" +
+      "  " + dataBgMatch[0] + "\n" +
       "  Full path: " + dataBgPath
     );
   }

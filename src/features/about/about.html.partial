@@ -73,47 +73,85 @@
               Policies for a<br><em>peaceful stay.</em>
             </h3>
 
-            <ul class="rules-list">
+            <h4 class="rules-group" id="rules-booking" data-i18n="rules.group.booking">Booking and arrival</h4>
+            <ul class="rules-list" aria-labelledby="rules-booking">
               <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span data-i18n="rules.quiet.title">Quiet hours</span></h4>
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span data-i18n="rules.times.title">Check-in and check-out</span></h5>
+                <strong class="rule-key" data-i18n="rules.times.key">Check-in from 14:00, check-out by 12:00</strong>
+                <p class="rule-desc rule-desc--keep" data-i18n-html="rules.times.desc">For an early check-in or late check-out, message us first to arrange it.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wallet"></use></svg><span data-i18n="rules.deposit.title">Deposit</span></h5>
+                <strong class="rule-key" data-i18n="rules.deposit.key">Paid by bank transfer to hold your room</strong>
+                <p class="rule-desc" data-i18n-html="rules.deposit.desc">It is a small deposit. Message us on Zalo or Facebook for details.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar-x"></use></svg><span data-i18n="rules.cancel.title">Cancellation</span></h5>
+                <strong class="rule-key" data-i18n="rules.cancel.key">Full refund when you cancel at least 48 hours ahead</strong>
+                <p class="rule-desc" data-i18n-html="rules.cancel.desc">To cancel, message us on Zalo or Facebook.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-luggage"></use></svg><span data-i18n="rules.luggage.title">Luggage storage</span></h5>
+                <strong class="rule-key" data-i18n="rules.luggage.key">Free until 18:00 on your check-out day</strong>
+                <p class="rule-desc" data-i18n-html="rules.luggage.desc">Just let us know beforehand.</p>
+              </li>
+            </ul>
+            <h4 class="rules-group" id="rules-stay" data-i18n="rules.group.stay">During your stay</h4>
+            <ul class="rules-list" aria-labelledby="rules-stay">
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"></use></svg><span data-i18n="rules.entry.title">Coming and going</span></h5>
+                <strong class="rule-key" data-i18n="rules.entry.key">No curfew, password on the door</strong>
+                <p class="rule-desc" data-i18n-html="rules.entry.desc">You get the password after check-in, for access 24/7. Please keep quiet when you come back late.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg><span data-i18n="rules.quiet.title">Quiet hours</span></h5>
                 <strong class="rule-key" data-i18n="rules.quiet.key">10:00 PM – 6:00 AM</strong>
                 <p class="rule-desc" data-i18n-html="rules.quiet.desc">Strictly enforced. Please <em>walk softly, speak gently, and smile sweetly</em>, and keep the volume low.</p>
               </li>
               <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bed"></use></svg><span data-i18n="rules.room.title">Your room</span></h4>
-                <strong class="rule-key" data-i18n="rules.room.key">Check-in from 14:00, check-out by 12:00</strong>
-                <p class="rule-desc" data-i18n-html="rules.room.desc">Turn off all electrical appliances when leaving.</p>
-              </li>
-              <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chair"></use></svg><span data-i18n="rules.furniture.title">Furniture and equipment</span></h4>
-                <strong class="rule-key" data-i18n="rules.furniture.key">Do not move without approval</strong>
-                <p class="rule-desc" data-i18n-html="rules.furniture.desc">Please get the host's approval first.</p>
-              </li>
-              <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-utensils"></use></svg><span data-i18n="rules.kitchen.title">Shared kitchen and BBQ area</span></h4>
-                <strong class="rule-key" data-i18n="rules.kitchen.key">200,000 VND cleaning fee if not left clean</strong>
-                <p class="rule-desc" data-i18n-html="rules.kitchen.desc">Please clean up immediately after use and return everything to its original place.</p>
-              </li>
-              <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg><span data-i18n="rules.karaoke.title">Karaoke and entertainment</span></h4>
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg><span data-i18n="rules.karaoke.title">Karaoke and entertainment</span></h5>
                 <strong class="rule-key" data-i18n="rules.karaoke.key">Stops by 9:30 PM</strong>
-                <p class="rule-desc" data-i18n-html="rules.karaoke.desc">All karaoke and loud music must stop completely. Do not use any stimulants.</p>
+                <p class="rule-desc rule-desc--keep" data-i18n-html="rules.karaoke.desc">All karaoke and loud music must stop completely. Do not use any stimulants.</p>
               </li>
               <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-washer"></use></svg><span data-i18n="rules.laundry.title">Laundry</span></h4>
-                <strong class="rule-key" data-i18n="rules.laundry.key">50,000 VND per wash and dry</strong>
-                <p class="rule-desc" data-i18n-html="rules.laundry.desc">Please contact the host or receptionist.</p>
-              </li>
-              <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-no-smoking"></use></svg><span data-i18n="rules.smoking.title">Smoking</span></h4>
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-no-smoking"></use></svg><span data-i18n="rules.smoking.title">Smoking</span></h5>
                 <strong class="rule-key" data-i18n="rules.smoking.key">100% no smoking indoors</strong>
                 <p class="rule-desc" data-i18n-html="rules.smoking.desc">Outdoor areas only, and please keep them clean.</p>
               </li>
               <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tree"></use></svg><span data-i18n="rules.garden.title">Garden and outdoor areas</span></h4>
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-utensils"></use></svg><span data-i18n="rules.kitchen.title">Shared kitchen and BBQ area</span></h5>
+                <strong class="rule-key" data-i18n="rules.kitchen.key">200,000 VND cleaning fee if not left clean</strong>
+                <p class="rule-desc" data-i18n-html="rules.kitchen.desc">Please clean up immediately after use and return everything to its original place.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-washer"></use></svg><span data-i18n="rules.laundry.title">Laundry</span></h5>
+                <strong class="rule-key" data-i18n="rules.laundry.key">50,000 VND per wash and dry</strong>
+                <p class="rule-desc" data-i18n-html="rules.laundry.desc">Please contact the host or receptionist.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paw"></use></svg><span data-i18n="rules.pets.title">Pets</span></h5>
+                <strong class="rule-key" data-i18n="rules.pets.key">Welcome, please bring their own things</strong>
+                <p class="rule-desc" data-i18n-html="rules.pets.desc">There is a shared pet area.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bed"></use></svg><span data-i18n="rules.room.title">Your room</span></h5>
+                <strong class="rule-key" data-i18n="rules.room.key">Turn off all electrical appliances when leaving</strong>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chair"></use></svg><span data-i18n="rules.furniture.title">Furniture and equipment</span></h5>
+                <strong class="rule-key" data-i18n="rules.furniture.key">Do not move without approval</strong>
+                <p class="rule-desc" data-i18n-html="rules.furniture.desc">Please get the host's approval first.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tree"></use></svg><span data-i18n="rules.garden.title">Garden and outdoor areas</span></h5>
                 <strong class="rule-key" data-i18n="rules.garden.key">Do not pick flowers or branches</strong>
                 <p class="rule-desc" data-i18n-html="rules.garden.desc">Please respect our plants and landscaping. Clean up any trash after enjoying the outdoor spaces.</p>
               </li>
             </ul>
+            <!-- Phones only: policies.js folds the detail lines and shows this button -->
+            <button type="button" class="rules-toggle" aria-expanded="false" hidden>
+              <span class="rules-more" data-i18n="rules.more">Show more detail</span>
+              <span class="rules-less" data-i18n="rules.less">Show less detail</span>
+            </button>
           </div>
         </section>

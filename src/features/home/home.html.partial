@@ -44,23 +44,24 @@
             </p>
             <div class="hero-btns fade-up delay-3">
               <a href="#rooms" class="btn-primary" data-i18n="hero.exploreRooms">Explore Rooms</a>
-              <button
-                type="button"
-                class="btn-ghost hero-play-btn"
-                id="heroPlayBtn"
-                data-i18n="hero.watchVideo"
-              >Watch Welcome Video</button>
+              <a
+                href="https://zalo.me/84765679228"
+                class="btn-ghost hero-secondary-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="hero.zaloBtn"
+              >Message on Zalo</a>
             </div>
           </div>
 
-          <aside class="hero-glance-stat" data-i18n-aria-label="hero.glance.label" aria-label="Quick facts">
+          <aside class="hero-glance-stat" data-i18n-aria-label="hero.stat.aria" aria-label="Quick facts">
             <dl class="stat-box">
               <dt class="stat-label" data-i18n="hero.stat.roomTypes">Room Types</dt>
               <dd class="stat-num num">7</dd>
             </dl>
             <dl class="stat-box">
-              <dt class="stat-label" data-i18n="hero.stat.priceFrom">VND / night</dt>
-              <dd class="stat-num num">450K</dd>
+              <dt class="stat-label" data-i18n="hero.stat.priceFrom">From / night</dt>
+              <dd class="stat-num num" data-i18n="hero.stat.price">450,000 VND</dd>
             </dl>
             <dl class="stat-box">
               <dt class="stat-label" data-i18n="hero.stat.altitude">Altitude</dt>
