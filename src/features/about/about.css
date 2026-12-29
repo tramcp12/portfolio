@@ -7,72 +7,17 @@
 }
 
 #cp12-wrap .about-section {
-  padding: var(--sp-9) var(--sp-7) var(--sp-10); /* top trimmed to land cleanly after travel gradient */
+  padding: var(--sp-9) var(--sp-7);
   display: grid;
-  grid-template-columns: 5fr 6fr;
-  gap: var(--sp-10);
-  max-width: 1200px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--sp-9);
+  max-width: var(--container-default);
   margin: 0 auto;
   align-items: center;
 }
 
-#cp12-wrap .about-visual {
-  position: relative;
-  height: 650px;
-}
-
-#cp12-wrap .about-img-main {
-  position: absolute;
-  width: 75%;
-  height: 80%;
-  top: 0;
-  left: 0;
-  background: linear-gradient(
-    135deg,
-    var(--surface-brand-light),
-    var(--surface-brand-mid) 40%,
-    var(--surface-brand)
-  );
-  overflow: hidden;
-  border-radius: var(--radius-2);
-}
-
-#cp12-wrap .about-img-accent {
-  position: absolute;
-  width: 50%;
-  height: 50%;
-  bottom: 0;
-  right: 0;
-  background: var(--surface-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
-  padding: var(--sp-6);
-  border-radius: var(--radius-2);
-}
-
-#cp12-wrap .about-img-accent .big-num {
-  font-family: var(--typography-serif);
-  font-size: var(--fs-display);
-  color: var(--surface-elevated);
-  display: block;
-  line-height: 1;
-  font-weight: 600;
-}
-
-#cp12-wrap .about-img-accent .big-label {
-  font-size: var(--fs-micro);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-inverse-soft);
-  margin-top: var(--sp-1);
-}
-
 /* section heading — private variant of the .section-heading pattern.
- * Differs from shared: size 3rem (vs 3.8rem), line-height 1.15 (vs 1.05).
- * Future: add class="about-heading section-heading" to HTML and reduce this to overrides. */
+ * Differs from shared: size 3rem (vs 3.8rem), line-height 1.15 (vs 1.05). */
 #cp12-wrap .about-heading {
   font-family: var(--typography-serif);
   font-size: var(--fs-h1);
@@ -88,97 +33,131 @@
 }
 
 #cp12-wrap .about-text {
+  max-inline-size: 34em;
   font-size: var(--fs-body);
-  line-height: 1.9;
+  line-height: var(--lh-body);
   color: var(--text-secondary);
-  opacity: 0.8;
-  margin-bottom: var(--sp-4);
+  text-wrap: pretty;
 }
 
+/* ── Benefits ──────────────────────────────────────────────── */
+
 #cp12-wrap .perks {
-  margin: var(--sp-6) 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
+  margin: var(--sp-5) 0 var(--sp-6);
+  padding: 0;
+  list-style: none;
+  border-block-end: 1px solid var(--border-subtle);
 }
 
 #cp12-wrap .perk {
   display: flex;
   gap: var(--sp-4);
   align-items: flex-start;
+  padding-block: var(--sp-4);
+  border-block-start: 1px solid var(--border-subtle);
 }
 
 #cp12-wrap .perk-icon {
-  width: 36px;
-  height: 36px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: var(--radius-2);
   background: var(--surface-brand);
-  color: var(--interactive-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-body);
-  flex-shrink: 0;
-  border-radius: var(--radius-2);
-}
-
-#cp12-wrap .perk-text strong {
-  display: block;
-  font-size: var(--fs-caption);
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  color: var(--surface-brand);
-  margin-bottom: var(--sp-1);
-}
-
-#cp12-wrap .perk-text p {
-  font-size: var(--fs-caption);
-  line-height: 1.5;
-  opacity: 0.7;
-}
-
-#cp12-wrap .checkin-strip {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-1);
-  font-size: var(--fs-caption);
-  color: var(--text-subtle);
-  background: var(--surface-base);
-  padding: var(--sp-2) var(--sp-3);
-  margin: var(--sp-2) 0 var(--sp-5);
-  flex-wrap: wrap;
-  border-radius: var(--radius-2);
-}
-
-#cp12-wrap .checkin-strip strong {
-  color: var(--surface-brand);
-  font-weight: 500;
-}
-
-#cp12-wrap .strip-divider {
-  color: var(--surface-muted);
-  margin: 0 calc(var(--sp-1) / 2);
-}
-
-#cp12-wrap .about-content > .btn-primary {
-  margin-top: 0;
+  color: var(--text-inverse);
 }
 
 #cp12-wrap .perk-icon .icon {
-  inline-size: 20px;
-  block-size: 20px;
+  inline-size: 22px;
+  block-size: 22px;
 }
 
-#cp12-wrap .checkin-strip .icon {
+#cp12-wrap .perk-text h3 {
+  margin-block-end: var(--sp-1);
+  font-size: var(--fs-body);
+  font-weight: 600;
+  line-height: 1.4;
   color: var(--surface-brand);
-  margin-right: var(--sp-1);
+}
+
+#cp12-wrap .perk-text p {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+#cp12-wrap .about-content > .btn-primary {
+  font-size: var(--fs-small);
+}
+
+/* ── Photo print with the altitude block on its corner ─────── */
+
+#cp12-wrap .about-visual {
+  position: relative;
+  inline-size: 100%;
+  max-inline-size: 500px;
+  margin: 0;
+  justify-self: end;
+  padding-inline-end: var(--sp-6);
+}
+
+#cp12-wrap .about-print {
+  padding: var(--sp-2) var(--sp-2) 0;
+  border-radius: var(--radius-2);
+  background: var(--surface-print);
+  box-shadow: 0 0 0 1px var(--border-subtle), var(--shadow-3);
+}
+
+#cp12-wrap .about-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-1);
+  background-position: 50% 70%;
+  background-size: cover;
+}
+
+/* The end padding keeps the caption clear of the altitude block */
+#cp12-wrap .about-caption {
+  padding: var(--sp-3) 212px var(--sp-3) var(--sp-1);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+#cp12-wrap .about-altitude {
+  position: absolute;
+  inset-block-end: calc(-1 * var(--sp-5));
+  inset-inline-end: 0;
+  inline-size: 216px;
+  padding: var(--sp-4) var(--sp-3);
+  border-radius: var(--radius-2);
+  background: var(--surface-accent-deep);
+  color: var(--surface-elevated);
+  font-family: var(--typography-serif);
+  font-weight: 600;
+  text-align: center;
+}
+
+#cp12-wrap .about-altitude .big-num {
+  display: block;
+  font-size: var(--fs-h1);
+  line-height: 1;
+}
+
+#cp12-wrap .about-altitude .big-label {
+  display: block;
+  margin-block-start: var(--sp-1);
+  font-size: 1.25rem;
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 /* ── Pull Quote ────────────────────────────────────────────── */
 
 #cp12-wrap .about-pullquote {
   background: var(--surface-inverse);
-  color: var(--surface-inverse-text);
-  padding: var(--sp-10) var(--sp-7);
+  padding: var(--sp-7);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -188,11 +167,10 @@
   font-family: var(--typography-serif);
   font-size: var(--fs-h2);
   font-weight: 300;
-  line-height: 1.3;
+  line-height: 1.25;
   max-width: 900px;
   width: 100%;
-  margin: 0 0 var(--sp-6);
-  position: relative;
+  margin: 0 0 var(--sp-3);
   border-left: 4px solid var(--interactive-accent);
   padding-left: var(--sp-6);
   color: var(--text-inverse);
@@ -200,127 +178,22 @@
 
 #cp12-wrap .about-pullquote cite {
   display: block;
-  font-size: var(--fs-caption);
+  font-size: var(--fs-small);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--interactive-accent);
   font-style: normal;
   max-width: 900px;
   width: 100%;
-  padding-left: var(--sp-7); /* visual alignment with text inside blockquote */
+  padding-left: calc(var(--sp-6) + 4px); /* aligned with the quote text */
 }
 
-/* ── About section animation signatures ───────────────────── */
-
-#cp12-wrap .sect-about .about-visual {
-  opacity: 0;
-}
-
-#cp12-wrap .sect-about.animated .about-visual {
-  animation: cp12SlideLeft var(--dur-850) var(--ease-out-quart) var(--dur-100) forwards;
-}
-
-#cp12-wrap .sect-about .about-content {
-  opacity: 0;
-}
-
-#cp12-wrap .sect-about.animated .about-content {
-  animation: cp12SlideRight var(--dur-850) var(--ease-out-quart) var(--dur-200) forwards;
-}
-
-/* ── About responsive rules ──────────────────────────────── */
-
-@media (width <= 900px) {
-  #cp12-wrap .about-section {
-    grid-template-columns: 1fr;
-
-    /* Reduce the very large 6rem gap — it's only needed for side-by-side layout */
-    gap: var(--sp-8);
-  }
-}
-
-@media (width <= 768px) {
-  #cp12-wrap .about-section {
-    padding: var(--sp-8) var(--sp-6);
-    gap: var(--sp-7);
-  }
-
-  /* Scale down heading to match other sections at tablet */
-  #cp12-wrap .about-heading {
-    font-size: var(--fs-h2);
-  }
-
-  #cp12-wrap .about-pullquote {
-    padding: var(--sp-9) var(--sp-6);
-  }
-  
-  #cp12-wrap .about-pullquote blockquote {
-    font-size: var(--fs-h3);
-  }
-}
-
-@media (width <= 480px) {
-  #cp12-wrap .about-section {
-    padding: var(--sp-8) var(--sp-5);
-  }
-
-  /* Constrain about-visual height so absolutely-positioned children stay in-bounds */
-  #cp12-wrap .about-visual {
-    height: 320px;
-  }
-
-  #cp12-wrap .about-heading {
-    font-size: var(--fs-h3);
-  }
-
-  #cp12-wrap .about-pullquote {
-    padding: var(--sp-8) var(--sp-5);
-  }
-
-  #cp12-wrap .about-pullquote blockquote {
-    font-size: var(--fs-h4);
-    padding-left: var(--sp-5);
-  }
-
-  #cp12-wrap .about-pullquote cite {
-    padding-left: var(--sp-6);
-  }
-
-  /* Perk icon size reduced to save space */
-  #cp12-wrap .perk-icon {
-    width: 32px;
-    height: 32px;
-    font-size: var(--fs-caption);
-  }
-}
-
-@media (width <= 430px) {
-  /* About visual: constrain so absolute children are clipped, not overflowing */
-  #cp12-wrap .about-visual {
-    height: 280px;
-  }
-
-  /* "1500m" at display size is wider than its half-width block */
-  #cp12-wrap .about-img-accent {
-    padding: var(--sp-3);
-  }
-
-  #cp12-wrap .about-img-accent .big-num {
-    font-size: var(--fs-h2);
-  }
-
-  #cp12-wrap .about-heading {
-    font-size: var(--fs-h3);
-  }
-}
-
-/* ── Rules section (inside About) ────────────────────────── */
+/* ── House rules: one row per rule ─────────────────────────── */
 
 #cp12-wrap .rules-section {
-  padding: var(--sp-8) var(--sp-7) var(--sp-10);
-  max-width: 1200px;
+  padding: var(--sp-8) var(--sp-7) var(--sp-9);
+  max-width: var(--container-default);
   margin: 0 auto;
-  border-top: 1px solid var(--border-subtle);
 }
 
 #cp12-wrap .rules-heading {
@@ -329,7 +202,7 @@
   font-weight: 300;
   color: var(--surface-brand);
   line-height: 1.15;
-  margin-bottom: var(--sp-8);
+  margin-bottom: var(--sp-6);
   text-align: center;
 }
 
@@ -338,79 +211,181 @@
   color: var(--surface-accent);
 }
 
-#cp12-wrap .rules-grid {
+#cp12-wrap .rules-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block-end: 1px solid var(--border-default);
+}
+
+#cp12-wrap .rule {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: var(--sp-6);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr) minmax(0, 1.7fr);
+  gap: var(--sp-1) var(--sp-6);
+  align-items: start;
+  padding-block: var(--sp-4);
+  border-block-start: 1px solid var(--border-default);
+  line-height: 1.55;
 }
 
-#cp12-wrap .rule-card {
-  background: var(--surface-base);
-  padding: var(--sp-6);
-  border: 1px solid var(--border-subtle);
+#cp12-wrap .rule-title {
   display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-  transition: transform var(--dur-300) ease;
-  border-radius: var(--radius-2);
-}
-
-#cp12-wrap .rule-card:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-hover);
-}
-
-#cp12-wrap .rule-icon {
-  width: 48px;
-  height: 48px;
-  background: var(--surface-elevated);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: var(--fs-h4);
-  border-radius: 50%;
-  color: var(--surface-accent);
-}
-
-#cp12-wrap .rule-icon .icon {
-  inline-size: 24px;
-  block-size: 24px;
-}
-
-#cp12-wrap .rule-card h4 {
-  font-size: var(--fs-lead);
+  gap: var(--sp-3);
+  font-size: var(--fs-body);
   font-weight: 500;
+  line-height: inherit;
   color: var(--surface-brand);
 }
 
-#cp12-wrap .rule-card p {
-  font-size: var(--fs-caption);
-  line-height: 1.6;
-  color: var(--text-secondary);
+#cp12-wrap .rule-title .icon {
+  inline-size: 22px;
+  block-size: 22px;
+  margin-block-start: 1px;
+  color: var(--surface-accent);
 }
 
-#cp12-wrap .rule-card p strong {
-  color: var(--text-primary);
+#cp12-wrap .rule-key {
+  font-size: var(--fs-body);
   font-weight: 600;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+#cp12-wrap .rule-desc {
+  margin-block-start: 1px; /* 15px text on the baseline of the 16px columns */
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* ── About responsive rules ──────────────────────────────── */
+
+@media (width <= 1024px) {
+  #cp12-wrap .about-section {
+    gap: var(--sp-7);
+  }
+
+  /* Title over the key fact, detail beside them */
+  #cp12-wrap .rule {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  #cp12-wrap .rule-key {
+    grid-column: 1;
+    padding-inline-start: calc(22px + var(--sp-3));
+  }
+
+  #cp12-wrap .rule-desc {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+@media (width <= 900px) {
+  #cp12-wrap .about-section {
+    grid-template-columns: 1fr;
+  }
+
+  #cp12-wrap .about-visual {
+    justify-self: start;
+    max-inline-size: 100%;
+  }
+
+  #cp12-wrap .about-photo {
+    aspect-ratio: 3 / 2;
+  }
 }
 
 @media (width <= 768px) {
-  #cp12-wrap .rules-section {
-    padding: var(--sp-8) var(--sp-6) var(--sp-9);
+  #cp12-wrap .about-section {
+    padding: var(--sp-8) var(--sp-6);
   }
-  
+
+  /* Scale down heading to match other sections at tablet */
+  #cp12-wrap .about-heading {
+    font-size: var(--fs-h2);
+  }
+
+  #cp12-wrap .about-pullquote {
+    padding: var(--sp-7) var(--sp-6);
+  }
+
+  #cp12-wrap .about-pullquote blockquote {
+    font-size: var(--fs-h3);
+  }
+
+  #cp12-wrap .rules-section {
+    padding: var(--sp-8) var(--sp-6);
+  }
+
   #cp12-wrap .rules-heading {
     font-size: var(--fs-h3);
-    margin-bottom: var(--sp-6);
+    margin-bottom: var(--sp-5);
   }
 }
 
 @media (width <= 480px) {
-  #cp12-wrap .rules-section {
-    padding: var(--sp-8) var(--sp-5);
+  #cp12-wrap .about-section {
+    padding: var(--sp-7) var(--sp-5);
+    gap: var(--sp-6);
   }
-  
-  #cp12-wrap .rules-grid {
-    grid-template-columns: 1fr;
+
+  #cp12-wrap .about-heading {
+    font-size: var(--fs-h3);
+    margin-bottom: var(--sp-4);
+  }
+
+  #cp12-wrap .about-visual {
+    padding-inline-end: var(--sp-3);
+  }
+
+  #cp12-wrap .about-photo {
+    aspect-ratio: 1;
+  }
+
+  #cp12-wrap .about-caption {
+    padding-inline-end: 128px;
+  }
+
+  #cp12-wrap .about-altitude {
+    inset-block-end: calc(-1 * var(--sp-4));
+    inline-size: 136px;
+    padding: var(--sp-3) var(--sp-2);
+  }
+
+  #cp12-wrap .about-altitude .big-num {
+    font-size: var(--fs-h3);
+  }
+
+  #cp12-wrap .about-altitude .big-label {
+    font-size: 1.2rem;
+    line-height: 1.1;
+  }
+
+  #cp12-wrap .about-pullquote {
+    padding: var(--sp-6) var(--sp-5);
+  }
+
+  #cp12-wrap .about-pullquote blockquote {
+    font-size: var(--fs-h4);
+    padding-left: var(--sp-5);
+  }
+
+  #cp12-wrap .about-pullquote cite {
+    padding-left: calc(var(--sp-5) + 4px);
+  }
+
+  #cp12-wrap .rules-section {
+    padding: var(--sp-7) var(--sp-5);
+  }
+
+  #cp12-wrap .rule {
+    display: block;
+    padding-block: var(--sp-3);
+  }
+
+  #cp12-wrap .rule-key,
+  #cp12-wrap .rule-desc {
+    display: block;
+    padding-inline-start: calc(22px + var(--sp-3));
   }
 }
