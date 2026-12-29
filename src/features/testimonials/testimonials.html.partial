@@ -5,7 +5,7 @@
           data-section="testimonials"
         >
           <div class="testimonials-inner cp12-reveal">
-            <div class="section-label section-label--light" aria-hidden="true" data-i18n="testimonials.label">
+            <div class="section-label section-label--left" aria-hidden="true" data-i18n="testimonials.label">
               What Guests Say
             </div>
             <h2 class="section-heading" id="testimonialsHeading" data-i18n-html="testimonials.heading">

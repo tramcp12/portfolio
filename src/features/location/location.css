@@ -4,7 +4,7 @@
 
 #cp12-wrap .location-section {
   background: var(--surface-elevated);
-  padding: var(--sp-9) var(--sp-7); /* 48px side margin keeps #cp12-next-btn off the cards */
+  padding: var(--sp-9) var(--sp-7); /* 48px side margin keeps #cp12-next-btn off the content */
 }
 
 #cp12-wrap .location-inner {
@@ -13,175 +13,140 @@
 }
 
 #cp12-wrap .location-intro {
+  max-width: var(--container-narrow);
+  margin: var(--sp-5) 0 var(--sp-7);
+  color: var(--text-secondary);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
-  color: var(--text-secondary);
-  opacity: 0.8;
-  max-width: var(--container-narrow);
-  margin: var(--sp-5) 0 var(--sp-8);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 #cp12-wrap .location-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   gap: var(--sp-8);
   align-items: start;
 }
 
-/* ── Distance cards ── */
-#cp12-wrap .location-distances {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--sp-4);
-}
+/* ── Photo print, then the address and the map link ── */
 
-#cp12-wrap .distance-card {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-3);
-  padding: var(--sp-4) var(--sp-5);
-  background: var(--surface-elevated);
+#cp12-wrap .location-print {
+  padding: var(--sp-2) var(--sp-2) 0;
   border-radius: var(--radius-2);
-  border: 1px solid var(--border-subtle);
+  background: var(--surface-print);
+  box-shadow: 0 0 0 1px var(--border-subtle), var(--shadow-3);
 }
 
-#cp12-wrap .dist-icon {
-  font-size: var(--fs-h4);
-  line-height: 1;
-  flex-shrink: 0;
-  color: var(--surface-brand);
-  margin-top: calc(var(--sp-1) / 2);
+#cp12-wrap .location-photo {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--radius-1);
+  background-position: 50% 40%;
+  background-size: cover;
 }
 
-#cp12-wrap .dist-info {
+#cp12-wrap .location-print figcaption {
+  padding: var(--sp-3) var(--sp-1);
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+}
+
+#cp12-wrap .location-find {
   display: flex;
   flex-direction: column;
-  gap: calc(var(--sp-1) / 2);
-  min-width: 0;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  margin-block-start: var(--sp-5);
+}
+
+#cp12-wrap .location-find address {
+  color: var(--text-primary);
+  font-size: var(--fs-body);
+  font-style: normal;
+  line-height: 1.5;
+}
+
+#cp12-wrap .location-find .btn-outline:focus-visible {
+  outline-color: var(--border-strong);
+}
+
+/* ── Distances: one ruled row per place ── */
+
+#cp12-wrap .location-distances {
+  border-block-start: 1px solid var(--border-default);
+}
+
+#cp12-wrap .dist-row {
+  display: grid;
+  grid-template: "name value" auto "time value" auto / minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--sp-4);
+  padding-block: var(--sp-4);
+  border-block-end: 1px solid var(--border-default);
+  line-height: 1.45;
 }
 
 #cp12-wrap .dist-name {
-  font-size: var(--fs-caption);
-  font-weight: 500;
+  grid-area: name;
+  display: flex;
+  gap: var(--sp-3);
   color: var(--text-primary);
-  line-height: var(--lh-snug);
+  font-size: var(--fs-body);
+  font-weight: 500;
+}
+
+#cp12-wrap .dist-name .icon {
+  inline-size: 20px;
+  block-size: 20px;
+  margin-block-start: 2px;
+  color: var(--surface-brand);
 }
 
 #cp12-wrap .dist-value {
+  grid-area: value;
+  color: var(--surface-brand);
   font-size: var(--fs-lead);
   font-weight: 600;
-  color: var(--surface-brand);
-  font-family: var(--typography-serif);
+  white-space: nowrap;
 }
 
 #cp12-wrap .dist-time {
-  text-wrap: balance;
-  font-size: var(--fs-micro);
-  color: var(--text-muted);
-}
-
-/* ── Map block ── */
-#cp12-wrap .location-map-link {
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-  text-decoration: none;
-}
-
-#cp12-wrap .location-map-link:focus-visible {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-ring-offset);
-  border-radius: var(--radius-2);
-}
-
-#cp12-wrap .location-map-placeholder {
-  background: var(--surface-inverse);
-  background-image:
-    radial-gradient(circle at 60% 40%, var(--surface-inverse-glass) 0%, transparent 60%),
-    linear-gradient(135deg, var(--surface-brand) 0%, var(--surface-inverse) 100%);
-  min-height: 260px;
-  border-radius: var(--radius-2);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--sp-3);
-  padding: var(--sp-8);
-  position: relative;
-  overflow: hidden;
-}
-
-#cp12-wrap .location-map-placeholder::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    45deg,
-    transparent,
-    transparent 20px,
-    var(--white-2) 20px,
-    var(--white-2) 22px
-  );
-}
-
-#cp12-wrap .map-pin-icon {
-  font-size: var(--fs-h2);
-  color: var(--interactive-accent);
-  position: relative;
-  z-index: var(--z-content);
-  filter: drop-shadow(0 2px 8px var(--surface-overlay-dark));
-}
-
-#cp12-wrap .map-address {
-  color: var(--text-inverse);
-  opacity: 0.8;
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
-  text-align: center;
-  font-style: normal;
-  position: relative;
-  z-index: var(--z-content);
-}
-
-#cp12-wrap .location-map-btn {
-  display: flex;
-  text-align: center;
+  grid-area: time;
+  padding-inline-start: calc(20px + var(--sp-3)); /* under the name */
+  color: var(--text-secondary);
+  font-size: var(--fs-small);
 }
 
 /* ── Responsive ── */
+
+@media (width <= 1100px) {
+  #cp12-wrap .location-grid {
+    gap: var(--sp-7);
+  }
+}
+
 @media (width <= 768px) {
   #cp12-wrap .location-section {
     padding: var(--sp-8) var(--sp-5);
   }
 
+  #cp12-wrap .location-intro {
+    margin: var(--sp-4) 0 var(--sp-6);
+  }
+
   #cp12-wrap .location-grid {
-    grid-template-columns: 1fr;
-    gap: var(--sp-8);
-  }
-
-  #cp12-wrap .location-distances {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  #cp12-wrap .location-map-placeholder {
-    min-height: 200px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-6);
   }
 }
 
 @media (width <= 480px) {
-  #cp12-wrap .location-section {
-    padding: var(--sp-8) var(--sp-5);
+  #cp12-wrap .location-find .btn-outline {
+    inline-size: 100%;
+    padding-inline: var(--sp-4);
   }
 
-  #cp12-wrap .location-distances {
-    grid-template-columns: 1fr;
+  #cp12-wrap .dist-row {
+    padding-block: var(--sp-2);
   }
-}
-
-/* ── Section animation signature ── */
-#cp12-wrap .sect-location .location-grid { opacity: 0; }
-
-#cp12-wrap .sect-location.animated .location-grid {
-  animation: cp12fu var(--dur-700) var(--ease-default) var(--dur-100) both;
 }

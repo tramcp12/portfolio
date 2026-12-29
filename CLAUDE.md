@@ -102,18 +102,20 @@ The dot-nav (`#cp12-dots`) and `chrome.html.partial` (nav bar) are also outside 
 
 ---
 
-## JavaScript Architecture (8 IIFEs)
+## JavaScript Architecture (10 IIFEs)
 
-`cp12.js` is assembled from 8 IIFE source files in this order. **Do not merge them** — they use intentionally separate variable scopes.
+`cp12.js` is assembled from 10 IIFE source files in this order. **Do not merge them** — they use intentionally separate variable scopes.
 
 | IIFE | Source | Responsibility |
 | ---- | ------ | -------------- |
 | 0 | `src/shared/lang-switcher.js` | i18n — reads `#lang-vi-data`/`#lang-en-data` JSON; applies `[data-i18n]`, `[data-i18n-html]`, `[data-i18n-aria-label]` swaps; re-renders rooms on lang change; exposes `window.cp12Esc` XSS escaper |
 | 1 | `src/features/rooms/rooms.js` | Renders `#rooms-grid` from `#rooms-data` JSON; XSS-safe via `window.cp12Esc`; caches i18n strings per language in `roomStringsCache` |
-| 2 | `src/features/faq/faq.js` | Renders `#faq-accordion` from `#faq-data` JSON; handles expansion toggle and aria states |
+| 2 | `src/features/faq/faq.js` | Renders `.faq-grid` from `#faq-data` JSON as native `<details>`; first question open from 1000px; keeps open questions open on a language change |
 | 3 | `src/features/rooms/room-modal.js` | Room detail modal — photo gallery navigation, focus trap; exposes `window.cp12OpenRoomModal`, `window.cp12CloseRoomModal`, `window.cp12RefreshModalLang` |
 | 4 | `src/features/video/video.js` | Hero play button and video iframe handlers |
 | 5 | `src/features/explore/explore.js` | Travel filter tabs (`data-filter`, `aria-selected`, live count) — W3C APG Tabs pattern |
+| – | `src/features/journal/journal.js` | Reading panel: opens the articles of `#journal-data` in one `<dialog>`; the address (`#nhat-ky-…`) is the state. Exposes `window.cp12RenderArticle` |
+| – | `src/features/about/policies.js` | Folds the detail lines of the house rules on phones |
 | 6 | `src/shared/scroll-reveal.js` | Video modal, mobile nav (focus save/restore), IntersectionObserver reveal, scroll RAF, dot-nav, anchor scroll; exposes `window.cp12OpenModal` |
 | 7 | `src/shared/lazy-loader.js` | Lazy-loads CSS backgrounds via `[data-bg]` + IntersectionObserver; **must be last IIFE** |
 
@@ -134,6 +136,7 @@ Strings are injected by `build.js` into `index.html` as inline `<script type="ap
 <script id="lang-vi-data" type="application/json">{…}</script>
 <script id="lang-en-data" type="application/json">{…}</script>
 <script id="rooms-data"   type="application/json">[…]</script>
+<script id="journal-data" type="application/json">[…]</script>
 ```
 
 IIFE 0 reads `localStorage` key `cp12-lang` (default `"vi"`) and applies string swaps. A FOUC-prevention inline script in `<head>` sets the `lang` attribute and `.i18n-loading` class before IIFE 0 runs.
@@ -143,6 +146,8 @@ IIFE 0 reads `localStorage` key `cp12-lang` (default `"vi"`) and applies string 
 **To edit strings:** modify `src/data/strings.vi.json` or `src/data/strings.en.json`, then rebuild. Both files must have identical key sets (I18N-1/2/3 invariants). Only `<br>`, `<em>`, `<strong>` are allowed in string values (CRIT-1 guard).
 
 Explore and Journal reference data in `src/data/travel.json` and `src/data/journal.json` must stay aligned with the English i18n card strings; `test.js` enforces this contract.
+
+Journal articles live in `journal.json` (`body` English, `body_vi` Vietnamese, same blocks in both). They may only state figures the site already has, and no years, so nothing goes stale.
 
 ---
 

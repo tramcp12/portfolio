@@ -5,94 +5,75 @@
           data-section="location"
         >
           <div class="location-inner">
-            <div class="section-label section-label--light" aria-hidden="true" data-i18n="location.label">
+            <div class="section-label section-label--left" aria-hidden="true" data-i18n="location.label">
               Find Us
             </div>
             <h2 class="section-heading" id="locationHeading" data-i18n-html="location.heading">
               At the edge of <em>the city.</em>
             </h2>
-            <p class="location-intro cp12-reveal" data-i18n="location.intro">
-              228/6 Đường Phù Đổng Thiên Vương, Lâm Viên - Đà Lạt, Lâm Đồng, Việt Nam — 4 km from the center, 11 minutes by car from the night market, and 1.8 km from the Thung Lũng Tình Yêu trail.
+            <p class="location-intro" data-i18n="location.intro">
+              4 km from the center, 11 minutes by car from the night market, and 1.8 km from the Thung Lũng Tình Yêu trail.
             </p>
 
-            <div class="location-grid cp12-reveal">
-
-              <div class="location-distances">
-                <div class="distance-card">
-                  <span class="dist-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-city"></use></svg></span>
-                  <div class="dist-info">
-                    <span class="dist-name" data-i18n="location.dalat.name">Đà Lạt city center (Đà Lạt Market)</span>
-                    <span class="dist-value" data-i18n="location.dalat.dist">~4.1 km</span>
-                    <span class="dist-time" data-i18n="location.dalat.time">12 min by car</span>
-                  </div>
-                </div>
-                <div class="distance-card">
-                  <span class="dist-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-runner"></use></svg></span>
-                  <div class="dist-info">
-                    <span class="dist-name" data-i18n="location.trail.name">Thung Lũng Tình Yêu trail (Valley of Love)</span>
-                    <span class="dist-value" data-i18n="location.trail.dist">~1.8 km</span>
-                    <span class="dist-time" data-i18n="location.trail.time">24 min walk, route about 12 km</span>
-                  </div>
-                </div>
-                <div class="distance-card">
-                  <span class="dist-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg></span>
-                  <div class="dist-info">
-                    <span class="dist-name" data-i18n="location.market.name">Night Market</span>
-                    <span class="dist-value" data-i18n="location.market.dist">~3.9 km</span>
-                    <span class="dist-time" data-i18n="location.market.time">11 min by car</span>
-                  </div>
-                </div>
-                <div class="distance-card">
-                  <span class="dist-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-waves"></use></svg></span>
-                  <div class="dist-info">
-                    <span class="dist-name" data-i18n="location.lake.name">Hồ Xuân Hương</span>
-                    <span class="dist-value" data-i18n="location.lake.dist">~3.4 km</span>
-                    <span class="dist-time" data-i18n="location.lake.time">45 min walk</span>
-                  </div>
-                </div>
-                <div class="distance-card">
-                  <span class="dist-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bus"></use></svg></span>
-                  <div class="dist-info">
-                    <span class="dist-name" data-i18n="location.bus.name">Nearest bus stop</span>
-                    <span class="dist-value" data-i18n="location.bus.dist">~550 m</span>
-                    <span class="dist-time" data-i18n="location.bus.time">8 min walk</span>
-                  </div>
-                </div>
-                <div class="distance-card">
-                  <span class="dist-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plane"></use></svg></span>
-                  <div class="dist-info">
-                    <span class="dist-name" data-i18n="location.airport.name">Liên Khương Airport</span>
-                    <span class="dist-value" data-i18n="location.airport.dist">~32 km</span>
-                    <span class="dist-time" data-i18n="location.airport.time">44 min by car</span>
-                  </div>
+            <div class="location-grid">
+              <div class="location-place">
+                <figure class="location-print">
+                  <div
+                    class="location-photo cp12-lazy"
+                    role="img"
+                    aria-label="Rooftops, greenhouses and mountains seen from room Mar 03"
+                    data-i18n-aria-label="location.photoLabel"
+                    data-bg="static/img/rooms/catalog/photos/scenes/mar-03-view.webp"
+                    data-bg-small="static/img/rooms/catalog/photos/scenes/mar-03-view-small.webp"
+                  ></div>
+                  <figcaption data-i18n="location.photoCaption">Seen from room Mar 03</figcaption>
+                </figure>
+                <div class="location-find">
+                  <address data-i18n="location.address">
+                    228/6 Đường Phù Đổng Thiên Vương,
+                    Lâm Viên - Đà Lạt, Lâm Đồng, Việt Nam
+                  </address>
+                  <a
+                    href="https://maps.app.goo.gl/9VyG6C782t5F1vPw6"
+                    class="btn-outline btn-outline--on-light"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  ><span data-i18n="location.mapBtn">Open in Google Maps</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
                 </div>
               </div>
 
-              <div class="location-map-block">
-                <a
-                  href="https://maps.app.goo.gl/9VyG6C782t5F1vPw6"
-                  class="location-map-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View Trạm CP12 location on Google Maps"
-                  data-i18n-aria-label="location.mapLinkLabel"
-                >
-                  <div class="location-map-placeholder" role="img" aria-hidden="true">
-                    <span class="map-pin-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg></span>
-                    <address class="map-address">
-                      228/6 Đường Phù Đổng<br>
-                      Thiên Vương, Lâm Viên<br>
-                      Đà Lạt, Lâm Đồng
-                    </address>
-                  </div>
-                  <span class="btn-outline btn-outline--on-light location-map-btn">
-                    <span data-i18n="location.mapBtn">Open in Google Maps</span>
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
-                  </span>
-                </a>
-              </div>
-
+              <dl class="location-distances">
+                <div class="dist-row">
+                  <dt class="dist-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-city"></use></svg><span data-i18n="location.dalat.name">Đà Lạt city center (Đà Lạt Market)</span></dt>
+                  <dd class="dist-value" data-i18n="location.dalat.dist">~4.1 km</dd>
+                  <dd class="dist-time" data-i18n="location.dalat.time">12 min by car</dd>
+                </div>
+                <div class="dist-row">
+                  <dt class="dist-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-runner"></use></svg><span data-i18n="location.trail.name">Thung Lũng Tình Yêu trail (Valley of Love)</span></dt>
+                  <dd class="dist-value" data-i18n="location.trail.dist">~1.8 km</dd>
+                  <dd class="dist-time" data-i18n="location.trail.time">24 min walk, route about 12 km</dd>
+                </div>
+                <div class="dist-row">
+                  <dt class="dist-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg><span data-i18n="location.market.name">Night Market</span></dt>
+                  <dd class="dist-value" data-i18n="location.market.dist">~3.9 km</dd>
+                  <dd class="dist-time" data-i18n="location.market.time">11 min by car</dd>
+                </div>
+                <div class="dist-row">
+                  <dt class="dist-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-waves"></use></svg><span data-i18n="location.lake.name">Hồ Xuân Hương</span></dt>
+                  <dd class="dist-value" data-i18n="location.lake.dist">~3.4 km</dd>
+                  <dd class="dist-time" data-i18n="location.lake.time">45 min walk</dd>
+                </div>
+                <div class="dist-row">
+                  <dt class="dist-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bus"></use></svg><span data-i18n="location.bus.name">Nearest bus stop</span></dt>
+                  <dd class="dist-value" data-i18n="location.bus.dist">~550 m</dd>
+                  <dd class="dist-time" data-i18n="location.bus.time">8 min walk</dd>
+                </div>
+                <div class="dist-row">
+                  <dt class="dist-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plane"></use></svg><span data-i18n="location.airport.name">Liên Khương Airport</span></dt>
+                  <dd class="dist-value" data-i18n="location.airport.dist">~32 km</dd>
+                  <dd class="dist-time" data-i18n="location.airport.time">44 min by car</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </section>
-

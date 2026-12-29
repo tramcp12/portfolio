@@ -1,35 +1,524 @@
 [
   {
-    "bgClass": "bi1",
+    "id": "nhat-ky-chay-bo",
     "large": true,
-    "imgLabel": "Pine forest trail at dawn",
-    "cat": "Running Guide",
-    "title": "Dalat for Runners: Your Complete Trail Guide from Trạm CP12",
-    "excerpt": "Dalat is trail running's best-kept secret in Southeast Asia — 1,500m altitude, cool air year-round, and 50km of singletrack within 30 minutes of CP12. Here's every route, graded.",
-    "linkText": "Read More",
-    "linkLabel": "about Dalat trail running guide",
-    "href": "#book"
+    "photo": "static/img/travel/hill-loop-large.webp",
+    "photoSmall": "static/img/travel/hill-loop-small.webp",
+    "imgLabel": "The Cầu Đất tea hills in the mist",
+    "cat": "Running guide",
+    "title": "Pick a run that suits you, from Trạm",
+    "excerpt": "Five runs in Đà Lạt, from a gentle 5 km lake loop to a 33.3 km loop in the Cầu Đất tea hills. With the distance and travel time from Trạm to each one.",
+    "body_vi": [
+      {
+        "type": "text",
+        "text": "Bốn cung đầu xếp từ dễ đến khó. Quãng đường và thời gian đi đều tính từ Trạm."
+      },
+      {
+        "type": "heading",
+        "text": "Dễ đến vừa"
+      },
+      {
+        "type": "runs",
+        "items": [
+          {
+            "name": "Hồ Xuân Hương",
+            "level": "Dễ",
+            "run": "Một vòng 5 km",
+            "from": "Cách Trạm 3,4 km, 10 phút ô tô",
+            "note": "Vòng chạy nhẹ nhàng quanh hồ, hợp với buổi sáng."
+          },
+          {
+            "name": "Thiền viện Trúc Lâm",
+            "level": "Dễ–vừa",
+            "run": "Xuống dốc 4 km",
+            "from": "Cách Trạm 9,2 km, 25 phút ô tô",
+            "note": "Đi cáp treo lên thiền viện, rồi chạy đường rừng thông xuống lại thành phố. Nên đi sáng sớm, trước khi đông khách."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Khó"
+      },
+      {
+        "type": "runs",
+        "items": [
+          {
+            "name": "Langbiang",
+            "level": "Khó",
+            "run": "Một vòng 10,6 km, leo 717 m",
+            "from": "Cách Trạm 9,3 km, 19 phút ô tô đến chân núi",
+            "note": "Đường chạy trail lên núi Bà, đỉnh cao 2.167 m. Muốn nhẹ hơn thì có đường lên đỉnh Radar.",
+            "caution": "Đường đi bộ lên đỉnh từng tạm dừng vì lý do an toàn. Hãy hỏi Khu du lịch Langbiang hoặc nhắn Trạm trước khi đi."
+          },
+          {
+            "name": "Đồi chè Cầu Đất",
+            "level": "Khó",
+            "run": "Một vòng 33,3 km, leo 1.200 m",
+            "from": "Cách Trạm 25,7 km, 54 phút ô tô",
+            "note": "Có đường đất êm và cả những đoạn xuống dốc nhiều đá. Nên chạy sớm, trước khi nắng lên."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Đi bộ từ Trạm là tới"
+      },
+      {
+        "type": "runs",
+        "items": [
+          {
+            "name": "Đường mòn Thung Lũng Tình Yêu",
+            "level": "",
+            "run": "Cung chạy khoảng 12 km",
+            "from": "Cách Trạm 1,8 km, 24 phút đi bộ",
+            "note": "Đây là cung gần Trạm nhất. Bạn hỏi chúng tôi về đường chạy trước khi đi nhé."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Chạy xong về Trạm"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Có giá sấy đồ chạy và chỗ tráng nước lạnh.",
+          "Góc phục hồi có kem bôi cơ và trà thảo mộc.",
+          "Giặt sấy 50.000đ một lần."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Chạy cùng nhóm Trạm"
+      },
+      {
+        "type": "text",
+        "text": "Nhóm chạy quanh Hồ Xuân Hương, khoảng 5 km. Lịch linh hoạt nên bạn nhắn chúng tôi để hỏi buổi gần nhất."
+      },
+      {
+        "type": "heading",
+        "text": "Giải chạy gần Trạm"
+      },
+      {
+        "type": "races",
+        "items": [
+          {
+            "name": "Dalat Ultra Trail",
+            "text": "Thường vào tháng 3, ở Thung Lũng Tình Yêu, cách Trạm khoảng 1,8 km.",
+            "href": "https://vietnammtbseries.com/en/"
+          },
+          {
+            "name": "Vietnam Highlands Trail by UTMB",
+            "text": "Vào tháng 1, tập trung ở Quảng trường Lâm Viên.",
+            "href": "https://vietnamhighlands.utmb.world/"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Ngày chạy thay đổi mỗi năm, xem trang chính thức trước khi đặt phòng."
+      }
+    ],
+    "body": [
+      {
+        "type": "text",
+        "text": "The first four runs go from easy to hard. Distances and travel times are from Trạm."
+      },
+      {
+        "type": "heading",
+        "text": "Easy to medium"
+      },
+      {
+        "type": "runs",
+        "items": [
+          {
+            "name": "Hồ Xuân Hương",
+            "level": "Easy",
+            "run": "5 km loop",
+            "from": "3.4 km from Trạm, 10 min by car",
+            "note": "A gentle loop around the lake, good for the morning."
+          },
+          {
+            "name": "Trúc Lâm monastery",
+            "level": "Easy–medium",
+            "run": "4 km downhill",
+            "from": "9.2 km from Trạm, 25 min by car",
+            "note": "Take the cable car up to the monastery, then run the pine trail back down to town. Go early in the morning, before the tour groups."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Hard"
+      },
+      {
+        "type": "runs",
+        "items": [
+          {
+            "name": "Langbiang",
+            "level": "Hard",
+            "run": "10.6 km loop, 717 m climb",
+            "from": "9.3 km from Trạm, 19 min by car to the foot",
+            "note": "A trail up Bà mountain, with the summit at 2,167 m. For something easier, take the road up Radar Peak.",
+            "caution": "The walking trail to the summit has been suspended for safety before. Check with the Langbiang tourist area, or message us, before you go."
+          },
+          {
+            "name": "Cầu Đất tea hills",
+            "level": "Hard",
+            "run": "33.3 km loop, 1,200 m climb",
+            "from": "25.7 km from Trạm, 54 min by car",
+            "note": "Some smooth dirt roads, some rocky descents. Start early, before it gets hot."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Within walking distance"
+      },
+      {
+        "type": "runs",
+        "items": [
+          {
+            "name": "Thung Lũng Tình Yêu trail (Valley of Love)",
+            "level": "",
+            "run": "Route about 12 km",
+            "from": "1.8 km from Trạm, 24 min walk",
+            "note": "This is the run closest to Trạm. Ask us about the route before you go."
+          }
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Back at Trạm after a run"
+      },
+      {
+        "type": "list",
+        "items": [
+          "There is a drying rack for your gear and a cold rinse.",
+          "The recovery corner has muscle rub and herbal tea.",
+          "Laundry is 50,000 VND per wash and dry."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Run with the Trạm group"
+      },
+      {
+        "type": "text",
+        "text": "The group runs around Hồ Xuân Hương, about 5 km. The schedule is flexible, so message us to ask about the next run."
+      },
+      {
+        "type": "heading",
+        "text": "Races near Trạm"
+      },
+      {
+        "type": "races",
+        "items": [
+          {
+            "name": "Dalat Ultra Trail",
+            "text": "Usually in March, at Thung Lũng Tình Yêu (Valley of Love), about 1.8 km from Trạm.",
+            "href": "https://vietnammtbseries.com/en/"
+          },
+          {
+            "name": "Vietnam Highlands Trail by UTMB",
+            "text": "In January, gathering at Lâm Viên Square.",
+            "href": "https://vietnamhighlands.utmb.world/"
+          }
+        ]
+      },
+      {
+        "type": "text",
+        "text": "Dates change every year, so check the official site before you book."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Ask about the next run on Zalo",
+        "label_vi": "Nhắn Zalo hỏi buổi chạy",
+        "href": "https://zalo.me/84765679228",
+        "icon": "message"
+      }
+    ]
   },
   {
-    "bgClass": "bi2",
+    "id": "nhat-ky-o-mot-minh",
     "large": false,
-    "imgLabel": "Solo traveler at CP12 common area",
-    "cat": "Solo Travel",
-    "title": "How to Feel at Home at Trạm CP12",
-    "excerpt": "There's a particular kind of freedom in traveling alone. When you want company, you can run with the Trạm group around Hồ Xuân Hương.",
-    "linkText": "Read More",
-    "linkLabel": "about solo travel at CP12",
-    "href": "#book"
+    "photo": "static/img/journal/room-key-large.webp",
+    "photoSmall": "static/img/journal/room-key-small.webp",
+    "imgLabel": "Room key in the door of room Sep 09",
+    "cat": "Travelling solo",
+    "title": "Your first stay at Trạm on your own",
+    "excerpt": "Check-in, the door password, quiet hours, the shared kitchen, and where to leave your bags after check-out.",
+    "body_vi": [
+      {
+        "type": "text",
+        "text": "Bạn đi một mình và chưa ở Trạm lần nào? Đây là những điều nên biết trước khi đến."
+      },
+      {
+        "type": "heading",
+        "text": "Đường đến Trạm"
+      },
+      {
+        "type": "text",
+        "text": "Trạm ở 228/6 Đường Phù Đổng Thiên Vương. Sân bay Liên Khương cách khoảng 32 km, 44 phút ô tô. Trạm xe buýt gần nhất cách khoảng 550 m, 8 phút đi bộ."
+      },
+      {
+        "type": "heading",
+        "text": "Khi nhận phòng"
+      },
+      {
+        "type": "text",
+        "text": "Nhận phòng từ 14:00. Muốn đến sớm hơn, bạn nhắn trước cho chúng tôi. Nhận phòng xong, bạn được cấp mật khẩu cửa để tự ra vào 24/7, không có giờ giới nghiêm."
+      },
+      {
+        "type": "heading",
+        "text": "Buổi tối"
+      },
+      {
+        "type": "text",
+        "text": "Giờ yên tĩnh từ 22:00 đến 6:00. Bạn về khuya thì đi nhẹ, nói khẽ giúp chúng tôi."
+      },
+      {
+        "type": "heading",
+        "text": "Ăn uống và giặt đồ"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Giá phòng không gồm bữa sáng, nhưng bạn dùng được bếp chung và bãi nướng.",
+          "Nấu xong, bạn dọn ngay và để đồ lại chỗ cũ. Nếu không dọn sạch, phí dọn dẹp là 200.000đ.",
+          "Giặt sấy 50.000đ một lần, bạn hỏi quản gia hoặc lễ tân."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Muốn có người chạy cùng"
+      },
+      {
+        "type": "text",
+        "text": "Nhóm Trạm chạy quanh Hồ Xuân Hương, khoảng 5 km. Lịch linh hoạt nên bạn nhắn chúng tôi để hỏi buổi gần nhất."
+      },
+      {
+        "type": "heading",
+        "text": "Ngày về"
+      },
+      {
+        "type": "text",
+        "text": "Trả phòng trước 12:00. Bạn báo trước thì gửi được hành lý miễn phí đến 18:00 cùng ngày."
+      },
+      {
+        "type": "heading",
+        "text": "Liên hệ"
+      },
+      {
+        "type": "text",
+        "text": "Bạn nhắn Zalo hoặc Facebook, hay gọi số +84 76 567 9228."
+      }
+    ],
+    "body": [
+      {
+        "type": "text",
+        "text": "Travelling alone and new to Trạm? Here is what to know before you arrive."
+      },
+      {
+        "type": "heading",
+        "text": "Getting to Trạm"
+      },
+      {
+        "type": "text",
+        "text": "Trạm is at 228/6 Đường Phù Đổng Thiên Vương. Liên Khương Airport is about 32 km away, 44 min by car. The nearest bus stop is about 550 m away, an 8 min walk."
+      },
+      {
+        "type": "heading",
+        "text": "When you check in"
+      },
+      {
+        "type": "text",
+        "text": "Check-in is from 14:00. To arrive earlier, message us first. After check-in you get the door password, so you can come and go 24/7. There is no curfew."
+      },
+      {
+        "type": "heading",
+        "text": "In the evening"
+      },
+      {
+        "type": "text",
+        "text": "Quiet hours are 10:00 PM to 6:00 AM. If you come back late, please walk softly and keep your voice down."
+      },
+      {
+        "type": "heading",
+        "text": "Food and laundry"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Breakfast is not included, but you can use the shared kitchen and BBQ area.",
+          "Clean up right after cooking and put everything back. If it is not left clean, the cleaning fee is 200,000 VND.",
+          "Laundry is 50,000 VND per wash and dry. Ask the host or receptionist."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "If you want company on a run"
+      },
+      {
+        "type": "text",
+        "text": "The Trạm group runs around Hồ Xuân Hương, about 5 km. The schedule is flexible, so message us to ask about the next run."
+      },
+      {
+        "type": "heading",
+        "text": "The day you leave"
+      },
+      {
+        "type": "text",
+        "text": "Check-out is by 12:00. Let us know beforehand and you can leave your luggage for free until 18:00 that day."
+      },
+      {
+        "type": "heading",
+        "text": "Contact"
+      },
+      {
+        "type": "text",
+        "text": "Message us on Zalo or Facebook, or call +84 76 567 9228."
+      }
+    ],
+    "actions": [
+      {
+        "label": "Message Trạm on Zalo",
+        "label_vi": "Nhắn Zalo cho Trạm",
+        "href": "https://zalo.me/84765679228",
+        "icon": "message"
+      }
+    ]
   },
   {
-    "bgClass": "bi3",
+    "id": "nhat-ky-mot-ngay",
     "large": false,
-    "imgLabel": "Hidden café alley in Đà Lạt",
-    "cat": "Local Secrets",
-    "title": "Dalat's Hidden Gems: Beyond the Tourist Trail",
-    "excerpt": "Skip the brochures. Our team reveals hidden cafés, backstreet food stalls, and underground arts you won't find on TripAdvisor.",
-    "linkText": "Read More",
-    "linkLabel": "about Đà Lạt hidden gems",
-    "href": "#book"
+    "photo": "static/img/travel/night-market-large.webp",
+    "photoSmall": "static/img/travel/night-market-small.webp",
+    "imgLabel": "The square by Đà Lạt market at night",
+    "cat": "One-day plan",
+    "title": "A day near Trạm: lake, flower garden, night market",
+    "excerpt": "Run a loop of the lake in the morning, see the flower garden next, and eat bánh tráng nướng at night. All three are under 4 km from Trạm.",
+    "body_vi": [
+      {
+        "type": "text",
+        "text": "Hồ Xuân Hương, vườn hoa và chợ đêm đều cách Trạm chưa đến 4 km, nên bạn đi được cả ba trong một ngày."
+      },
+      {
+        "type": "heading",
+        "text": "Buổi sáng: một vòng hồ Xuân Hương"
+      },
+      {
+        "type": "text",
+        "text": "Hồ cách Trạm 3,4 km, khoảng 10 phút ô tô hoặc 45 phút đi bộ. Một vòng quanh hồ dài 5 km, nhẹ nhàng, hợp để chạy buổi sáng."
+      },
+      {
+        "type": "heading",
+        "text": "Sau đó: vườn hoa thành phố"
+      },
+      {
+        "type": "text",
+        "text": "Vườn hoa nhìn ra hồ Xuân Hương nên bạn ghé luôn sau khi chạy. Ở đây có cẩm tú cầu, hoa lan, hoa hồng và nhiều loài hoa khác. Vườn hoa cách Trạm 3,0 km, 9 phút ô tô."
+      },
+      {
+        "type": "heading",
+        "text": "Buổi chiều: nghỉ ở Trạm"
+      },
+      {
+        "type": "text",
+        "text": "Phòng nào cũng có vòi sen nước nóng. Nếu mỏi chân, bạn ra góc phục hồi, ở đó có kem bôi cơ và trà thảo mộc."
+      },
+      {
+        "type": "heading",
+        "text": "Buổi tối: chợ đêm"
+      },
+      {
+        "type": "text",
+        "text": "Chợ đêm cách Trạm 3,9 km, 11 phút ô tô. Trời lạnh, bạn nên thử bánh tráng nướng và sữa đậu nành nóng."
+      },
+      {
+        "type": "heading",
+        "text": "Trước khi đi"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Trạm không cho thuê xe máy, nhưng có thể cho bạn liên hệ của nơi cho thuê uy tín.",
+          "Bạn xem trước giờ mở cửa của vườn hoa và chợ đêm trên Google Maps.",
+          "Bạn về khuya vẫn vào nhà được bằng mật khẩu cửa. Từ 22:00 là giờ yên tĩnh."
+        ]
+      }
+    ],
+    "body": [
+      {
+        "type": "text",
+        "text": "Hồ Xuân Hương, the flower garden and the night market are all under 4 km from Trạm, so you can fit all three into one day."
+      },
+      {
+        "type": "heading",
+        "text": "Morning: a loop of Hồ Xuân Hương"
+      },
+      {
+        "type": "text",
+        "text": "The lake is 3.4 km from Trạm, about 10 min by car or a 45 min walk. One loop is 5 km, gentle and good for a morning run."
+      },
+      {
+        "type": "heading",
+        "text": "Next: the city flower garden"
+      },
+      {
+        "type": "text",
+        "text": "The garden looks out over the lake, so go straight there after your run. It has hydrangeas, orchids, roses and many other flowers. It is 3.0 km from Trạm, 9 min by car."
+      },
+      {
+        "type": "heading",
+        "text": "Afternoon: rest at Trạm"
+      },
+      {
+        "type": "text",
+        "text": "Every room has a hot shower. If your legs are tired, the recovery corner has muscle rub and herbal tea."
+      },
+      {
+        "type": "heading",
+        "text": "Evening: the night market"
+      },
+      {
+        "type": "text",
+        "text": "The night market is 3.9 km from Trạm, 11 min by car. It gets cold, so try bánh tráng nướng (grilled rice paper) and hot soy milk."
+      },
+      {
+        "type": "heading",
+        "text": "Before you go"
+      },
+      {
+        "type": "list",
+        "items": [
+          "Trạm does not rent out motorbikes, but we can give you trusted local contacts.",
+          "Check the opening hours of the flower garden and night market on Google Maps.",
+          "If you come back late, the door password lets you in. Quiet hours start at 10:00 PM."
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "label": "Directions to Hồ Xuân Hương",
+        "label_vi": "Chỉ đường đến Hồ Xuân Hương",
+        "href": "https://www.google.com/maps/dir/?api=1&destination=H%E1%BB%93%20Xu%C3%A2n%20H%C6%B0%C6%A1ng%2C%20%C4%90%C3%A0%20L%E1%BA%A1t&origin=11.9699365,108.4442988&travelmode=driving",
+        "icon": "pin"
+      },
+      {
+        "label": "Directions to the flower garden",
+        "label_vi": "Chỉ đường đến vườn hoa",
+        "href": "https://www.google.com/maps/dir/?api=1&destination=V%C6%B0%E1%BB%9Dn%20hoa%20th%C3%A0nh%20ph%E1%BB%91%20%C4%90%C3%A0%20L%E1%BA%A1t&origin=11.9699365,108.4442988&travelmode=driving",
+        "icon": "pin"
+      },
+      {
+        "label": "Directions to the night market",
+        "label_vi": "Chỉ đường đến chợ đêm",
+        "href": "https://www.google.com/maps/dir/?api=1&destination=11.9416,108.4383&origin=11.9699365,108.4442988&travelmode=driving",
+        "icon": "pin"
+      }
+    ]
   }
 ]

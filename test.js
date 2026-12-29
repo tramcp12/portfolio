@@ -82,6 +82,7 @@ var expected = [
   "src/shared/lang-switcher.js",
   "src/features/rooms/rooms.js", "src/features/rooms/room-modal.js", "src/features/video/video.js",
   "src/features/explore/explore.js", "src/shared/scroll-reveal.js",
+  "src/features/journal/journal.js", "src/features/about/policies.js",
   "src/shared/lazy-loader.js",
   // Data (5 files)
   "src/data/rooms.json", "src/data/travel.json", "src/data/journal.json",
@@ -163,7 +164,7 @@ var cats = travel.map(function(t){ return t.category; });
 var journal = JSON.parse(fs.readFileSync("src/data/journal.json", "utf8"));
 ok("journal.json — is array", Array.isArray(journal));
 ok("journal.json — 3 entries", journal.length === 3);
-["bgClass","large","imgLabel","cat","title","excerpt","linkLabel","href"].forEach(function(k) {
+["id","large","photo","photoSmall","imgLabel","cat","title","excerpt","body","body_vi","actions"].forEach(function(k) {
   journal.forEach(function(j, i) { ok("journal[" + i + "]." + k, k in j); });
 });
 ok("journal.json — exactly 1 large card", journal.filter(function(j){ return j.large; }).length === 1);
@@ -195,7 +196,7 @@ journal.forEach(function(j, i) {
   ok("journal[" + i + "] cat matches strings.en",     j.cat     === stringsEn["journal.card" + n + ".cat"]);
   ok("journal[" + i + "] title matches strings.en",   j.title   === stringsEn["journal.card" + n + ".title"]);
   ok("journal[" + i + "] excerpt matches strings.en", j.excerpt === stringsEn["journal.card" + n + ".excerpt"]);
-  ok("journal[" + i + "] href points to booking CTA", j.href === "#book");
+  ok("journal[" + i + "] photo label matches strings.en", j.imgLabel === stringsEn["journal.card" + n + ".photo"]);
 });
 
 var explorePartial = fs.readFileSync("src/features/explore/explore.html.partial", "utf8");
@@ -235,6 +236,92 @@ journal.forEach(function(j, i) {
   ok("journal fallback card" + n + " excerpt matches strings.en", fallbackText(journalPartial, "journal.card" + n + ".excerpt") === normalizeText(stringsEn["journal.card" + n + ".excerpt"]));
 });
 
+// Every card opens a real article, written in both languages
+var journalCards = journalPartial.split("<article ").slice(1).map(function(c) { return c.split("</article>")[0]; });
+ok("journal — 3 cards", journalCards.length === 3);
+function articleText(blocks) {
+  return blocks.map(function(b) {
+    return [b.text || ""].concat((b.items || []).map(function(item) {
+      return typeof item === "string" ? item : [item.name, item.level, item.run, item.from, item.note, item.caution, item.text].filter(Boolean).join(" ");
+    })).join(" ");
+  }).join(" ");
+}
+function articleShape(blocks) {
+  return blocks.map(function(b) { return b.type + (b.items ? b.items.length : ""); }).join(",");
+}
+/* Figures an article may state: those in the same language's strings outside the journal, and in the address */
+function siteFigures(strings) {
+  return Object.keys(strings).filter(function(k) { return k.indexOf("journal.") !== 0; })
+    .map(function(k) { return strings[k]; }).join(" ").match(/\d+(?:[.,:]\d+)*/g);
+}
+var directionLinks = attrValues(explorePartial, "href").map(function(h) { return h.replace(/&amp;/g, "&"); });
+ok("journal — article ids are unique", new Set(journal.map(function(j) { return j.id; })).size === journal.length);
+journal.forEach(function(j, i) {
+  var tag = "journal[" + i + "] " + j.id;
+  var card = journalCards[i] || "";
+  ok(tag + " — card link opens this article", attrValues(card, "href").join() === "#" + j.id);
+  ok(tag + " — id does not clash with a page section", SECTION_IDS.indexOf(j.id) === -1 && /^[a-z0-9-]+$/.test(j.id));
+  ok(tag + " — card photo matches", attrValues(card, "data-bg")[0] === j.photo && attrValues(card, "data-bg-small")[0] === j.photoSmall);
+  [j.photo, j.photoSmall].forEach(function(f) {
+    ok(tag + " — " + f + " exists, under 150 KB", fs.existsSync(path.join(__dirname, f)) && fs.statSync(path.join(__dirname, f)).size < 150 * 1024);
+  });
+  ok(tag + " — same blocks in both languages", articleShape(j.body) === articleShape(j.body_vi));
+  ok(tag + " — known block types", j.body.every(function(b) { return ["text", "heading", "list", "runs", "races"].indexOf(b.type) !== -1; }));
+  [["en", j.body, stringsEn], ["vi", j.body_vi, stringsVi]].forEach(function(l) {
+    var text = articleText(l[1]);
+    var words = text.trim().split(/\s+/).length;
+    ok(tag + " — " + l[0] + " is 150-360 words (" + words + ")", words >= 150 && words <= 360);
+    ok(tag + " — " + l[0] + " is plain text", !/[<>]|undefined/.test(text));
+    ok(tag + " — " + l[0] + " names no year, so nothing goes stale", !/\b(?:19|20)\d\d\b/.test(text));
+    var known = siteFigures(l[2]);
+    /* "tháng 3" is a month name, not a figure */
+    var unknown = (text.replace(/tháng \d+/g, "").match(/\d+(?:[.,:]\d+)*/g) || []).filter(function(f) { return known.indexOf(f) === -1; });
+    ok(tag + " — " + l[0] + " figures all come from the site" + (unknown.length ? ": " + unknown.join(" ") : ""), unknown.length === 0);
+  });
+  ok(tag + " — ends with an action in both languages", j.actions.length > 0 && j.actions.every(function(a) { return a.label && a.label_vi && a.icon; }));
+  ok(tag + " — actions use links the site already has", j.actions.every(function(a) {
+    return a.href === "https://zalo.me/84765679228" || directionLinks.indexOf(a.href) !== -1;
+  }));
+});
+
+// Races: two suggestions that need no yearly upkeep
+["body", "body_vi"].forEach(function(k) {
+  var races = journal[0][k].filter(function(b) { return b.type === "races"; });
+  ok("races " + k + " — two, on https pages without a year in the address", races.length === 1 && races[0].items.length === 2 &&
+    races[0].items.every(function(r) { return /^https:\/\//.test(r.href) && !/20\d\d/.test(r.href); }));
+});
+
+// Langbiang: the summit trail was suspended in 2024 and its status is not confirmed, so the caution stays
+ok("Langbiang caution — Explore card, both languages", /Hỏi trước khi đi/.test(stringsVi["explore.card3.highlight"]) && /Ask before you go/.test(stringsEn["explore.card3.highlight"]));
+ok("Langbiang caution — running guide, both languages", /từng tạm dừng vì lý do an toàn/.test(articleText(journal[0].body_vi)) && /suspended for safety before/.test(articleText(journal[0].body)));
+
+// Policies: two groups, and every title and key fact is on the page with its fallback
+var aboutPartial = fs.readFileSync("src/features/about/about.html.partial", "utf8");
+var ruleGroups = aboutPartial.split('class="rules-group"').slice(1).map(function(g) {
+  return attrValues(g, "data-i18n").filter(function(k) { return /^rules\..+\.key$/.test(k); }).map(function(k) { return k.split(".")[1]; });
+});
+ok("policies — booking group", (ruleGroups[0] || []).join() === "times,deposit,cancel,luggage");
+ok("policies — stay group", (ruleGroups[1] || []).join() === "entry,quiet,karaoke,smoking,kitchen,laundry,pets,room,furniture,garden");
+Object.keys(stringsEn).filter(function(k) { return /^rules\./.test(k) && k !== "rules.heading"; }).forEach(function(k) {
+  var m = aboutPartial.match(new RegExp('data-i18n(?:-html)?="' + k.replace(/\./g, "\\.") + '"[^>]*>([\\s\\S]*?)</(?:span|strong|p|h4|div)>'));
+  ok("policies fallback " + k + " matches strings.en", !!m && normalizeText(m[1]) === normalizeText(stringsEn[k]));
+});
+
+// FAQ: all eight questions, most useful before booking first, each answer led by its direct reply
+var faq = JSON.parse(fs.readFileSync("src/data/faq.json", "utf8"));
+var faqPartial = fs.readFileSync("src/features/faq/faq.html.partial", "utf8");
+ok("faq.json — eight questions in booking order", faq.map(function(f) { return f.key; }).join() === [5, 3, 8, 1, 2, 4, 7, 6].map(function(n) { return "faq.q" + n; }).join());
+[["vi", stringsVi], ["en", stringsEn]].forEach(function(l) {
+  faq.forEach(function(f) {
+    ok(f.key + " — " + l[0] + " question is plain text", !!l[1][f.key + ".question"] && !/[<>]/.test(l[1][f.key + ".question"]));
+    ok(f.key + " — " + l[0] + " answer is one <strong> reply, then detail", /^<strong>[^<>]+<\/strong> [^<>]+$/.test(l[1][f.key + ".answer"] || ""));
+  });
+});
+ok("faq — Zalo action uses the site's link", attrValues(faqPartial, "href").indexOf("https://zalo.me/84765679228") !== -1);
+["faq.help.text", "faq.help.btn"].forEach(function(k) {
+  ok("faq fallback " + k + " matches strings.en", fallbackText(faqPartial, k) === normalizeText(stringsEn[k]));
+});
+
 /* ── 3. Generated output checks ──────────────────────────────────────────── */
 console.log("\n\u2500\u2500 Generated output checks");
 var html = fs.readFileSync("index.html", "utf8");
@@ -260,6 +347,13 @@ ok("#rooms-data comes after #cp12-wrap close", function() {
   var dataStart = html.indexOf('id="rooms-data"');
   return wrapClose !== -1 && dataStart !== -1 && dataStart > wrapClose;
 }());
+
+// journal-data injection
+ok("#journal-data holds the articles of journal.json", function() {
+  var m = html.match(/<script id="journal-data"[^>]*>([\s\S]*?)<\/script>/);
+  try { return JSON.stringify(JSON.parse(m[1])) === JSON.stringify(journal); } catch(e) { return false; }
+}());
+ok("index.html — one reading panel <dialog>", (html.match(/<dialog\b/g) || []).length === 1 && html.indexOf('id="cp12-article"') !== -1);
 
 // i18n data injection
 ok("index.html contains #lang-vi-data script", html.indexOf('id="lang-vi-data"') !== -1);
@@ -442,6 +536,72 @@ ok("index.html — one hero preload, AVIF with fetchpriority=high",
   ok("index.html — hero preload " + pair[0] + " equals the picture's AVIF " + pair[1],
     !!preloadValue && preloadValue === attrValues(heroAvif, " " + pair[1])[0]);
 });
+
+/* ── i18n keys used in the page source ───────────────────────────────────── */
+function sourceFiles(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap(function (entry) {
+    var file = path.join(dir, entry.name);
+    if (entry.isDirectory()) return sourceFiles(file);
+    return /\.(partial|html)$/.test(entry.name) ? [file] : [];
+  });
+}
+var langFiles = {
+  vi: JSON.parse(fs.readFileSync("src/data/strings.vi.json", "utf8")),
+  en: JSON.parse(fs.readFileSync("src/data/strings.en.json", "utf8"))
+};
+var usedKeys = sourceFiles("src").flatMap(function (file) {
+  return Array.from(fs.readFileSync(file, "utf8").matchAll(/data-i18n(?:-html|-aria-label)?="([^"]*)"/g), function (m) {
+    return { file: file, key: m[1] };
+  });
+});
+ok("i18n keys — found in the page source", usedKeys.length > 100);
+Object.keys(langFiles).forEach(function (lang) {
+  var missing = usedKeys.filter(function (use) { return !langFiles[lang][use.key]; });
+  ok("i18n keys — all " + usedKeys.length + " used in src exist in strings." + lang + ".json" +
+    missing.map(function (use) { return "\n       missing " + use.key + " (" + use.file + ")"; }).join(""), missing.length === 0);
+});
+
+/* ── Prices: 450.000đ in Vietnamese, 450,000 VND in English ──────────────── */
+var journalText = JSON.parse(fs.readFileSync("src/data/journal.json", "utf8"));
+/* In journal.json a key ending in _vi holds Vietnamese, everything else is English */
+function journalStrings(node, wantVi, isVi) {
+  if (typeof node === "string") return isVi === wantVi ? [node] : [];
+  if (!node || typeof node !== "object") return [];
+  return Object.keys(node).flatMap(function (key) {
+    return journalStrings(node[key], wantVi, isVi || /_vi$/.test(key));
+  });
+}
+var priceText = {
+  vi: Object.values(langFiles.vi).concat(journalStrings(journalText, true, false)),
+  en: Object.values(langFiles.en).concat(journalStrings(journalText, false, false))
+};
+ok("prices — Vietnamese text never uses VND or 450K",
+  priceText.vi.some(function (s) { return /\d{2,3}\.000đ/.test(s); }) &&
+  !priceText.vi.some(function (s) { return /\d\s*(VND|VNĐ|K(?![\p{L}\d]))/u.test(s); }));
+ok("prices — English text never uses đ or 450K",
+  priceText.en.some(function (s) { return /\d{2,3},000 VND/.test(s); }) &&
+  !priceText.en.some(function (s) { return /\d\s*(đ|K\b)/.test(s); }));
+
+/* ── Hero, room quick list, location, footer ─────────────────────────────── */
+var partial = function (file) { return fs.readFileSync("src/" + file + ".html.partial", "utf8"); };
+var heroHtml = partial("features/home/home");
+ok("hero — second button is a Zalo link, no unpublished film",
+  /href="https:\/\/zalo\.me\/84765679228"[^>]*rel="noopener noreferrer"/.test(heroHtml) && heroHtml.indexOf("heroPlayBtn") === -1);
+var roomGroups = JSON.parse(fs.readFileSync("src/data/rooms.json", "utf8"))
+  .filter(function (room) { return !room.comingSoon; }).map(function (room) { return room.group; });
+ok("rooms — quick list is on the page and every room has a short type",
+  partial("features/rooms/rooms").indexOf('id="rooms-index-list"') !== -1 &&
+  roomGroups.every(function (group) { return langFiles.vi["rooms.short." + group] && langFiles.en["rooms.short." + group]; }));
+var locationHtml = partial("features/location/location");
+["mar-03-view.webp", "mar-03-view-small.webp"].forEach(function (name) {
+  var file = "static/img/rooms/catalog/photos/scenes/" + name;
+  ok("location — " + name + " used and under 150 KB",
+    locationHtml.indexOf('="' + file + '"') !== -1 && fs.statSync(file).size < 150 * 1024);
+});
+ok("location — address stated once", locationHtml.split("228/6").length === 2 &&
+  !/228\/6/.test(langFiles.vi["location.intro"] + langFiles.en["location.intro"]));
+ok("nav — location in the desktop and the mobile menu",
+  partial("layout/chrome").split('href="#location"').length === 3);
 
 /* ── Report ──────────────────────────────────────────────────────────────── */
 console.log("\n\u2500\u2500 Results");

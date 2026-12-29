@@ -141,6 +141,10 @@
 }
 
 @media (width <= 768px) {
+  #cp12-wrap footer {
+    padding-inline: var(--sp-5);
+  }
+
   #cp12-wrap .footer-grid {
     grid-template-columns: 1fr;
     gap: var(--sp-7);

@@ -78,7 +78,7 @@
 }
 
 /* ── Shared card eyebrow — category label above a card title ──
- * Used by: .travel-cat (explore), .blog-card-cat (journal).
+ * Used by: .travel-cat (explore).
  * Apply .card-eyebrow as an additional class, or use the
  * feature-specific class + extend at the feature level for color. */
 

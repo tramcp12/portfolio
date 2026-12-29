@@ -12,7 +12,7 @@
     <title>Trạm CP12 — Homestay Đà Lạt</title>
     <meta
       name="description"
-      content="Trạm CP12 — nhà nghỉ phong cách tại Đà Lạt, Việt Nam. Phòng riêng giá từ 450.000 VND/đêm. Điểm dừng lý tưởng cho runner, khách du lịch solo và người yêu thiên nhiên. Từ 1.500m so với mực nước biển.">
+      content="Trạm CP12 — nhà nghỉ phong cách tại Đà Lạt, Việt Nam. Phòng riêng giá từ 450.000đ / đêm. Điểm dừng lý tưởng cho runner, khách du lịch solo và người yêu thiên nhiên. Từ 1.500m so với mực nước biển.">
     <meta property="og:type" content="website" >
     <meta
       property="og:title"
@@ -132,6 +132,12 @@
         <symbol id="i-slope" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c5 0 6 3 8 7s4 6 9 6"/><path d="m16.5 14.5 3.5 3.5-3.5 3.5"/></symbol>
         <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 18a9 9 0 1 1 15.6 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.2"/></symbol>
         <symbol id="i-flower" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5 9.5 6 12 3l2.5 3L17 3.5V8a5 5 0 0 1-10 0z"/><path d="M12 13v9M12 21c0-3 2-5 5.5-5 0 3-2 5-5.5 5zM12 21c0-3-2-5-5.5-5 0 3 2 5 5.5 5z"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.8 12.2 9.7-9.7M16 7l3 3M18.5 4.5l2 2"/></symbol>
+        <symbol id="i-luggage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M10 11v5M14 11v5M8 20v1.5M16 20v1.5"/></symbol>
+        <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="2"/><path d="M3 10h18M16 15h2M6 6l9-3 1 3"/></symbol>
+        <symbol id="i-calendar-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18M10 13.5l4 4M14 13.5l-4 4"/></symbol>
+        <symbol id="i-paw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4.5" r="2"/><circle cx="17.5" cy="8" r="2"/><circle cx="4.5" cy="8" r="2"/><path d="M11 11c-2.8 0-3.4 2.2-4.9 3.6C4.9 15.7 4.5 16.6 4.5 17.7A3 3 0 0 0 7.5 20.7c1.4 0 2.1-.7 3.5-.7s2.1.7 3.5.7a3 3 0 0 0 3-3c0-1.1-.4-2-1.6-3.1C14.4 13.2 13.8 11 11 11z"/></symbol>
       </svg>
 
       <!-- Section progress dots (desktop only) -->
@@ -243,6 +249,7 @@
           <li><a href="#explore" data-i18n="nav.explore">Explore</a></li>
           <li><a href="#about" data-i18n="nav.about">About</a></li>
           <li><a href="#policies" data-i18n="nav.policies">Policies</a></li>
+          <li><a href="#location" data-i18n="nav.location">Location</a></li>
           <li><a href="#journal" data-i18n="nav.journal">Journal</a></li>
           <li><a href="#book" class="nav-cta" data-i18n="nav.book">Book a Stay</a></li>
         </ul>
@@ -301,6 +308,7 @@
         <a href="#explore" data-i18n="nav.explore">Explore</a>
         <a href="#about" data-i18n="nav.about">About</a>
         <a href="#policies" data-i18n="nav.policies">Policies</a>
+        <a href="#location" data-i18n="nav.location">Location</a>
         <a href="#journal" data-i18n="nav.journal">Journal</a>
         <a href="#book" class="nav-mobile-cta" data-i18n="nav.book">Book a Stay</a>
         <hr class="nav-mobile-divider" aria-hidden="true">
@@ -363,23 +371,24 @@
             </p>
             <div class="hero-btns fade-up delay-3">
               <a href="#rooms" class="btn-primary" data-i18n="hero.exploreRooms">Explore Rooms</a>
-              <button
-                type="button"
-                class="btn-ghost hero-play-btn"
-                id="heroPlayBtn"
-                data-i18n="hero.watchVideo"
-              >Watch Welcome Video</button>
+              <a
+                href="https://zalo.me/84765679228"
+                class="btn-ghost hero-secondary-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="hero.zaloBtn"
+              >Message on Zalo</a>
             </div>
           </div>
 
-          <aside class="hero-glance-stat" data-i18n-aria-label="hero.glance.label" aria-label="Quick facts">
+          <aside class="hero-glance-stat" data-i18n-aria-label="hero.stat.aria" aria-label="Quick facts">
             <dl class="stat-box">
               <dt class="stat-label" data-i18n="hero.stat.roomTypes">Room Types</dt>
               <dd class="stat-num num">7</dd>
             </dl>
             <dl class="stat-box">
-              <dt class="stat-label" data-i18n="hero.stat.priceFrom">VND / night</dt>
-              <dd class="stat-num num">450K</dd>
+              <dt class="stat-label" data-i18n="hero.stat.priceFrom">From / night</dt>
+              <dd class="stat-num num" data-i18n="hero.stat.price">450,000 VND</dd>
             </dl>
             <dl class="stat-box">
               <dt class="stat-label" data-i18n="hero.stat.altitude">Altitude</dt>
@@ -439,7 +448,15 @@
             </div>
           </dl>
 
-          <!-- Rendered at runtime from #rooms-data JSON by cp12.js IIFE 1 -->
+          <!-- Links and cards are rendered at runtime from #rooms-data JSON by cp12.js IIFE 1 -->
+          <nav class="rooms-index" aria-labelledby="roomsIndexLabel">
+            <p class="rooms-index-head">
+              <strong id="roomsIndexLabel" data-i18n="rooms.index.label">Jump to a room</strong>
+              <span data-i18n="rooms.index.note">Price per night, Sunday to Thursday</span>
+            </p>
+            <ul id="rooms-index-list" class="rooms-index-list"></ul>
+          </nav>
+
           <div id="rooms-grid" class="rooms-grid"></div>
         </section>
 
@@ -450,7 +467,7 @@
           data-section="testimonials"
         >
           <div class="testimonials-inner cp12-reveal">
-            <div class="section-label section-label--light" aria-hidden="true" data-i18n="testimonials.label">
+            <div class="section-label section-label--left" aria-hidden="true" data-i18n="testimonials.label">
               What Guests Say
             </div>
             <h2 class="section-heading" id="testimonialsHeading" data-i18n-html="testimonials.heading">
@@ -733,7 +750,7 @@
                     <h3 class="explore-name" data-i18n="explore.card3.name">Đỉnh núi Langbiang</h3>
                     <p class="explore-type" data-i18n="explore.card3.cat">Trail running &middot; Mountain</p>
                   </div>
-                  <p class="explore-desc" data-i18n="explore.card3.highlight">A trail loop up Bà mountain, with the summit at 2,167 m. For something easier, take the road up Radar Peak.</p>
+                  <p class="explore-desc" data-i18n="explore.card3.highlight">A trail loop up Bà mountain, with the summit at 2,167 m. For something easier, take the road up Radar Peak. Ask before you go: the summit trail has been suspended for safety before.</p>
                   <dl class="explore-run">
                     <div class="explore-fact">
                       <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-loop"></use></svg><span data-i18n="explore.fact.loop">Loop</span></dt>
@@ -871,71 +888,115 @@
               Policies for a<br><em>peaceful stay.</em>
             </h3>
 
-            <ul class="rules-list">
+            <h4 class="rules-group" id="rules-booking" data-i18n="rules.group.booking">Booking and arrival</h4>
+            <ul class="rules-list" aria-labelledby="rules-booking">
               <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span data-i18n="rules.quiet.title">Quiet hours</span></h4>
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span data-i18n="rules.times.title">Check-in and check-out</span></h5>
+                <strong class="rule-key" data-i18n="rules.times.key">Check-in from 14:00, check-out by 12:00</strong>
+                <p class="rule-desc rule-desc--keep" data-i18n-html="rules.times.desc">For an early check-in or late check-out, message us first to arrange it.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-wallet"></use></svg><span data-i18n="rules.deposit.title">Deposit</span></h5>
+                <strong class="rule-key" data-i18n="rules.deposit.key">Paid by bank transfer to hold your room</strong>
+                <p class="rule-desc" data-i18n-html="rules.deposit.desc">It is a small deposit. Message us on Zalo or Facebook for details.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar-x"></use></svg><span data-i18n="rules.cancel.title">Cancellation</span></h5>
+                <strong class="rule-key" data-i18n="rules.cancel.key">Full refund when you cancel at least 48 hours ahead</strong>
+                <p class="rule-desc" data-i18n-html="rules.cancel.desc">To cancel, message us on Zalo or Facebook.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-luggage"></use></svg><span data-i18n="rules.luggage.title">Luggage storage</span></h5>
+                <strong class="rule-key" data-i18n="rules.luggage.key">Free until 18:00 on your check-out day</strong>
+                <p class="rule-desc" data-i18n-html="rules.luggage.desc">Just let us know beforehand.</p>
+              </li>
+            </ul>
+            <h4 class="rules-group" id="rules-stay" data-i18n="rules.group.stay">During your stay</h4>
+            <ul class="rules-list" aria-labelledby="rules-stay">
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-key"></use></svg><span data-i18n="rules.entry.title">Coming and going</span></h5>
+                <strong class="rule-key" data-i18n="rules.entry.key">No curfew, password on the door</strong>
+                <p class="rule-desc" data-i18n-html="rules.entry.desc">You get the password after check-in, for access 24/7. Please keep quiet when you come back late.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-moon"></use></svg><span data-i18n="rules.quiet.title">Quiet hours</span></h5>
                 <strong class="rule-key" data-i18n="rules.quiet.key">10:00 PM – 6:00 AM</strong>
                 <p class="rule-desc" data-i18n-html="rules.quiet.desc">Strictly enforced. Please <em>walk softly, speak gently, and smile sweetly</em>, and keep the volume low.</p>
               </li>
               <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bed"></use></svg><span data-i18n="rules.room.title">Your room</span></h4>
-                <strong class="rule-key" data-i18n="rules.room.key">Check-in from 14:00, check-out by 12:00</strong>
-                <p class="rule-desc" data-i18n-html="rules.room.desc">Turn off all electrical appliances when leaving.</p>
-              </li>
-              <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chair"></use></svg><span data-i18n="rules.furniture.title">Furniture and equipment</span></h4>
-                <strong class="rule-key" data-i18n="rules.furniture.key">Do not move without approval</strong>
-                <p class="rule-desc" data-i18n-html="rules.furniture.desc">Please get the host's approval first.</p>
-              </li>
-              <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-utensils"></use></svg><span data-i18n="rules.kitchen.title">Shared kitchen and BBQ area</span></h4>
-                <strong class="rule-key" data-i18n="rules.kitchen.key">200,000 VND cleaning fee if not left clean</strong>
-                <p class="rule-desc" data-i18n-html="rules.kitchen.desc">Please clean up immediately after use and return everything to its original place.</p>
-              </li>
-              <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg><span data-i18n="rules.karaoke.title">Karaoke and entertainment</span></h4>
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mic"></use></svg><span data-i18n="rules.karaoke.title">Karaoke and entertainment</span></h5>
                 <strong class="rule-key" data-i18n="rules.karaoke.key">Stops by 9:30 PM</strong>
-                <p class="rule-desc" data-i18n-html="rules.karaoke.desc">All karaoke and loud music must stop completely. Do not use any stimulants.</p>
+                <p class="rule-desc rule-desc--keep" data-i18n-html="rules.karaoke.desc">All karaoke and loud music must stop completely. Do not use any stimulants.</p>
               </li>
               <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-washer"></use></svg><span data-i18n="rules.laundry.title">Laundry</span></h4>
-                <strong class="rule-key" data-i18n="rules.laundry.key">50,000 VND per wash and dry</strong>
-                <p class="rule-desc" data-i18n-html="rules.laundry.desc">Please contact the host or receptionist.</p>
-              </li>
-              <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-no-smoking"></use></svg><span data-i18n="rules.smoking.title">Smoking</span></h4>
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-no-smoking"></use></svg><span data-i18n="rules.smoking.title">Smoking</span></h5>
                 <strong class="rule-key" data-i18n="rules.smoking.key">100% no smoking indoors</strong>
                 <p class="rule-desc" data-i18n-html="rules.smoking.desc">Outdoor areas only, and please keep them clean.</p>
               </li>
               <li class="rule">
-                <h4 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tree"></use></svg><span data-i18n="rules.garden.title">Garden and outdoor areas</span></h4>
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-utensils"></use></svg><span data-i18n="rules.kitchen.title">Shared kitchen and BBQ area</span></h5>
+                <strong class="rule-key" data-i18n="rules.kitchen.key">200,000 VND cleaning fee if not left clean</strong>
+                <p class="rule-desc" data-i18n-html="rules.kitchen.desc">Please clean up immediately after use and return everything to its original place.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-washer"></use></svg><span data-i18n="rules.laundry.title">Laundry</span></h5>
+                <strong class="rule-key" data-i18n="rules.laundry.key">50,000 VND per wash and dry</strong>
+                <p class="rule-desc" data-i18n-html="rules.laundry.desc">Please contact the host or receptionist.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-paw"></use></svg><span data-i18n="rules.pets.title">Pets</span></h5>
+                <strong class="rule-key" data-i18n="rules.pets.key">Welcome, please bring their own things</strong>
+                <p class="rule-desc" data-i18n-html="rules.pets.desc">There is a shared pet area.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bed"></use></svg><span data-i18n="rules.room.title">Your room</span></h5>
+                <strong class="rule-key" data-i18n="rules.room.key">Turn off all electrical appliances when leaving</strong>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-chair"></use></svg><span data-i18n="rules.furniture.title">Furniture and equipment</span></h5>
+                <strong class="rule-key" data-i18n="rules.furniture.key">Do not move without approval</strong>
+                <p class="rule-desc" data-i18n-html="rules.furniture.desc">Please get the host's approval first.</p>
+              </li>
+              <li class="rule">
+                <h5 class="rule-title"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tree"></use></svg><span data-i18n="rules.garden.title">Garden and outdoor areas</span></h5>
                 <strong class="rule-key" data-i18n="rules.garden.key">Do not pick flowers or branches</strong>
                 <p class="rule-desc" data-i18n-html="rules.garden.desc">Please respect our plants and landscaping. Clean up any trash after enjoying the outdoor spaces.</p>
               </li>
             </ul>
+            <!-- Phones only: policies.js folds the detail lines and shows this button -->
+            <button type="button" class="rules-toggle" aria-expanded="false" hidden>
+              <span class="rules-more" data-i18n="rules.more">Show more detail</span>
+              <span class="rules-less" data-i18n="rules.less">Show less detail</span>
+            </button>
           </div>
         </section>
 
         <section
-          class="faq-section sect-faq"
+          class="faq-section"
           id="faq"
           aria-labelledby="faqHeading"
           data-section="faq"
         >
           <div class="faq-inner cp12-reveal">
-            <div class="section-label section-label--light" aria-hidden="true" data-i18n="faq.label">
-              Common Questions
+            <div class="faq-head">
+              <div class="section-label section-label--left section-label--light" aria-hidden="true" data-i18n="faq.label">
+                Common Questions
+              </div>
+              <h2 class="section-heading" id="faqHeading" data-i18n-html="faq.heading">
+                Everything you <em>need to know.</em>
+              </h2>
             </div>
-            <h2 class="section-heading" id="faqHeading" data-i18n-html="faq.heading">
-              Everything you <em>need to know.</em>
-            </h2>
 
             <div class="faq-grid">
               <!-- Rendered by faq.js from faq.json -->
             </div>
+
+            <div class="faq-help">
+              <p data-i18n="faq.help.text">Can't find your question? Just ask us.</p>
+              <a href="https://zalo.me/84765679228" class="btn-outline btn-outline--on-light" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-message"></use></svg><span data-i18n="faq.help.btn">Message us on Zalo</span></a>
+            </div>
           </div>
         </section>
-
 
         <section
           class="location-section sect-location"
@@ -944,97 +1005,78 @@
           data-section="location"
         >
           <div class="location-inner">
-            <div class="section-label section-label--light" aria-hidden="true" data-i18n="location.label">
+            <div class="section-label section-label--left" aria-hidden="true" data-i18n="location.label">
               Find Us
             </div>
             <h2 class="section-heading" id="locationHeading" data-i18n-html="location.heading">
               At the edge of <em>the city.</em>
             </h2>
-            <p class="location-intro cp12-reveal" data-i18n="location.intro">
-              228/6 Đường Phù Đổng Thiên Vương, Lâm Viên - Đà Lạt, Lâm Đồng, Việt Nam — 4 km from the center, 11 minutes by car from the night market, and 1.8 km from the Thung Lũng Tình Yêu trail.
+            <p class="location-intro" data-i18n="location.intro">
+              4 km from the center, 11 minutes by car from the night market, and 1.8 km from the Thung Lũng Tình Yêu trail.
             </p>
 
-            <div class="location-grid cp12-reveal">
-
-              <div class="location-distances">
-                <div class="distance-card">
-                  <span class="dist-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-city"></use></svg></span>
-                  <div class="dist-info">
-                    <span class="dist-name" data-i18n="location.dalat.name">Đà Lạt city center (Đà Lạt Market)</span>
-                    <span class="dist-value" data-i18n="location.dalat.dist">~4.1 km</span>
-                    <span class="dist-time" data-i18n="location.dalat.time">12 min by car</span>
-                  </div>
-                </div>
-                <div class="distance-card">
-                  <span class="dist-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-runner"></use></svg></span>
-                  <div class="dist-info">
-                    <span class="dist-name" data-i18n="location.trail.name">Thung Lũng Tình Yêu trail (Valley of Love)</span>
-                    <span class="dist-value" data-i18n="location.trail.dist">~1.8 km</span>
-                    <span class="dist-time" data-i18n="location.trail.time">24 min walk, route about 12 km</span>
-                  </div>
-                </div>
-                <div class="distance-card">
-                  <span class="dist-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg></span>
-                  <div class="dist-info">
-                    <span class="dist-name" data-i18n="location.market.name">Night Market</span>
-                    <span class="dist-value" data-i18n="location.market.dist">~3.9 km</span>
-                    <span class="dist-time" data-i18n="location.market.time">11 min by car</span>
-                  </div>
-                </div>
-                <div class="distance-card">
-                  <span class="dist-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-waves"></use></svg></span>
-                  <div class="dist-info">
-                    <span class="dist-name" data-i18n="location.lake.name">Hồ Xuân Hương</span>
-                    <span class="dist-value" data-i18n="location.lake.dist">~3.4 km</span>
-                    <span class="dist-time" data-i18n="location.lake.time">45 min walk</span>
-                  </div>
-                </div>
-                <div class="distance-card">
-                  <span class="dist-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bus"></use></svg></span>
-                  <div class="dist-info">
-                    <span class="dist-name" data-i18n="location.bus.name">Nearest bus stop</span>
-                    <span class="dist-value" data-i18n="location.bus.dist">~550 m</span>
-                    <span class="dist-time" data-i18n="location.bus.time">8 min walk</span>
-                  </div>
-                </div>
-                <div class="distance-card">
-                  <span class="dist-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plane"></use></svg></span>
-                  <div class="dist-info">
-                    <span class="dist-name" data-i18n="location.airport.name">Liên Khương Airport</span>
-                    <span class="dist-value" data-i18n="location.airport.dist">~32 km</span>
-                    <span class="dist-time" data-i18n="location.airport.time">44 min by car</span>
-                  </div>
+            <div class="location-grid">
+              <div class="location-place">
+                <figure class="location-print">
+                  <div
+                    class="location-photo cp12-lazy"
+                    role="img"
+                    aria-label="Rooftops, greenhouses and mountains seen from room Mar 03"
+                    data-i18n-aria-label="location.photoLabel"
+                    data-bg="static/img/rooms/catalog/photos/scenes/mar-03-view.webp"
+                    data-bg-small="static/img/rooms/catalog/photos/scenes/mar-03-view-small.webp"
+                  ></div>
+                  <figcaption data-i18n="location.photoCaption">Seen from room Mar 03</figcaption>
+                </figure>
+                <div class="location-find">
+                  <address data-i18n="location.address">
+                    228/6 Đường Phù Đổng Thiên Vương,
+                    Lâm Viên - Đà Lạt, Lâm Đồng, Việt Nam
+                  </address>
+                  <a
+                    href="https://maps.app.goo.gl/9VyG6C782t5F1vPw6"
+                    class="btn-outline btn-outline--on-light"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  ><span data-i18n="location.mapBtn">Open in Google Maps</span><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg></a>
                 </div>
               </div>
 
-              <div class="location-map-block">
-                <a
-                  href="https://maps.app.goo.gl/9VyG6C782t5F1vPw6"
-                  class="location-map-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View Trạm CP12 location on Google Maps"
-                  data-i18n-aria-label="location.mapLinkLabel"
-                >
-                  <div class="location-map-placeholder" role="img" aria-hidden="true">
-                    <span class="map-pin-icon" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg></span>
-                    <address class="map-address">
-                      228/6 Đường Phù Đổng<br>
-                      Thiên Vương, Lâm Viên<br>
-                      Đà Lạt, Lâm Đồng
-                    </address>
-                  </div>
-                  <span class="btn-outline btn-outline--on-light location-map-btn">
-                    <span data-i18n="location.mapBtn">Open in Google Maps</span>
-                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
-                  </span>
-                </a>
-              </div>
-
+              <dl class="location-distances">
+                <div class="dist-row">
+                  <dt class="dist-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-city"></use></svg><span data-i18n="location.dalat.name">Đà Lạt city center (Đà Lạt Market)</span></dt>
+                  <dd class="dist-value" data-i18n="location.dalat.dist">~4.1 km</dd>
+                  <dd class="dist-time" data-i18n="location.dalat.time">12 min by car</dd>
+                </div>
+                <div class="dist-row">
+                  <dt class="dist-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-runner"></use></svg><span data-i18n="location.trail.name">Thung Lũng Tình Yêu trail (Valley of Love)</span></dt>
+                  <dd class="dist-value" data-i18n="location.trail.dist">~1.8 km</dd>
+                  <dd class="dist-time" data-i18n="location.trail.time">24 min walk, route about 12 km</dd>
+                </div>
+                <div class="dist-row">
+                  <dt class="dist-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-cart"></use></svg><span data-i18n="location.market.name">Night Market</span></dt>
+                  <dd class="dist-value" data-i18n="location.market.dist">~3.9 km</dd>
+                  <dd class="dist-time" data-i18n="location.market.time">11 min by car</dd>
+                </div>
+                <div class="dist-row">
+                  <dt class="dist-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-waves"></use></svg><span data-i18n="location.lake.name">Hồ Xuân Hương</span></dt>
+                  <dd class="dist-value" data-i18n="location.lake.dist">~3.4 km</dd>
+                  <dd class="dist-time" data-i18n="location.lake.time">45 min walk</dd>
+                </div>
+                <div class="dist-row">
+                  <dt class="dist-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bus"></use></svg><span data-i18n="location.bus.name">Nearest bus stop</span></dt>
+                  <dd class="dist-value" data-i18n="location.bus.dist">~550 m</dd>
+                  <dd class="dist-time" data-i18n="location.bus.time">8 min walk</dd>
+                </div>
+                <div class="dist-row">
+                  <dt class="dist-name"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plane"></use></svg><span data-i18n="location.airport.name">Liên Khương Airport</span></dt>
+                  <dd class="dist-value" data-i18n="location.airport.dist">~32 km</dd>
+                  <dd class="dist-time" data-i18n="location.airport.time">44 min by car</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </section>
-
 
 
         <!-- Blog / Journal -->
@@ -1052,101 +1094,77 @@
               <h2 class="blog-heading" id="journalHeading" data-i18n-html="journal.heading">
                 Stories from <em>the trail.</em>
               </h2>
-              <p class="blog-subtext" data-i18n="journal.subtext">
-                Local insights, runner guides, hidden spots, and honest travel
-                advice — straight from the CP12 team and the people who've
-                stayed with us.
-              </p>
+              <p class="blog-subtext" data-i18n="journal.subtext">Three short guides to help you plan the trip: where to run, staying at Trạm on your own, and where to go in a day.</p>
             </div>
             <div class="blog-grid">
               <article class="blog-card large">
                 <div
-                  class="blog-card-img"
+                  class="blog-photo blog-photo--hill-loop cp12-lazy"
                   role="img"
-                  aria-label="Pine forest trail at dawn"
-                >
-                  <div class="room-img-bg bi1"></div>
-                </div>
+                  aria-label="The Cầu Đất tea hills in the mist"
+                  data-i18n-aria-label="journal.card1.photo"
+                  data-bg="static/img/travel/hill-loop-large.webp"
+                  data-bg-small="static/img/travel/hill-loop-small.webp"
+                ></div>
                 <div class="blog-card-body">
-                  <p class="blog-card-cat" data-i18n="journal.card1.cat">Running Guide</p>
-                  <h3 class="blog-card-title" data-i18n="journal.card1.title">
-                    Dalat for Runners: Your Complete Trail Guide from Trạm CP12
-                  </h3>
-                  <div class="blog-card-meta">
-                    <span class="blog-card-date">May 2026</span>
-                    <span class="blog-card-read">5 min read</span>
-                  </div>
-                  <p class="blog-card-excerpt" data-i18n="journal.card1.excerpt">
-                    Dalat is trail running's best-kept secret in Southeast Asia —
-                    1,500m altitude, cool air year-round, and 50km of singletrack
-                    within 30 minutes of CP12. Here's every route, graded.
-                  </p>
-                  <a href="#book" class="blog-link">
-                    <span data-i18n="journal.readMore">Read More</span>
-                    <span class="sr-only">about Dalat trail running guide</span>
-                  </a>
+                  <p class="blog-card-cat" data-i18n="journal.card1.cat">Running guide</p>
+                  <h3 class="blog-card-title" data-i18n="journal.card1.title">Pick a run that suits you, from Trạm</h3>
+                  <p class="blog-card-excerpt" data-i18n="journal.card1.excerpt">Five runs in Đà Lạt, from a gentle 5 km lake loop to a 33.3 km loop in the Cầu Đất tea hills. With the distance and travel time from Trạm to each one.</p>
+                  <a href="#nhat-ky-chay-bo" class="blog-link" aria-haspopup="dialog" hidden><span data-i18n="journal.readMore">Read the guide</span><span class="sr-only">: <span data-i18n="journal.card1.title">Pick a run that suits you, from Trạm</span></span></a>
                 </div>
               </article>
 
               <article class="blog-card">
                 <div
-                  class="blog-card-img"
+                  class="blog-photo blog-photo--room-key cp12-lazy"
                   role="img"
-                  aria-label="Solo traveler at CP12 common area"
-                >
-                  <div class="room-img-bg bi2"></div>
-                </div>
+                  aria-label="Room key in the door of room Sep 09"
+                  data-i18n-aria-label="journal.card2.photo"
+                  data-bg="static/img/journal/room-key-large.webp"
+                  data-bg-small="static/img/journal/room-key-small.webp"
+                ></div>
                 <div class="blog-card-body">
-                  <p class="blog-card-cat" data-i18n="journal.card2.cat">Solo Travel</p>
-                  <h3 class="blog-card-title" data-i18n="journal.card2.title">
-                    How to Feel at Home at Trạm CP12
-                  </h3>
-                  <div class="blog-card-meta">
-                    <span class="blog-card-date">June 2026</span>
-                    <span class="blog-card-read">4 min read</span>
-                  </div>
-                  <p class="blog-card-excerpt" data-i18n="journal.card2.excerpt">
-                    There's a particular kind of freedom in traveling alone. When
-                    you want company, you can run with the Trạm group around Hồ
-                    Xuân Hương.
-                  </p>
-                  <a href="#book" class="blog-link">
-                    <span data-i18n="journal.readMore">Read More</span>
-                    <span class="sr-only">about solo travel at CP12</span>
-                  </a>
+                  <p class="blog-card-cat" data-i18n="journal.card2.cat">Travelling solo</p>
+                  <h3 class="blog-card-title" data-i18n="journal.card2.title">Your first stay at Trạm on your own</h3>
+                  <p class="blog-card-excerpt" data-i18n="journal.card2.excerpt">Check-in, the door password, quiet hours, the shared kitchen, and where to leave your bags after check-out.</p>
+                  <a href="#nhat-ky-o-mot-minh" class="blog-link" aria-haspopup="dialog" hidden><span data-i18n="journal.readMore">Read the guide</span><span class="sr-only">: <span data-i18n="journal.card2.title">Your first stay at Trạm on your own</span></span></a>
                 </div>
               </article>
 
               <article class="blog-card">
                 <div
-                  class="blog-card-img"
+                  class="blog-photo blog-photo--night-market cp12-lazy"
                   role="img"
-                  aria-label="Hidden café alley in Đà Lạt"
-                >
-                  <div class="room-img-bg bi3"></div>
-                </div>
+                  aria-label="The square by Đà Lạt market at night"
+                  data-i18n-aria-label="journal.card3.photo"
+                  data-bg="static/img/travel/night-market-large.webp"
+                  data-bg-small="static/img/travel/night-market-small.webp"
+                ></div>
                 <div class="blog-card-body">
-                  <p class="blog-card-cat" data-i18n="journal.card3.cat">Local Secrets</p>
-                  <h3 class="blog-card-title" data-i18n="journal.card3.title">
-                    Dalat's Hidden Gems: Beyond the Tourist Trail
-                  </h3>
-                  <div class="blog-card-meta">
-                    <span class="blog-card-date">July 2026</span>
-                    <span class="blog-card-read">6 min read</span>
-                  </div>
-                  <p class="blog-card-excerpt" data-i18n="journal.card3.excerpt">
-                    Skip the brochures. Our team reveals hidden cafés,
-                    backstreet food stalls, and underground arts you won't find
-                    on TripAdvisor.
-                  </p>
-                  <a href="#book" class="blog-link">
-                    <span data-i18n="journal.readMore">Read More</span>
-                    <span class="sr-only">about Đà Lạt hidden gems</span>
-                  </a>
+                  <p class="blog-card-cat" data-i18n="journal.card3.cat">One-day plan</p>
+                  <h3 class="blog-card-title" data-i18n="journal.card3.title">A day near Trạm: lake, flower garden, night market</h3>
+                  <p class="blog-card-excerpt" data-i18n="journal.card3.excerpt">Run a loop of the lake in the morning, see the flower garden next, and eat bánh tráng nướng at night. All three are under 4 km from Trạm.</p>
+                  <a href="#nhat-ky-mot-ngay" class="blog-link" aria-haspopup="dialog" hidden><span data-i18n="journal.readMore">Read the guide</span><span class="sr-only">: <span data-i18n="journal.card3.title">A day near Trạm: lake, flower garden, night market</span></span></a>
                 </div>
               </article>
             </div>
           </div>
+
+          <!-- Reading panel: journal.js fills it from #journal-data. Without JS the
+               cards stand on their own, because journal.js also shows their links. -->
+          <dialog id="cp12-article" class="article" aria-labelledby="cp12-article-title">
+            <div class="article-bar">
+              <button type="button" class="article-lang" data-i18n="journal.switchLang">Tiếng Việt</button>
+              <button type="button" class="article-close" data-i18n-aria-label="journal.close" aria-label="Close the guide"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-x"></use></svg></button>
+            </div>
+            <div class="article-photo" role="img" aria-label="The Cầu Đất tea hills in the mist"></div>
+            <div class="article-body">
+              <p class="article-cat"></p>
+              <h2 class="article-title" id="cp12-article-title">Pick a run that suits you, from Trạm</h2>
+              <div class="article-content"></div>
+              <div class="article-actions"></div>
+            </div>
+          </dialog>
         </section>
 
         <!-- CTA -->
@@ -1208,7 +1226,7 @@
 
 
       <!-- Footer -->
-      <footer aria-label="Site footer">
+      <footer aria-label="Site footer" data-i18n-aria-label="footer.label">
         <div class="footer-grid">
           <!-- Brand column: logo · tagline · socials -->
           <div class="footer-brand">
@@ -1218,13 +1236,14 @@
               solo travelers find their people, runners find their trails, and
               everyone finds a home away from home.
             </p>
-            <nav class="footer-socials" aria-label="Social links">
+            <nav class="footer-socials" aria-label="Social links" data-i18n-aria-label="footer.socials">
               <a
                 href="https://www.facebook.com/tramcp12"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="social-link"
                 aria-label="CP12 on Facebook"
+                data-i18n-aria-label="footer.social.facebook"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" /></svg>
               </a>
@@ -1234,6 +1253,7 @@
                 rel="noopener noreferrer"
                 class="social-link"
                 aria-label="CP12 on Instagram"
+                data-i18n-aria-label="footer.social.instagram"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" /></svg>
               </a>
@@ -1243,6 +1263,7 @@
                 rel="noopener noreferrer"
                 class="social-link"
                 aria-label="CP12 on YouTube"
+                data-i18n-aria-label="footer.social.youtube"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" /></svg>
               </a>
@@ -1252,6 +1273,7 @@
                 rel="noopener noreferrer"
                 class="social-link"
                 aria-label="CP12 on TikTok"
+                data-i18n-aria-label="footer.social.tiktok"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" /></svg>
               </a>
@@ -1260,13 +1282,13 @@
 
           <!-- Navigate column -->
           <div class="footer-col">
-            <span class="footer-col-title" data-i18n="footer.col.navigate">Navigate</span>
+            <span class="footer-col-title" data-i18n="footer.col.navigate">On this page</span>
             <ul class="footer-links">
-              <li><a href="#rooms" data-i18n="footer.link.rooms">Our Rooms</a></li>
+              <li><a href="#rooms" data-i18n="footer.link.rooms">Rooms</a></li>
               <li><a href="#explore" data-i18n="footer.link.explore">Explore Đà Lạt</a></li>
               <li><a href="#about" data-i18n="footer.link.aboutCP12">About CP12</a></li>
               <li><a href="#journal" data-i18n="footer.link.journal">The Journal</a></li>
-              <li><a href="#faq" data-i18n="footer.link.faq">FAQ</a></li>
+              <li><a href="#faq" data-i18n="footer.link.faq">Common questions</a></li>
             </ul>
           </div>
 
@@ -1289,11 +1311,11 @@
 
           <!-- Connect column -->
           <div class="footer-col">
-            <span class="footer-col-title" data-i18n="footer.col.connect">Connect</span>
+            <span class="footer-col-title" data-i18n="footer.col.connect">Contact</span>
             <ul class="footer-links">
-              <li><a href="tel:+84765679228">+84 765 679 228</a></li>
+              <li><a href="tel:+84765679228">+84 76 567 9228</a></li>
               <li><a href="mailto:cp12tramdungchill@gmail.com">cp12tramdungchill@gmail.com</a></li>
-              <li><a href="https://zalo.me/84765679228" target="_blank" rel="noopener noreferrer">Zalo Message</a></li>
+              <li><a href="https://zalo.me/84765679228" target="_blank" rel="noopener noreferrer" data-i18n="footer.link.zalo">Message on Zalo</a></li>
               <li><a href="#book" data-i18n="footer.link.book">Book a Stay</a></li>
             </ul>
           </div>
@@ -1382,11 +1404,11 @@
     <!-- /#cp12-wrap -->
 
     <script id="lang-vi-data" type="application/json">
-    {"skip.nav":"Chuyển đến nội dung","nav.nextSection":"Cuộn xuống mục tiếp theo","nav.openMenu":"Mở menu điều hướng","nav.closeMenu":"Đóng menu điều hướng","nav.dots":"Các mục trang","nav.dot.home":"Về đầu trang","nav.dot.home.label":"Đầu trang","nav.dot.rooms":"Đến phần phòng","nav.dot.rooms.label":"Phòng","nav.dot.explore":"Đến phần khám phá","nav.dot.explore.label":"Khám phá","nav.dot.about":"Đến phần giới thiệu","nav.dot.about.label":"Giới thiệu","nav.dot.journal":"Đến phần nhật ký","nav.dot.journal.label":"Nhật ký","nav.dot.book":"Đến phần đặt phòng","nav.dot.book.label":"Đặt phòng","nav.dot.testimonials":"Đến đánh giá khách","nav.dot.testimonials.label":"Đánh giá","nav.dot.location":"Đến vị trí","nav.dot.location.label":"Vị trí","nav.dot.faq":"Đến câu hỏi thường gặp","nav.dot.faq.label":"Hỏi đáp","nav.rooms":"Phòng","nav.explore":"Khám Phá","nav.about":"Giới Thiệu","nav.policies":"Quy định","nav.journal":"Nhật Ký","nav.book":"Đặt Phòng","nav.lang.label":"Switch to English","hero.tag":"Homestay · Đà Lạt · Tây Nguyên · Việt Nam","hero.title":"Nơi<br>lữ hành<em>tìm thấy nhà.<\/em>","hero.subtitle":"Homestay cho vận động viên trail giữa núi rừng mờ sương Đà Lạt. Độ cao 1.500m, phòng từ 450.000 VND/đêm, và đội ngũ hiểu ngôn ngữ của bạn — dù là vert, cà phê, hay cả hai.","hero.exploreRooms":"Xem Phòng","hero.watchVideo":"Xem Video Chào Mừng","hero.stat.roomTypes":"Loại Phòng","hero.stat.priceFrom":"VND / đêm","hero.stat.altitude":"Độ Cao","hero.stat.aria":"Thông tin nhanh","hero.scroll":"Cuộn","rooms.label":"Không Gian Của Chúng Tôi","rooms.heading":"Một phòng cho mọi<br><em>loại du khách.<\/em>","rooms.intro":"Mỗi không gian tại Trạm CP12 đều được thiết kế có chủ đích. Vật liệu tự nhiên, thủ công địa phương và ánh sáng khiến bạn muốn ở lại thêm một đêm nữa.","rooms.viewPhotos":"Xem {n} ảnh","rooms.comingSoon":"Sắp có","rooms.weekday":"Chủ nhật đến thứ 5","rooms.weekend":"Thứ 6, 7, lễ, Tết","rooms.perNight":"/ đêm","rooms.type.single-balcony":"Phòng đơn có ban công","rooms.type.double":"Phòng đôi có ban công","rooms.type.single":"Phòng đơn không ban công","rooms.type.single-outside":"Phòng đơn, toilet ngoài phòng","rooms.fact.guests":"Sức chứa","rooms.fact.toilet":"Toilet","rooms.fact.balcony":"Ban công","rooms.fact.window":"Cửa sổ","rooms.fact.furniture":"Trong phòng","rooms.fact.bestFor":"Hợp với","rooms.poster":"Xem lớn","rooms.posterAlt":"Poster phòng {name}: {type}, giá {weekday} chủ nhật đến thứ 5, {weekend} thứ 6, 7, lễ, Tết","rooms.morePhotos":"còn {n} ảnh nữa","rooms.common.included.label":"Phòng nào cũng có","rooms.common.included":"WiFi. Dùng chung bếp, bãi nướng và bãi đỗ vừa xe 7 chỗ.","rooms.common.notIncluded.label":"Lưu ý","rooms.common.notIncluded":"Phòng không có máy lạnh. Giá không bao gồm bữa sáng.","rooms.common.price.label":"Giá","rooms.common.price":"Tính theo đêm. Giảm 10% khi đặt từ 3 ngày. Không phụ thu khi ở đủ số khách tối đa.","rooms.common.times.label":"Nhận và trả phòng","rooms.common.times":"Nhận phòng từ 14:00, trả phòng trước 12:00.","rooms.common.beds.label":"Giường","rooms.common.beds":"Giường king, mỗi giường cho 2 khách. Cần giường phụ, báo trước khi đặt phòng, không phụ thu.","explore.label":"Từ Cửa Nhà Chúng Tôi","explore.heading":"Khách khám phá <em>quanh đây.<\/em>","explore.filter.all":"Tất cả","explore.filter.running":"Chạy bộ","explore.filter.food":"Ẩm thực","explore.filter.nature":"Thiên nhiên","explore.filter.aria":"Lọc địa điểm theo loại","explore.runnersPick":"Runner hay chọn","explore.diff.easy":"Dễ","explore.diff.medium":"Trung bình","explore.diff.hard":"Khó","explore.diff.easyMed":"Dễ–vừa","explore.fact.from":"Từ Trạm","explore.fact.loop":"Vòng chạy","explore.fact.down":"Chạy xuống dốc","explore.fact.climb":"Leo dốc","explore.fact.diff":"Độ khó","explore.fact.see":"Có gì","explore.fact.try":"Nên thử","explore.card1.cat":"Chạy bộ · Quanh hồ","explore.card1.name":"Hồ Xuân Hương","explore.card1.dist":"3,4 km","explore.card1.time":"10 phút ô tô","explore.card1.run":"5 km","explore.card1.highlight":"Một vòng nhẹ nhàng quanh hồ, hợp để chạy buổi sáng. Nhóm Trạm cũng chạy ở đây, nhắn chúng tôi để hỏi buổi gần nhất.","explore.card2.cat":"Thiên nhiên · Nhiếp ảnh","explore.card2.name":"Vườn hoa thành phố Đà Lạt","explore.card2.dist":"3,0 km","explore.card2.time":"9 phút ô tô","explore.card2.see":"Cẩm tú cầu, hoa lan, hoa hồng","explore.card2.highlight":"Công viên hoa nhìn ra hồ Xuân Hương, có hàng trăm loài hoa.","explore.card3.cat":"Chạy trail · Núi","explore.card3.name":"Đỉnh núi Langbiang","explore.card3.dist":"9,3 km","explore.card3.time":"19 phút ô tô đến chân núi","explore.card3.run":"10,6 km","explore.card3.climb":"717 m","explore.card3.highlight":"Vòng chạy trail lên núi Bà, đỉnh cao 2.167 m. Muốn nhẹ hơn thì có đường lên đỉnh Radar.","explore.card4.cat":"Ẩm thực và văn hóa","explore.card4.name":"Chợ đêm thành phố Đà Lạt","explore.card4.dist":"3,9 km","explore.card4.time":"11 phút ô tô","explore.card4.try":"Bánh tráng nướng, sữa đậu nành nóng","explore.card4.highlight":"Đồ ăn nóng giữa trời lạnh, hợp để ghé sau một ngày chạy hay leo núi.","explore.card5.cat":"Chạy trail · Đồi chè","explore.card5.name":"Đồi chè Cầu Đất Đà Lạt","explore.card5.dist":"25,7 km","explore.card5.time":"54 phút ô tô","explore.card5.run":"33,3 km","explore.card5.climb":"1.200 m","explore.card5.highlight":"Vòng chạy dài để tập cho Dalat Ultra Trail, từ đường đất êm đến những đoạn xuống dốc nhiều đá. Nên chạy sớm, trước khi nắng lên.","explore.card6.cat":"Thiền viện · Chạy trail","explore.card6.name":"Thiền viện Trúc Lâm Đà Lạt","explore.card6.dist":"9,2 km","explore.card6.time":"25 phút ô tô","explore.card6.run":"4 km","explore.card6.highlight":"Đi cáp treo lên thiền viện, rồi chạy đường rừng thông xuống lại thành phố. Nên đi sáng sớm, trước khi đông khách.","about.label":"Về CP12","about.accentLabel":"trên mực nước biển","about.photo.alt":"Cửa ban công phòng Mar 03 mở ra mái nhà Đà Lạt và dãy đồi phía xa","about.photo.caption":"Nhìn ra từ phòng Mar 03","about.heading":"Không chỉ là chỗ ngủ.<br>Mà là <em>trạm xuất phát.<\/em>","about.p1":"Trạm CP12 do người địa phương vận hành, dành cho người chạy trail và khách đi một mình. Bạn ngủ lại, sắp đồ rồi lên đường, ra đường mòn hay ra phố đều được.","about.perk1.title":"Kinh nghiệm đường mòn, chia sẻ miễn phí","about.perk1.desc":"Có bản đồ đường mòn vẽ tay kèm hồ sơ độ cao, mẹo chạy các Strava segment, và chủ nhà đã chạy hàng trăm km trên chính những đường này.","about.perk2.title":"Chỗ phục hồi sau buổi chạy","about.perk2.desc":"Có giá sấy đồ chạy, chỗ tráng nước lạnh và góc phục hồi với kem bôi cơ, trà thảo mộc.","about.perk3.title":"Chạy cùng nhóm Trạm","about.perk3.desc":"Nhóm chạy quanh Hồ Xuân Hương, khoảng 5 km, lịch linh hoạt nên bạn cứ nhắn chúng tôi để hỏi buổi gần nhất.","about.bookBtn":"Đặt phòng ngay","about.pullQuote.text":"Chúng tôi không bán giấc ngủ. Chúng tôi bán cảm giác thức giấc giữa lưng chừng núi.","about.pullQuote.author":"— CP12 Team","journal.label":"Nhật Ký CP12","journal.heading":"Những câu chuyện <em>từ đường mòn.<\/em>","journal.subtext":"Hiểu biết địa phương, hướng dẫn chạy bộ, địa điểm ẩn và lời khuyên du lịch thực tế — thẳng từ đội CP12 và những người đã ở cùng chúng tôi.","journal.card1.cat":"Hướng Dẫn Chạy Bộ","journal.card1.title":"Đà Lạt cho Runners: Hướng Dẫn Đường Mòn Hoàn Chỉnh từ Trạm CP12","journal.card1.excerpt":"Đà Lạt là bí mật trail running được giữ kỹ nhất Đông Nam Á — độ cao 1.500m, khí hậu mát quanh năm và hơn 50km singletrack trong vòng 30 phút. Đây là tất cả các cung đường, được phân loại.","journal.card2.cat":"Du Lịch Solo","journal.card2.title":"Cách Cảm Thấy Như Ở Nhà tại Trạm CP12","journal.card2.excerpt":"Có một loại tự do đặc biệt khi đi du lịch một mình. Khi muốn có bạn đồng hành, bạn có thể chạy cùng nhóm Trạm quanh Hồ Xuân Hương.","journal.card3.cat":"Bí Mật Địa Phương","journal.card3.title":"Những Viên Ngọc Ẩn của Đà Lạt: Vượt Ra Ngoài Đường Mòn Du Lịch","journal.card3.excerpt":"Bỏ qua các brochure. Đội của chúng tôi tiết lộ những quán cà phê ẩn, hàng ăn vỉa hè và nghệ thuật ngầm mà bạn sẽ không tìm thấy trên TripAdvisor.","journal.readMore":"Đọc Thêm","cta.label":"Sẵn Sàng?","cta.title":"Núi non đang<br><em>đợi bạn.<\/em>","cta.sub":"Dù bạn đang theo đuổi đường mòn, tìm kiếm bình yên, hay chỉ muốn một tách cà phê thật ngon — Trạm CP12 luôn sẵn sàng đón bạn. Phòng riêng từ 450.000 VND/đêm.","cta.step1.title":"Nhắn tin cho chúng tôi","cta.step1.desc":"Facebook, Zalo, email hay điện thoại — chúng tôi phản hồi trong 2 tiếng","cta.step2.title":"Xác nhận ngày của bạn","cta.step2.desc":"Chúng tôi giữ phòng với yêu cầu đặt cọc là bắt buộc","cta.step3.title":"Đến & nhận phòng","cta.step3.desc":"Từ 14:00 · Trả phòng trước 12:00","cta.bookBtn":"Đặt Phòng","cta.facebookBtn":"Facebook","cta.zaloBtn":"Zalo","cta.callBtn":"Gọi điện","cta.zalo.label":"Nhắn Zalo","cta.zalo.contact":"+84 76 567 9228","cta.zalo.reply":"Phản hồi nhanh nhất","cta.phone.label":"Gọi Trực Tiếp","cta.phone.contact":"+84 76 567 9228","cta.phone.reply":"Hỗ trợ 24/7","cta.email.label":"Gửi Email","cta.email.contact":"cp12tramdungchill@gmail.com","cta.email.reply":"Phản hồi trong 12h","cta.practical.deposit":"Cần đặt cọc giữ phòng","cta.practical.hours":"Nhận phòng: 14:00 | Trả phòng: 12:00","rules.label":"Nội Quy","rules.heading":"Quy định cho một<br><em>kỳ nghỉ yên bình.<\/em>","rules.quiet.title":"Giờ yên tĩnh","rules.quiet.key":"22:00 – 6:00","rules.quiet.desc":"Vui lòng <em>đi nhẹ nói khẽ cười duyên<\/em>, giữ âm lượng ở mức nhỏ.","rules.room.title":"Phòng nghỉ","rules.room.key":"Nhận phòng từ 14:00, trả phòng trước 12:00","rules.room.desc":"Tắt tất cả các thiết bị điện khi ra khỏi phòng.","rules.furniture.title":"Đồ dùng, nội thất","rules.furniture.key":"Không tự ý di chuyển","rules.furniture.desc":"Cần quản gia hoặc lễ tân đồng ý trước khi di chuyển.","rules.kitchen.title":"Bếp chung và khu BBQ","rules.kitchen.key":"Phí dọn dẹp 200.000 VND nếu không dọn sạch","rules.kitchen.desc":"Vui lòng dọn dẹp ngay sau khi sử dụng, để đồ đạc lại đúng vị trí cũ.","rules.karaoke.title":"Karaoke và giải trí","rules.karaoke.key":"Dừng trước 21:30","rules.karaoke.desc":"Tất cả karaoke và âm nhạc lớn phải dừng hoàn toàn. Không sử dụng các chất kích thích.","rules.laundry.title":"Giặt sấy","rules.laundry.key":"50.000 VND / lần giặt sấy","rules.laundry.desc":"Vui lòng liên hệ quản gia hoặc lễ tân.","rules.smoking.title":"Hút thuốc","rules.smoking.key":"Hoàn toàn không hút thuốc trong nhà","rules.smoking.desc":"Chỉ hút thuốc tại khu vực ngoài trời và vui lòng giữ vệ sinh chung.","rules.garden.title":"Sân vườn","rules.garden.key":"Không hái hoa, bẻ cành","rules.garden.desc":"Vui lòng giữ gìn cảnh quan. Dọn rác gọn gàng sau khi sử dụng khu vực ngoài trời.","footer.tagline":"Trạm xuất phát cho vận động viên trail giữa núi rừng mờ sương Đà Lạt — nơi du khách solo tìm được người bạn đồng hành, runners tìm được đường mòn và mọi người tìm thấy mái nhà thứ hai.","footer.col.rooms":"Phòng","footer.col.explore":"Khám Phá","footer.col.links":"Liên Kết Nhanh","footer.link.runningRoutes":"Đường Mòn Chạy Bộ","footer.link.foodMarkets":"Ẩm Thực & Chợ","footer.link.cultureNature":"Văn Hóa & Thiên Nhiên","footer.link.googleMaps":"Xem trên Google Maps","footer.link.aboutCP12":"Về CP12","footer.link.houseRules":"Giới Thiệu & Nội Quy","footer.link.journal":"Nhật Ký","footer.link.book":"Đặt Phòng","footer.bottom.made":"Được tạo ra với tình yêu ở Tây Nguyên","footer.room.jan01":"Jan 01","footer.room.feb02":"Feb 02","footer.room.mar03":"Mar 03","footer.room.aug08":"Aug 08","footer.room.sep09":"Sep 09","footer.room.oct10":"Oct 10","footer.room.nov11":"Nov 11","modal.title":"Phim Chào Đón CP12","modal.note":"Video sắp ra mắt — theo dõi Instagram của chúng tôi để xem hậu trường trong lúc chúng tôi đang chỉnh sửa!","modal.close":"Đóng video","panel.close":"Đóng chi tiết phòng","panel.prevPhoto":"Ảnh trước","panel.nextPhoto":"Ảnh tiếp theo","panel.bookBtn":"Đặt Phòng Này","panel.poster":"Poster","panel.posterCaption":"Poster phòng {name}","panel.photoCount":"Ảnh {n} / {total}","panel.regionLabel":"Chi tiết phòng","testimonials.label":"Khách Nói Gì","testimonials.heading":"Những câu chuyện từ <em>khách của chúng tôi.<\/em>","testimonials.source.google":"Google Reviews","testimonials.source.booking":"Booking.com","testimonials.seeAllBtn":"Xem tất cả đánh giá Google","testimonials.date.2025-10":"Tháng 10, 2025","testimonials.date.2025-11":"Tháng 11, 2025","location.label":"Tìm Chúng Tôi","location.heading":"Ở rìa <em>thành phố.<\/em>","location.intro":"228/6 Đường Phù Đổng Thiên Vương, Lâm Viên - Đà Lạt, Lâm Đồng, Việt Nam — cách trung tâm 4 km, cách chợ đêm 11 phút ô tô và cách đường mòn Thung Lũng Tình Yêu 1,8 km.","location.mapBtn":"Mở trong Google Maps","location.mapLinkLabel":"Xem vị trí Trạm CP12 trên Google Maps","location.dalat.name":"Trung tâm Đà Lạt (chợ Đà Lạt)","location.dalat.dist":"~4,1 km","location.dalat.time":"12 phút ô tô","location.trail.name":"Đường mòn Thung Lũng Tình Yêu","location.trail.dist":"~1,8 km","location.trail.time":"24 phút đi bộ, cung chạy khoảng 12 km","location.market.name":"Chợ đêm","location.market.dist":"~3,9 km","location.market.time":"11 phút ô tô","location.lake.name":"Hồ Xuân Hương","location.lake.dist":"~3,4 km","location.lake.time":"45 phút đi bộ","location.bus.name":"Trạm xe buýt gần nhất","location.bus.dist":"~550 m","location.bus.time":"8 phút đi bộ","location.airport.name":"Sân bay Liên Khương","location.airport.dist":"~32 km","location.airport.time":"44 phút ô tô","faq.label":"Câu Hỏi Thường Gặp","faq.heading":"Mọi thứ bạn <em>cần biết.<\/em>","faq.q1.question":"Có chỗ đỗ xe máy hay ô tô không?","faq.q1.answer":"Có — bãi đỗ xe máy và ô tô miễn phí ngay tại chỗ.","faq.q2.question":"Đà Lạt lạnh lắm, Trạm có nước nóng không?","faq.q2.answer":"Có — tất cả phòng đều có vòi sen nước nóng bình điện. Hoạt động tốt quanh năm.","faq.q3.question":"Giờ nhận phòng và trả phòng như thế nào?","faq.q3.answer":"Nhận phòng từ 14:00. Trả phòng trước 12:00. Nhận sớm hoặc trả muộn có thể đặt trước — nhắn tin cho chúng tôi nhé.","faq.q4.question":"Trạm có cho gửi hành lý sau khi trả phòng không?","faq.q4.answer":"Có — gửi hành lý miễn phí đến 18:00 ngày trả phòng. Cho chúng tôi biết trước nhé.","faq.q5.question":"Quy định đặt cọc và hủy phòng ra sao?","faq.q5.answer":"Chúng tôi giữ phòng với khoản đặt cọc nhỏ qua chuyển khoản. Hủy trước 48 giờ được hoàn tiền đầy đủ. Nhắn tin qua Zalo hoặc Facebook để biết thêm chi tiết.","faq.q6.question":"Trạm có cho thuê xe máy không?","faq.q6.answer":"Trạm không cho thuê xe máy trực tiếp, nhưng chúng tôi có thể cung cấp liên hệ của các đối tác cho thuê xe uy tín tại địa phương.","faq.q7.question":"Trạm có nhận khách đi cùng thú cưng không?","faq.q7.answer":"Có, chúng tôi chào đón thú cưng! Trạm có khu vực sinh hoạt chung cho thú cưng, nhưng bạn vui lòng tự chuẩn bị các vật dụng cá nhân cho bé nhé.","faq.q8.question":"Đi chơi về khuya có vào nhà được không?","faq.q8.answer":"Không có giờ giới nghiêm. Sau khi nhận phòng, bạn sẽ được cấp mật khẩu để có thể tự do ra vào homestay 24/7, nhưng vui lòng tránh làm ồn ảnh hưởng đến khu dân cư.","explore.routeBtn":"Chỉ đường","explore.empty":"Không có địa điểm nào trong mục này."}
+    {"skip.nav":"Chuyển đến nội dung","nav.nextSection":"Cuộn xuống mục tiếp theo","nav.openMenu":"Mở menu điều hướng","nav.closeMenu":"Đóng menu điều hướng","nav.dots":"Các mục trang","nav.dot.home":"Về đầu trang","nav.dot.home.label":"Đầu trang","nav.dot.rooms":"Đến phần phòng","nav.dot.rooms.label":"Phòng","nav.dot.explore":"Đến phần khám phá","nav.dot.explore.label":"Khám phá","nav.dot.about":"Đến phần giới thiệu","nav.dot.about.label":"Giới thiệu","nav.dot.journal":"Đến phần nhật ký","nav.dot.journal.label":"Nhật ký","nav.dot.book":"Đến phần đặt phòng","nav.dot.book.label":"Đặt phòng","nav.dot.testimonials":"Đến đánh giá khách","nav.dot.testimonials.label":"Đánh giá","nav.dot.location":"Đến vị trí","nav.dot.location.label":"Vị trí","nav.dot.faq":"Đến câu hỏi thường gặp","nav.dot.faq.label":"Hỏi đáp","nav.rooms":"Phòng","nav.explore":"Khám Phá","nav.about":"Giới Thiệu","nav.policies":"Quy định","nav.journal":"Nhật Ký","nav.location":"Vị trí","nav.book":"Đặt Phòng","nav.lang.label":"Switch to English","hero.tag":"Homestay · Đà Lạt · Tây Nguyên · Việt Nam","hero.title":"Nơi<br>lữ hành<em>tìm thấy nhà.<\/em>","hero.subtitle":"Homestay cho vận động viên trail giữa núi rừng mờ sương Đà Lạt. Độ cao 1.500m, phòng từ 450.000đ / đêm, và đội ngũ hiểu ngôn ngữ của bạn — dù là vert, cà phê, hay cả hai.","hero.exploreRooms":"Xem Phòng","hero.zaloBtn":"Nhắn Zalo","hero.stat.roomTypes":"Loại Phòng","hero.stat.priceFrom":"Giá từ / đêm","hero.stat.price":"450.000đ","hero.stat.altitude":"Độ Cao","hero.stat.aria":"Thông tin nhanh","hero.scroll":"Cuộn","rooms.label":"Không Gian Của Chúng Tôi","rooms.heading":"Một phòng cho mọi<br><em>loại du khách.<\/em>","rooms.intro":"Mỗi không gian tại Trạm CP12 đều được thiết kế có chủ đích. Vật liệu tự nhiên, thủ công địa phương và ánh sáng khiến bạn muốn ở lại thêm một đêm nữa.","rooms.viewPhotos":"Xem {n} ảnh","rooms.comingSoon":"Sắp có","rooms.weekday":"Chủ nhật đến thứ 5","rooms.weekend":"Thứ 6, 7, lễ, Tết","rooms.perNight":"/ đêm","rooms.type.single-balcony":"Phòng đơn có ban công","rooms.type.double":"Phòng đôi có ban công","rooms.type.single":"Phòng đơn không ban công","rooms.type.single-outside":"Phòng đơn, toilet ngoài phòng","rooms.short.single-balcony":"Đơn, có ban công","rooms.short.double":"Đôi, có ban công","rooms.short.single":"Đơn, không ban công","rooms.short.single-outside":"Đơn, toilet ngoài","rooms.index.label":"Đi tới phòng","rooms.index.note":"Giá mỗi đêm, chủ nhật đến thứ 5","rooms.index.from":"từ {price}","rooms.fact.guests":"Sức chứa","rooms.fact.toilet":"Toilet","rooms.fact.balcony":"Ban công","rooms.fact.window":"Cửa sổ","rooms.fact.furniture":"Trong phòng","rooms.fact.bestFor":"Hợp với","rooms.poster":"Xem lớn","rooms.posterAlt":"Poster phòng {name}: {type}, giá {weekday} chủ nhật đến thứ 5, {weekend} thứ 6, 7, lễ, Tết","rooms.morePhotos":"còn {n} ảnh nữa","rooms.common.included.label":"Phòng nào cũng có","rooms.common.included":"WiFi. Dùng chung bếp, bãi nướng và bãi đỗ vừa xe 7 chỗ.","rooms.common.notIncluded.label":"Lưu ý","rooms.common.notIncluded":"Phòng không có máy lạnh. Giá không bao gồm bữa sáng.","rooms.common.price.label":"Giá","rooms.common.price":"Tính theo đêm. Giảm 10% khi đặt từ 3 ngày. Không phụ thu khi ở đủ số khách tối đa.","rooms.common.times.label":"Nhận và trả phòng","rooms.common.times":"Nhận phòng từ 14:00, trả phòng trước 12:00.","rooms.common.beds.label":"Giường","rooms.common.beds":"Giường king, mỗi giường cho 2 khách. Cần giường phụ, báo trước khi đặt phòng, không phụ thu.","explore.label":"Từ Cửa Nhà Chúng Tôi","explore.heading":"Khách khám phá <em>quanh đây.<\/em>","explore.filter.all":"Tất cả","explore.filter.running":"Chạy bộ","explore.filter.food":"Ẩm thực","explore.filter.nature":"Thiên nhiên","explore.filter.aria":"Lọc địa điểm theo loại","explore.runnersPick":"Runner hay chọn","explore.diff.easy":"Dễ","explore.diff.medium":"Trung bình","explore.diff.hard":"Khó","explore.diff.easyMed":"Dễ–vừa","explore.fact.from":"Từ Trạm","explore.fact.loop":"Vòng chạy","explore.fact.down":"Chạy xuống dốc","explore.fact.climb":"Leo dốc","explore.fact.diff":"Độ khó","explore.fact.see":"Có gì","explore.fact.try":"Nên thử","explore.card1.cat":"Chạy bộ · Quanh hồ","explore.card1.name":"Hồ Xuân Hương","explore.card1.dist":"3,4 km","explore.card1.time":"10 phút ô tô","explore.card1.run":"5 km","explore.card1.highlight":"Một vòng nhẹ nhàng quanh hồ, hợp để chạy buổi sáng. Nhóm Trạm cũng chạy ở đây, nhắn chúng tôi để hỏi buổi gần nhất.","explore.card2.cat":"Thiên nhiên · Nhiếp ảnh","explore.card2.name":"Vườn hoa thành phố Đà Lạt","explore.card2.dist":"3,0 km","explore.card2.time":"9 phút ô tô","explore.card2.see":"Cẩm tú cầu, hoa lan, hoa hồng","explore.card2.highlight":"Công viên hoa nhìn ra hồ Xuân Hương, có hàng trăm loài hoa.","explore.card3.cat":"Chạy trail · Núi","explore.card3.name":"Đỉnh núi Langbiang","explore.card3.dist":"9,3 km","explore.card3.time":"19 phút ô tô đến chân núi","explore.card3.run":"10,6 km","explore.card3.climb":"717 m","explore.card3.highlight":"Vòng chạy trail lên núi Bà, đỉnh cao 2.167 m. Muốn nhẹ hơn thì có đường lên đỉnh Radar. Hỏi trước khi đi: đường lên đỉnh từng tạm dừng vì an toàn.","explore.card4.cat":"Ẩm thực và văn hóa","explore.card4.name":"Chợ đêm thành phố Đà Lạt","explore.card4.dist":"3,9 km","explore.card4.time":"11 phút ô tô","explore.card4.try":"Bánh tráng nướng, sữa đậu nành nóng","explore.card4.highlight":"Đồ ăn nóng giữa trời lạnh, hợp để ghé sau một ngày chạy hay leo núi.","explore.card5.cat":"Chạy trail · Đồi chè","explore.card5.name":"Đồi chè Cầu Đất Đà Lạt","explore.card5.dist":"25,7 km","explore.card5.time":"54 phút ô tô","explore.card5.run":"33,3 km","explore.card5.climb":"1.200 m","explore.card5.highlight":"Vòng chạy dài để tập cho Dalat Ultra Trail, từ đường đất êm đến những đoạn xuống dốc nhiều đá. Nên chạy sớm, trước khi nắng lên.","explore.card6.cat":"Thiền viện · Chạy trail","explore.card6.name":"Thiền viện Trúc Lâm Đà Lạt","explore.card6.dist":"9,2 km","explore.card6.time":"25 phút ô tô","explore.card6.run":"4 km","explore.card6.highlight":"Đi cáp treo lên thiền viện, rồi chạy đường rừng thông xuống lại thành phố. Nên đi sáng sớm, trước khi đông khách.","about.label":"Về CP12","about.accentLabel":"trên mực nước biển","about.photo.alt":"Cửa ban công phòng Mar 03 mở ra mái nhà Đà Lạt và dãy đồi phía xa","about.photo.caption":"Nhìn ra từ phòng Mar 03","about.heading":"Không chỉ là chỗ ngủ.<br>Mà là <em>trạm xuất phát.<\/em>","about.p1":"Trạm CP12 do người địa phương vận hành, dành cho người chạy trail và khách đi một mình. Bạn ngủ lại, sắp đồ rồi lên đường, ra đường mòn hay ra phố đều được.","about.perk1.title":"Kinh nghiệm đường mòn, chia sẻ miễn phí","about.perk1.desc":"Có bản đồ đường mòn vẽ tay kèm hồ sơ độ cao, mẹo chạy các Strava segment, và chủ nhà đã chạy hàng trăm km trên chính những đường này.","about.perk2.title":"Chỗ phục hồi sau buổi chạy","about.perk2.desc":"Có giá sấy đồ chạy, chỗ tráng nước lạnh và góc phục hồi với kem bôi cơ, trà thảo mộc.","about.perk3.title":"Chạy cùng nhóm Trạm","about.perk3.desc":"Nhóm chạy quanh Hồ Xuân Hương, khoảng 5 km, lịch linh hoạt nên bạn cứ nhắn chúng tôi để hỏi buổi gần nhất.","about.bookBtn":"Đặt phòng ngay","about.pullQuote.text":"Chúng tôi không bán giấc ngủ. Chúng tôi bán cảm giác thức giấc giữa lưng chừng núi.","about.pullQuote.author":"— CP12 Team","journal.label":"Nhật Ký CP12","journal.heading":"Những câu chuyện <em>từ đường mòn.<\/em>","journal.subtext":"Ba bài ngắn để bạn chuẩn bị chuyến đi: chạy ở đâu, ở Trạm một mình ra sao, một ngày đi những đâu.","journal.card1.cat":"Hướng dẫn chạy bộ","journal.card1.title":"Chọn cung chạy hợp sức từ Trạm","journal.card1.excerpt":"Năm cung chạy ở Đà Lạt, từ một vòng hồ 5 km nhẹ nhàng đến vòng 33,3 km ở đồi chè Cầu Đất. Có quãng đường và thời gian đi từ Trạm đến từng nơi.","journal.card1.photo":"Đồi chè Cầu Đất trong sương","journal.card2.cat":"Đi một mình","journal.card2.title":"Lần đầu ở Trạm một mình","journal.card2.excerpt":"Nhận phòng, mật khẩu cửa, giờ yên tĩnh, bếp chung và chỗ gửi hành lý sau khi trả phòng.","journal.card2.photo":"Chìa khóa cắm trên cửa phòng Sep 09","journal.card3.cat":"Lịch trình một ngày","journal.card3.title":"Một ngày gần Trạm: hồ, vườn hoa, chợ đêm","journal.card3.excerpt":"Sáng chạy một vòng hồ, sau đó xem vườn hoa, tối ăn bánh tráng nướng. Cả ba nơi đều cách Trạm chưa đến 4 km.","journal.card3.photo":"Quảng trường trước chợ Đà Lạt buổi tối","journal.readMore":"Đọc bài","journal.close":"Đóng bài viết","journal.switchLang":"English","cta.label":"Sẵn Sàng?","cta.title":"Núi non đang<br><em>đợi bạn.<\/em>","cta.sub":"Dù bạn đang theo đuổi đường mòn, tìm kiếm bình yên, hay chỉ muốn một tách cà phê thật ngon — Trạm CP12 luôn sẵn sàng đón bạn. Phòng riêng từ 450.000đ / đêm.","cta.step1.title":"Nhắn tin cho chúng tôi","cta.step1.desc":"Facebook, Zalo, email hay điện thoại — chúng tôi phản hồi trong 2 tiếng","cta.step2.title":"Xác nhận ngày của bạn","cta.step2.desc":"Chúng tôi giữ phòng với yêu cầu đặt cọc là bắt buộc","cta.step3.title":"Đến & nhận phòng","cta.step3.desc":"Từ 14:00 · Trả phòng trước 12:00","cta.bookBtn":"Đặt Phòng","cta.facebookBtn":"Facebook","cta.zaloBtn":"Zalo","cta.callBtn":"Gọi điện","cta.zalo.label":"Nhắn Zalo","cta.zalo.contact":"+84 76 567 9228","cta.zalo.reply":"Phản hồi nhanh nhất","cta.phone.label":"Gọi Trực Tiếp","cta.phone.contact":"+84 76 567 9228","cta.phone.reply":"Hỗ trợ 24/7","cta.email.label":"Gửi Email","cta.email.contact":"cp12tramdungchill@gmail.com","cta.email.reply":"Phản hồi trong 12h","cta.practical.deposit":"Cần đặt cọc giữ phòng","cta.practical.hours":"Nhận phòng: 14:00 | Trả phòng: 12:00","rules.label":"Nội Quy","rules.heading":"Quy định cho một<br><em>kỳ nghỉ yên bình.<\/em>","rules.group.booking":"Đặt phòng và nhận phòng","rules.group.stay":"Trong thời gian ở","rules.more":"Xem thêm chi tiết","rules.less":"Ẩn bớt chi tiết","rules.deposit.title":"Đặt cọc","rules.deposit.key":"Chuyển khoản tiền cọc để giữ phòng","rules.deposit.desc":"Một khoản cọc nhỏ. Nhắn Zalo hoặc Facebook để biết thêm chi tiết.","rules.cancel.title":"Hủy phòng","rules.cancel.key":"Hủy trước ít nhất 48 giờ được hoàn tiền đầy đủ","rules.cancel.desc":"Cần hủy, bạn nhắn chúng tôi qua Zalo hoặc Facebook.","rules.times.title":"Nhận và trả phòng","rules.times.key":"Nhận phòng từ 14:00, trả phòng trước 12:00","rules.times.desc":"Muốn nhận sớm hoặc trả muộn, bạn nhắn trước để chúng tôi sắp xếp.","rules.luggage.title":"Gửi hành lý","rules.luggage.key":"Miễn phí đến 18:00 ngày trả phòng","rules.luggage.desc":"Bạn báo trước cho chúng tôi nhé.","rules.entry.title":"Ra vào homestay","rules.entry.key":"Không giới nghiêm, có mật khẩu cửa","rules.entry.desc":"Bạn được cấp mật khẩu sau khi nhận phòng, ra vào 24/7. Về khuya vui lòng tránh làm ồn.","rules.pets.title":"Thú cưng","rules.pets.key":"Được mang theo, bạn tự chuẩn bị đồ cho bé","rules.pets.desc":"Trạm có khu vực sinh hoạt chung cho thú cưng.","rules.quiet.title":"Giờ yên tĩnh","rules.quiet.key":"22:00 – 6:00","rules.quiet.desc":"Vui lòng <em>đi nhẹ nói khẽ cười duyên<\/em>, giữ âm lượng ở mức nhỏ.","rules.room.title":"Phòng nghỉ","rules.room.key":"Tắt tất cả các thiết bị điện khi ra khỏi phòng","rules.furniture.title":"Đồ dùng, nội thất","rules.furniture.key":"Không tự ý di chuyển","rules.furniture.desc":"Cần quản gia hoặc lễ tân đồng ý trước khi di chuyển.","rules.kitchen.title":"Bếp chung và khu BBQ","rules.kitchen.key":"Phí dọn dẹp 200.000đ nếu không dọn sạch","rules.kitchen.desc":"Vui lòng dọn dẹp ngay sau khi sử dụng, để đồ đạc lại đúng vị trí cũ.","rules.karaoke.title":"Karaoke và giải trí","rules.karaoke.key":"Dừng trước 21:30","rules.karaoke.desc":"Tất cả karaoke và âm nhạc lớn phải dừng hoàn toàn. Không sử dụng các chất kích thích.","rules.laundry.title":"Giặt sấy","rules.laundry.key":"50.000đ / lần giặt sấy","rules.laundry.desc":"Vui lòng liên hệ quản gia hoặc lễ tân.","rules.smoking.title":"Hút thuốc","rules.smoking.key":"Hoàn toàn không hút thuốc trong nhà","rules.smoking.desc":"Chỉ hút thuốc tại khu vực ngoài trời và vui lòng giữ vệ sinh chung.","rules.garden.title":"Sân vườn","rules.garden.key":"Không hái hoa, bẻ cành","rules.garden.desc":"Vui lòng giữ gìn cảnh quan. Dọn rác gọn gàng sau khi sử dụng khu vực ngoài trời.","footer.tagline":"Trạm xuất phát cho vận động viên trail giữa núi rừng mờ sương Đà Lạt — nơi du khách solo tìm được người bạn đồng hành, runners tìm được đường mòn và mọi người tìm thấy mái nhà thứ hai.","footer.label":"Chân trang","footer.socials":"Mạng xã hội","footer.social.facebook":"CP12 trên Facebook","footer.social.instagram":"CP12 trên Instagram","footer.social.youtube":"CP12 trên YouTube","footer.social.tiktok":"CP12 trên TikTok","footer.col.navigate":"Trên trang này","footer.col.visit":"Địa chỉ","footer.col.connect":"Liên hệ","footer.link.rooms":"Phòng","footer.link.explore":"Khám phá Đà Lạt","footer.link.faq":"Câu hỏi thường gặp","footer.link.zalo":"Nhắn Zalo","footer.col.rooms":"Phòng","footer.col.explore":"Khám Phá","footer.col.links":"Liên Kết Nhanh","footer.link.runningRoutes":"Đường Mòn Chạy Bộ","footer.link.foodMarkets":"Ẩm Thực & Chợ","footer.link.cultureNature":"Văn Hóa & Thiên Nhiên","footer.link.googleMaps":"Xem trên Google Maps","footer.link.aboutCP12":"Về CP12","footer.link.houseRules":"Giới Thiệu & Nội Quy","footer.link.journal":"Nhật ký","footer.link.book":"Đặt phòng","footer.bottom.made":"Được tạo ra với tình yêu ở Tây Nguyên","footer.room.jan01":"Jan 01","footer.room.feb02":"Feb 02","footer.room.mar03":"Mar 03","footer.room.aug08":"Aug 08","footer.room.sep09":"Sep 09","footer.room.oct10":"Oct 10","footer.room.nov11":"Nov 11","modal.title":"Phim Chào Đón CP12","modal.note":"Video sắp ra mắt — theo dõi Instagram của chúng tôi để xem hậu trường trong lúc chúng tôi đang chỉnh sửa!","modal.close":"Đóng video","panel.close":"Đóng chi tiết phòng","panel.prevPhoto":"Ảnh trước","panel.nextPhoto":"Ảnh tiếp theo","panel.bookBtn":"Đặt Phòng Này","panel.poster":"Poster","panel.posterCaption":"Poster phòng {name}","panel.photoCount":"Ảnh {n} / {total}","panel.regionLabel":"Chi tiết phòng","testimonials.label":"Khách Nói Gì","testimonials.heading":"Những câu chuyện từ <em>khách của chúng tôi.<\/em>","testimonials.source.google":"Google Reviews","testimonials.source.booking":"Booking.com","testimonials.seeAllBtn":"Xem tất cả đánh giá Google","testimonials.date.2025-10":"Tháng 10, 2025","testimonials.date.2025-11":"Tháng 11, 2025","location.label":"Tìm Chúng Tôi","location.heading":"Ở rìa <em>thành phố.<\/em>","location.intro":"Cách trung tâm 4 km, cách chợ đêm 11 phút ô tô và cách đường mòn Thung Lũng Tình Yêu 1,8 km.","location.address":"228/6 Đường Phù Đổng Thiên Vương, Lâm Viên - Đà Lạt, Lâm Đồng, Việt Nam","location.mapBtn":"Mở trong Google Maps","location.photoLabel":"Mái nhà, nhà kính và dãy núi nhìn từ phòng Mar 03","location.photoCaption":"Nhìn từ phòng Mar 03","location.dalat.name":"Trung tâm Đà Lạt (chợ Đà Lạt)","location.dalat.dist":"~4,1 km","location.dalat.time":"12 phút ô tô","location.trail.name":"Đường mòn Thung Lũng Tình Yêu","location.trail.dist":"~1,8 km","location.trail.time":"24 phút đi bộ, cung chạy khoảng 12 km","location.market.name":"Chợ đêm","location.market.dist":"~3,9 km","location.market.time":"11 phút ô tô","location.lake.name":"Hồ Xuân Hương","location.lake.dist":"~3,4 km","location.lake.time":"45 phút đi bộ","location.bus.name":"Trạm xe buýt gần nhất","location.bus.dist":"~550 m","location.bus.time":"8 phút đi bộ","location.airport.name":"Sân bay Liên Khương","location.airport.dist":"~32 km","location.airport.time":"44 phút ô tô","faq.label":"Câu Hỏi Thường Gặp","faq.heading":"Mọi thứ bạn <em>cần biết.<\/em>","faq.help.text":"Chưa thấy câu hỏi của bạn? Cứ hỏi Trạm nhé.","faq.help.btn":"Nhắn Zalo cho Trạm","faq.q1.question":"Có chỗ đỗ xe máy hay ô tô không?","faq.q1.answer":"<strong>Có, miễn phí.<\/strong> Bãi đỗ xe máy và ô tô ở ngay tại chỗ.","faq.q2.question":"Đà Lạt lạnh lắm, Trạm có nước nóng không?","faq.q2.answer":"<strong>Có, ở tất cả các phòng.<\/strong> Vòi sen nước nóng dùng bình điện, hoạt động tốt quanh năm.","faq.q3.question":"Giờ nhận phòng và trả phòng như thế nào?","faq.q3.answer":"<strong>Nhận phòng từ 14:00, trả phòng trước 12:00.<\/strong> Nhận sớm hoặc trả muộn có thể đặt trước, bạn nhắn tin cho chúng tôi nhé.","faq.q4.question":"Trạm có cho gửi hành lý sau khi trả phòng không?","faq.q4.answer":"<strong>Có, miễn phí đến 18:00 ngày trả phòng.<\/strong> Bạn cho chúng tôi biết trước nhé.","faq.q5.question":"Quy định đặt cọc và hủy phòng ra sao?","faq.q5.answer":"<strong>Cọc một khoản nhỏ qua chuyển khoản, hủy trước 48 giờ được hoàn tiền đầy đủ.<\/strong> Khoản cọc dùng để giữ phòng cho bạn. Nhắn tin qua Zalo hoặc Facebook để biết thêm chi tiết.","faq.q6.question":"Trạm có cho thuê xe máy không?","faq.q6.answer":"<strong>Trạm không cho thuê trực tiếp.<\/strong> Chúng tôi có thể gửi bạn liên hệ của các đối tác cho thuê xe uy tín tại địa phương.","faq.q7.question":"Trạm có nhận khách đi cùng thú cưng không?","faq.q7.answer":"<strong>Có, Trạm chào đón thú cưng.<\/strong> Trạm có khu vực sinh hoạt chung cho thú cưng. Bạn vui lòng tự chuẩn bị các vật dụng cá nhân cho bé nhé.","faq.q8.question":"Đi chơi về khuya có vào nhà được không?","faq.q8.answer":"<strong>Được, Trạm không có giờ giới nghiêm.<\/strong> Sau khi nhận phòng, bạn được cấp mật khẩu để tự do ra vào homestay 24/7. Vui lòng tránh làm ồn ảnh hưởng đến khu dân cư.","explore.routeBtn":"Chỉ đường","explore.empty":"Không có địa điểm nào trong mục này."}
     </script>
 
     <script id="lang-en-data" type="application/json">
-    {"skip.nav":"Skip to content","nav.nextSection":"Scroll to next section","nav.openMenu":"Open navigation menu","nav.closeMenu":"Close navigation menu","nav.dots":"Page sections","nav.dot.home":"Go to top","nav.dot.home.label":"Home","nav.dot.rooms":"Go to rooms","nav.dot.rooms.label":"Rooms","nav.dot.explore":"Go to explore","nav.dot.explore.label":"Explore","nav.dot.about":"Go to about","nav.dot.about.label":"About","nav.dot.journal":"Go to journal","nav.dot.journal.label":"Journal","nav.dot.book":"Go to booking","nav.dot.book.label":"Book","nav.dot.testimonials":"Go to guest reviews","nav.dot.testimonials.label":"Reviews","nav.dot.location":"Go to location","nav.dot.location.label":"Location","nav.dot.faq":"Go to FAQ","nav.dot.faq.label":"FAQ","nav.rooms":"Rooms","nav.explore":"Explore","nav.about":"About","nav.policies":"Policies","nav.journal":"Journal","nav.book":"Book a Stay","nav.lang.label":"Switch to Vietnamese","hero.tag":"Homestay · Đà Lạt · Central Highlands · Vietnam","hero.title":"Where<br>travelers<em>find home.<\/em>","hero.subtitle":"A trail runner's homestay in the cloud-wrapped mountains of Dalat. 1,500m altitude, rooms from 450,000 VND/night, and a team that speaks your language — whether that's vert, cà phê, or both.","hero.exploreRooms":"Explore Rooms","hero.watchVideo":"Watch Welcome Video","hero.stat.roomTypes":"Room Types","hero.stat.priceFrom":"VND / night","hero.stat.altitude":"Altitude","hero.stat.aria":"Quick facts","hero.scroll":"Scroll","rooms.label":"Our Spaces","rooms.heading":"A room for every<br><em>kind of traveler.<\/em>","rooms.intro":"Each space at Trạm CP12 is designed with intention. Natural materials, local craft, and exactly the kind of light that makes you want to stay another night.","rooms.viewPhotos":"See {n} photos","rooms.comingSoon":"Coming soon","rooms.weekday":"Sun to Thu","rooms.weekend":"Fri, Sat, holidays, Tết","rooms.perNight":"/ night","rooms.type.single-balcony":"Single room with a balcony","rooms.type.double":"Double room with a balcony","rooms.type.single":"Single room without a balcony","rooms.type.single-outside":"Single room, toilet outside","rooms.fact.guests":"Sleeps","rooms.fact.toilet":"Toilet","rooms.fact.balcony":"Balcony","rooms.fact.window":"Window","rooms.fact.furniture":"In the room","rooms.fact.bestFor":"Best for","rooms.poster":"Enlarge","rooms.posterAlt":"{name} poster: {type}, {weekday} Sunday to Thursday, {weekend} Friday, Saturday, holidays and Tết","rooms.morePhotos":"{n} more photos","rooms.common.included.label":"Every room has","rooms.common.included":"WiFi. The kitchen, BBQ area and parking are shared, and a 7-seat car fits.","rooms.common.notIncluded.label":"Please note","rooms.common.notIncluded":"Rooms have no air conditioning. Breakfast is not included.","rooms.common.price.label":"Price","rooms.common.price":"Per night. 10% off when you book 3 days or more. No surcharge at full occupancy.","rooms.common.times.label":"Check-in and check-out","rooms.common.times":"Check-in from 14:00, check-out before 12:00.","rooms.common.beds.label":"Beds","rooms.common.beds":"King-size, 2 guests per bed. Extra bed at no charge if you ask before booking.","explore.label":"From Our Doorstep","explore.heading":"What guests discover <em>nearby.<\/em>","explore.filter.all":"All","explore.filter.running":"Running","explore.filter.food":"Food","explore.filter.nature":"Nature","explore.filter.aria":"Filter places by type","explore.runnersPick":"Runner's pick","explore.diff.easy":"Easy","explore.diff.medium":"Medium","explore.diff.hard":"Hard","explore.diff.easyMed":"Easy–medium","explore.fact.from":"From Trạm","explore.fact.loop":"Loop","explore.fact.down":"Downhill run","explore.fact.climb":"Climb","explore.fact.diff":"Difficulty","explore.fact.see":"What's there","explore.fact.try":"Try","explore.card1.cat":"Running · Lakeside","explore.card1.name":"Hồ Xuân Hương","explore.card1.dist":"3.4 km","explore.card1.time":"10 min by car","explore.card1.run":"5 km","explore.card1.highlight":"A gentle loop around the lake, good for a morning run. The Trạm group runs here too: message us about the next run.","explore.card2.cat":"Nature · Photography","explore.card2.name":"Vườn hoa thành phố Đà Lạt","explore.card2.dist":"3.0 km","explore.card2.time":"9 min by car","explore.card2.see":"Hydrangeas, orchids, roses","explore.card2.highlight":"A flower park looking out over Xuân Hương Lake, with hundreds of kinds of flowers.","explore.card3.cat":"Trail running · Mountain","explore.card3.name":"Đỉnh núi Langbiang","explore.card3.dist":"9.3 km","explore.card3.time":"19 min by car to the foot","explore.card3.run":"10.6 km","explore.card3.climb":"717 m","explore.card3.highlight":"A trail loop up Bà mountain, with the summit at 2,167 m. For something easier, take the road up Radar Peak.","explore.card4.cat":"Food and culture","explore.card4.name":"Chợ đêm thành phố Đà Lạt","explore.card4.dist":"3.9 km","explore.card4.time":"11 min by car","explore.card4.try":"Bánh tráng nướng (grilled rice paper), hot soy milk","explore.card4.highlight":"Hot food in the cold mountain air, a good stop after a day of running or hiking.","explore.card5.cat":"Trail running · Tea hills","explore.card5.name":"Đồi chè Cầu Đất Đà Lạt","explore.card5.dist":"25.7 km","explore.card5.time":"54 min by car","explore.card5.run":"33.3 km","explore.card5.climb":"1,200 m","explore.card5.highlight":"A long loop to train for Dalat Ultra Trail, from smooth dirt roads to rocky descents. Start early, before it gets hot.","explore.card6.cat":"Monastery · Trail running","explore.card6.name":"Thiền viện Trúc Lâm Đà Lạt","explore.card6.dist":"9.2 km","explore.card6.time":"25 min by car","explore.card6.run":"4 km","explore.card6.highlight":"Take the cable car up to the monastery, then run the pine trail back down to town. Go early in the morning, before the tour groups.","about.label":"About CP12","about.accentLabel":"above sea level","about.photo.alt":"The balcony door of room Mar 03, looking out over Đà Lạt rooftops to the hills","about.photo.caption":"View from room Mar 03","about.heading":"Not just a bed.<br>A <em>base camp.<\/em>","about.p1":"Trạm CP12 is run by locals, for trail runners and people travelling solo. Sleep here, get your gear ready, then head out, to the trails or into town.","about.perk1.title":"Trail knowledge, freely shared","about.perk1.desc":"There are hand-drawn trail maps with elevation profiles, Strava segment tips, and hosts who have run hundreds of km on these trails.","about.perk2.title":"A place to recover after a run","about.perk2.desc":"There is a drying rack for your gear, a cold rinse, and a recovery corner with muscle rub and herbal tea.","about.perk3.title":"Runs with the Trạm group","about.perk3.desc":"The group runs around Hồ Xuân Hương, about 5 km, on a flexible schedule, so message us to ask about the next run.","about.bookBtn":"Book Your Stay","about.pullQuote.text":"We don't sell sleep. We sell the morning after.","about.pullQuote.author":"— CP12 Team","journal.label":"The CP12 Journal","journal.heading":"Stories from <em>the trail.<\/em>","journal.subtext":"Local insights, runner guides, hidden spots, and honest travel advice — straight from the CP12 team and the people who've stayed with us.","journal.card1.cat":"Running Guide","journal.card1.title":"Dalat for Runners: Your Complete Trail Guide from Trạm CP12","journal.card1.excerpt":"Dalat is trail running's best-kept secret in Southeast Asia — 1,500m altitude, cool air year-round, and 50km of singletrack within 30 minutes of CP12. Here's every route, graded.","journal.card2.cat":"Solo Travel","journal.card2.title":"How to Feel at Home at Trạm CP12","journal.card2.excerpt":"There's a particular kind of freedom in traveling alone. When you want company, you can run with the Trạm group around Hồ Xuân Hương.","journal.card3.cat":"Local Secrets","journal.card3.title":"Dalat's Hidden Gems: Beyond the Tourist Trail","journal.card3.excerpt":"Skip the brochures. Our team reveals hidden cafés, backstreet food stalls, and underground arts you won't find on TripAdvisor.","journal.readMore":"Read More","cta.label":"Ready?","cta.title":"The mountains are<br><em>waiting.<\/em>","cta.sub":"Whether you're chasing trails, chasing peace, or just chasing a really good cup of cà phê — Trạm CP12 is ready for you. Private rooms from 450,000 VND per night.","cta.step1.title":"Message us","cta.step1.desc":"Facebook, Zalo, email, or phone — we reply within 2 hours","cta.step2.title":"Confirm your dates","cta.step2.desc":"We hold your room with deposit required","cta.step3.title":"Arrive & check in","cta.step3.desc":"From 14:00 · Check-out by 12:00","cta.bookBtn":"Book a Room","cta.facebookBtn":"Facebook","cta.zaloBtn":"Zalo","cta.callBtn":"Call Us","cta.zalo.label":"Zalo Message","cta.zalo.contact":"+84 76 567 9228","cta.zalo.reply":"Fastest reply","cta.phone.label":"Direct Call","cta.phone.contact":"+84 76 567 9228","cta.phone.reply":"24/7 Support","cta.email.label":"Email Us","cta.email.contact":"cp12tramdungchill@gmail.com","cta.email.reply":"Reply within 12h","cta.practical.deposit":"Small deposit required","cta.practical.hours":"Check-in: 14:00 | Check-out: 12:00","footer.tagline":"A trail runner's base camp in the mist-wrapped mountains of Đà Lạt — where solo travelers find their people, runners find their trails, and everyone finds a home away from home.","footer.col.rooms":"Rooms","footer.col.explore":"Explore","footer.col.links":"Quick Links","footer.link.runningRoutes":"Running Routes","footer.link.foodMarkets":"Food & Markets","footer.link.cultureNature":"Culture & Nature","footer.link.googleMaps":"View on Google Maps","footer.link.aboutCP12":"About CP12","footer.link.houseRules":"About & House Rules","footer.link.journal":"The Journal","footer.link.book":"Book a Stay","footer.bottom.made":"Made with care in the Central Highlands","footer.room.jan01":"Jan 01","footer.room.feb02":"Feb 02","footer.room.mar03":"Mar 03","footer.room.aug08":"Aug 08","footer.room.sep09":"Sep 09","footer.room.oct10":"Oct 10","footer.room.nov11":"Nov 11","modal.title":"CP12 Welcome Film","modal.note":"Video coming soon — follow us on Instagram for behind-the-scenes content while we edit!","modal.close":"Close video","panel.close":"Close room details","panel.prevPhoto":"Previous photo","panel.nextPhoto":"Next photo","panel.bookBtn":"Book This Room","panel.poster":"Poster","panel.posterCaption":"{name} poster","panel.photoCount":"Photo {n} of {total}","panel.regionLabel":"Room details","testimonials.label":"What Guests Say","testimonials.heading":"Stories from <em>our guests.<\/em>","testimonials.source.google":"Google Reviews","testimonials.source.booking":"Booking.com","testimonials.seeAllBtn":"See all Google reviews","testimonials.date.2025-10":"October 2025","testimonials.date.2025-11":"November 2025","location.label":"Find Us","location.heading":"At the edge of <em>the city.<\/em>","location.intro":"228/6 Đường Phù Đổng Thiên Vương, Lâm Viên - Đà Lạt, Lâm Đồng, Việt Nam — 4 km from the center, 11 minutes by car from the night market, and 1.8 km from the Thung Lũng Tình Yêu trail.","location.mapBtn":"Open in Google Maps","location.mapLinkLabel":"View Trạm CP12 location on Google Maps","location.dalat.name":"Đà Lạt city center (Đà Lạt Market)","location.dalat.dist":"~4.1 km","location.dalat.time":"12 min by car","location.trail.name":"Thung Lũng Tình Yêu trail (Valley of Love)","location.trail.dist":"~1.8 km","location.trail.time":"24 min walk, route about 12 km","location.market.name":"Night Market","location.market.dist":"~3.9 km","location.market.time":"11 min by car","location.lake.name":"Hồ Xuân Hương","location.lake.dist":"~3.4 km","location.lake.time":"45 min walk","location.bus.name":"Nearest bus stop","location.bus.dist":"~550 m","location.bus.time":"8 min walk","location.airport.name":"Liên Khương Airport","location.airport.dist":"~32 km","location.airport.time":"44 min by car","faq.label":"Common Questions","faq.heading":"Everything you <em>need to know.<\/em>","faq.q1.question":"Is there on-site parking for bikes or cars?","faq.q1.answer":"Yes — free motorbike and car parking is available on-site.","faq.q2.question":"Dalat is cold! Is there consistent hot water?","faq.q2.answer":"Yes — all rooms have hot water showers with electric heaters. Reliable year-round.","faq.q3.question":"What are the check-in and check-out times?","faq.q3.answer":"Check-in from 14:00. Check-out by 12:00. Early check-in or late check-out is available on request — just message us.","faq.q4.question":"Can I store my luggage after checking out?","faq.q4.answer":"Yes — free luggage storage until 18:00 on your check-out day. Just let us know.","faq.q5.question":"What is the deposit and cancellation policy?","faq.q5.answer":"We hold your room with a small deposit via bank transfer. Cancellations with 48+ hours notice receive a full refund. Message us on Zalo or Facebook for details.","faq.q6.question":"Do you provide motorbike rentals?","faq.q6.answer":"We don't rent motorbikes directly, but we can provide trusted local contacts for you to rent from.","faq.q7.question":"Are pets allowed to stay with me?","faq.q7.answer":"Yes, we are pet-friendly! We have a shared pet area. Please bring your own pet accessories and bedding.","faq.q8.question":"Is there a curfew or 24/7 independent access?","faq.q8.answer":"There is no curfew. After check-in, you will be given a password for 24/7 independent access to the homestay.","rules.label":"House Rules","rules.heading":"Policies for a<br><em>peaceful stay.<\/em>","rules.quiet.title":"Quiet hours","rules.quiet.key":"10:00 PM – 6:00 AM","rules.quiet.desc":"Strictly enforced. Please <em>walk softly, speak gently, and smile sweetly<\/em>, and keep the volume low.","rules.room.title":"Your room","rules.room.key":"Check-in from 14:00, check-out by 12:00","rules.room.desc":"Turn off all electrical appliances when leaving.","rules.furniture.title":"Furniture and equipment","rules.furniture.key":"Do not move without approval","rules.furniture.desc":"Please get the host's approval first.","rules.kitchen.title":"Shared kitchen and BBQ area","rules.kitchen.key":"200,000 VND cleaning fee if not left clean","rules.kitchen.desc":"Please clean up immediately after use and return everything to its original place.","rules.karaoke.title":"Karaoke and entertainment","rules.karaoke.key":"Stops by 9:30 PM","rules.karaoke.desc":"All karaoke and loud music must stop completely. Do not use any stimulants.","rules.laundry.title":"Laundry","rules.laundry.key":"50,000 VND per wash and dry","rules.laundry.desc":"Please contact the host or receptionist.","rules.smoking.title":"Smoking","rules.smoking.key":"100% no smoking indoors","rules.smoking.desc":"Outdoor areas only, and please keep them clean.","rules.garden.title":"Garden and outdoor areas","rules.garden.key":"Do not pick flowers or branches","rules.garden.desc":"Please respect our plants and landscaping. Clean up any trash after enjoying the outdoor spaces.","explore.routeBtn":"Directions","explore.empty":"No places found in this category."}
+    {"skip.nav":"Skip to content","nav.nextSection":"Scroll to next section","nav.openMenu":"Open navigation menu","nav.closeMenu":"Close navigation menu","nav.dots":"Page sections","nav.dot.home":"Go to top","nav.dot.home.label":"Home","nav.dot.rooms":"Go to rooms","nav.dot.rooms.label":"Rooms","nav.dot.explore":"Go to explore","nav.dot.explore.label":"Explore","nav.dot.about":"Go to about","nav.dot.about.label":"About","nav.dot.journal":"Go to journal","nav.dot.journal.label":"Journal","nav.dot.book":"Go to booking","nav.dot.book.label":"Book","nav.dot.testimonials":"Go to guest reviews","nav.dot.testimonials.label":"Reviews","nav.dot.location":"Go to location","nav.dot.location.label":"Location","nav.dot.faq":"Go to FAQ","nav.dot.faq.label":"FAQ","nav.rooms":"Rooms","nav.explore":"Explore","nav.about":"About","nav.policies":"Policies","nav.journal":"Journal","nav.location":"Location","nav.book":"Book a Stay","nav.lang.label":"Switch to Vietnamese","hero.tag":"Homestay · Đà Lạt · Central Highlands · Vietnam","hero.title":"Where<br>travelers<em>find home.<\/em>","hero.subtitle":"A trail runner's homestay in the cloud-wrapped mountains of Dalat. 1,500m altitude, rooms from 450,000 VND / night, and a team that speaks your language — whether that's vert, cà phê, or both.","hero.exploreRooms":"Explore Rooms","hero.zaloBtn":"Message on Zalo","hero.stat.roomTypes":"Room Types","hero.stat.priceFrom":"From / night","hero.stat.price":"450,000 VND","hero.stat.altitude":"Altitude","hero.stat.aria":"Quick facts","hero.scroll":"Scroll","rooms.label":"Our Spaces","rooms.heading":"A room for every<br><em>kind of traveler.<\/em>","rooms.intro":"Each space at Trạm CP12 is designed with intention. Natural materials, local craft, and exactly the kind of light that makes you want to stay another night.","rooms.viewPhotos":"See {n} photos","rooms.comingSoon":"Coming soon","rooms.weekday":"Sun to Thu","rooms.weekend":"Fri, Sat, holidays, Tết","rooms.perNight":"/ night","rooms.type.single-balcony":"Single room with a balcony","rooms.type.double":"Double room with a balcony","rooms.type.single":"Single room without a balcony","rooms.type.single-outside":"Single room, toilet outside","rooms.short.single-balcony":"Single, balcony","rooms.short.double":"Double, balcony","rooms.short.single":"Single, no balcony","rooms.short.single-outside":"Single, toilet outside","rooms.index.label":"Jump to a room","rooms.index.note":"Price per night, Sunday to Thursday","rooms.index.from":"from {price}","rooms.fact.guests":"Sleeps","rooms.fact.toilet":"Toilet","rooms.fact.balcony":"Balcony","rooms.fact.window":"Window","rooms.fact.furniture":"In the room","rooms.fact.bestFor":"Best for","rooms.poster":"Enlarge","rooms.posterAlt":"{name} poster: {type}, {weekday} Sunday to Thursday, {weekend} Friday, Saturday, holidays and Tết","rooms.morePhotos":"{n} more photos","rooms.common.included.label":"Every room has","rooms.common.included":"WiFi. The kitchen, BBQ area and parking are shared, and a 7-seat car fits.","rooms.common.notIncluded.label":"Please note","rooms.common.notIncluded":"Rooms have no air conditioning. Breakfast is not included.","rooms.common.price.label":"Price","rooms.common.price":"Per night. 10% off when you book 3 days or more. No surcharge at full occupancy.","rooms.common.times.label":"Check-in and check-out","rooms.common.times":"Check-in from 14:00, check-out before 12:00.","rooms.common.beds.label":"Beds","rooms.common.beds":"King-size, 2 guests per bed. Extra bed at no charge if you ask before booking.","explore.label":"From Our Doorstep","explore.heading":"What guests discover <em>nearby.<\/em>","explore.filter.all":"All","explore.filter.running":"Running","explore.filter.food":"Food","explore.filter.nature":"Nature","explore.filter.aria":"Filter places by type","explore.runnersPick":"Runner's pick","explore.diff.easy":"Easy","explore.diff.medium":"Medium","explore.diff.hard":"Hard","explore.diff.easyMed":"Easy–medium","explore.fact.from":"From Trạm","explore.fact.loop":"Loop","explore.fact.down":"Downhill run","explore.fact.climb":"Climb","explore.fact.diff":"Difficulty","explore.fact.see":"What's there","explore.fact.try":"Try","explore.card1.cat":"Running · Lakeside","explore.card1.name":"Hồ Xuân Hương","explore.card1.dist":"3.4 km","explore.card1.time":"10 min by car","explore.card1.run":"5 km","explore.card1.highlight":"A gentle loop around the lake, good for a morning run. The Trạm group runs here too: message us about the next run.","explore.card2.cat":"Nature · Photography","explore.card2.name":"Vườn hoa thành phố Đà Lạt","explore.card2.dist":"3.0 km","explore.card2.time":"9 min by car","explore.card2.see":"Hydrangeas, orchids, roses","explore.card2.highlight":"A flower park looking out over Xuân Hương Lake, with hundreds of kinds of flowers.","explore.card3.cat":"Trail running · Mountain","explore.card3.name":"Đỉnh núi Langbiang","explore.card3.dist":"9.3 km","explore.card3.time":"19 min by car to the foot","explore.card3.run":"10.6 km","explore.card3.climb":"717 m","explore.card3.highlight":"A trail loop up Bà mountain, with the summit at 2,167 m. For something easier, take the road up Radar Peak. Ask before you go: the summit trail has been suspended for safety before.","explore.card4.cat":"Food and culture","explore.card4.name":"Chợ đêm thành phố Đà Lạt","explore.card4.dist":"3.9 km","explore.card4.time":"11 min by car","explore.card4.try":"Bánh tráng nướng (grilled rice paper), hot soy milk","explore.card4.highlight":"Hot food in the cold mountain air, a good stop after a day of running or hiking.","explore.card5.cat":"Trail running · Tea hills","explore.card5.name":"Đồi chè Cầu Đất Đà Lạt","explore.card5.dist":"25.7 km","explore.card5.time":"54 min by car","explore.card5.run":"33.3 km","explore.card5.climb":"1,200 m","explore.card5.highlight":"A long loop to train for Dalat Ultra Trail, from smooth dirt roads to rocky descents. Start early, before it gets hot.","explore.card6.cat":"Monastery · Trail running","explore.card6.name":"Thiền viện Trúc Lâm Đà Lạt","explore.card6.dist":"9.2 km","explore.card6.time":"25 min by car","explore.card6.run":"4 km","explore.card6.highlight":"Take the cable car up to the monastery, then run the pine trail back down to town. Go early in the morning, before the tour groups.","about.label":"About CP12","about.accentLabel":"above sea level","about.photo.alt":"The balcony door of room Mar 03, looking out over Đà Lạt rooftops to the hills","about.photo.caption":"View from room Mar 03","about.heading":"Not just a bed.<br>A <em>base camp.<\/em>","about.p1":"Trạm CP12 is run by locals, for trail runners and people travelling solo. Sleep here, get your gear ready, then head out, to the trails or into town.","about.perk1.title":"Trail knowledge, freely shared","about.perk1.desc":"There are hand-drawn trail maps with elevation profiles, Strava segment tips, and hosts who have run hundreds of km on these trails.","about.perk2.title":"A place to recover after a run","about.perk2.desc":"There is a drying rack for your gear, a cold rinse, and a recovery corner with muscle rub and herbal tea.","about.perk3.title":"Runs with the Trạm group","about.perk3.desc":"The group runs around Hồ Xuân Hương, about 5 km, on a flexible schedule, so message us to ask about the next run.","about.bookBtn":"Book Your Stay","about.pullQuote.text":"We don't sell sleep. We sell the morning after.","about.pullQuote.author":"— CP12 Team","journal.label":"The CP12 Journal","journal.heading":"Stories from <em>the trail.<\/em>","journal.subtext":"Three short guides to help you plan the trip: where to run, staying at Trạm on your own, and where to go in a day.","journal.card1.cat":"Running guide","journal.card1.title":"Pick a run that suits you, from Trạm","journal.card1.excerpt":"Five runs in Đà Lạt, from a gentle 5 km lake loop to a 33.3 km loop in the Cầu Đất tea hills. With the distance and travel time from Trạm to each one.","journal.card1.photo":"The Cầu Đất tea hills in the mist","journal.card2.cat":"Travelling solo","journal.card2.title":"Your first stay at Trạm on your own","journal.card2.excerpt":"Check-in, the door password, quiet hours, the shared kitchen, and where to leave your bags after check-out.","journal.card2.photo":"Room key in the door of room Sep 09","journal.card3.cat":"One-day plan","journal.card3.title":"A day near Trạm: lake, flower garden, night market","journal.card3.excerpt":"Run a loop of the lake in the morning, see the flower garden next, and eat bánh tráng nướng at night. All three are under 4 km from Trạm.","journal.card3.photo":"The square by Đà Lạt market at night","journal.readMore":"Read the guide","journal.close":"Close the guide","journal.switchLang":"Tiếng Việt","cta.label":"Ready?","cta.title":"The mountains are<br><em>waiting.<\/em>","cta.sub":"Whether you're chasing trails, chasing peace, or just chasing a really good cup of cà phê — Trạm CP12 is ready for you. Private rooms from 450,000 VND per night.","cta.step1.title":"Message us","cta.step1.desc":"Facebook, Zalo, email, or phone — we reply within 2 hours","cta.step2.title":"Confirm your dates","cta.step2.desc":"We hold your room with deposit required","cta.step3.title":"Arrive & check in","cta.step3.desc":"From 14:00 · Check-out by 12:00","cta.bookBtn":"Book a Room","cta.facebookBtn":"Facebook","cta.zaloBtn":"Zalo","cta.callBtn":"Call Us","cta.zalo.label":"Zalo Message","cta.zalo.contact":"+84 76 567 9228","cta.zalo.reply":"Fastest reply","cta.phone.label":"Direct Call","cta.phone.contact":"+84 76 567 9228","cta.phone.reply":"24/7 Support","cta.email.label":"Email Us","cta.email.contact":"cp12tramdungchill@gmail.com","cta.email.reply":"Reply within 12h","cta.practical.deposit":"Small deposit required","cta.practical.hours":"Check-in: 14:00 | Check-out: 12:00","footer.tagline":"A trail runner's base camp in the mist-wrapped mountains of Đà Lạt — where solo travelers find their people, runners find their trails, and everyone finds a home away from home.","footer.label":"Site footer","footer.socials":"Social links","footer.social.facebook":"CP12 on Facebook","footer.social.instagram":"CP12 on Instagram","footer.social.youtube":"CP12 on YouTube","footer.social.tiktok":"CP12 on TikTok","footer.col.navigate":"On this page","footer.col.visit":"Visit","footer.col.connect":"Contact","footer.link.rooms":"Rooms","footer.link.explore":"Explore Đà Lạt","footer.link.faq":"Common questions","footer.link.zalo":"Message on Zalo","footer.col.rooms":"Rooms","footer.col.explore":"Explore","footer.col.links":"Quick Links","footer.link.runningRoutes":"Running Routes","footer.link.foodMarkets":"Food & Markets","footer.link.cultureNature":"Culture & Nature","footer.link.googleMaps":"View on Google Maps","footer.link.aboutCP12":"About CP12","footer.link.houseRules":"About & House Rules","footer.link.journal":"The Journal","footer.link.book":"Book a Stay","footer.bottom.made":"Made with care in the Central Highlands","footer.room.jan01":"Jan 01","footer.room.feb02":"Feb 02","footer.room.mar03":"Mar 03","footer.room.aug08":"Aug 08","footer.room.sep09":"Sep 09","footer.room.oct10":"Oct 10","footer.room.nov11":"Nov 11","modal.title":"CP12 Welcome Film","modal.note":"Video coming soon — follow us on Instagram for behind-the-scenes content while we edit!","modal.close":"Close video","panel.close":"Close room details","panel.prevPhoto":"Previous photo","panel.nextPhoto":"Next photo","panel.bookBtn":"Book This Room","panel.poster":"Poster","panel.posterCaption":"{name} poster","panel.photoCount":"Photo {n} of {total}","panel.regionLabel":"Room details","testimonials.label":"What Guests Say","testimonials.heading":"Stories from <em>our guests.<\/em>","testimonials.source.google":"Google Reviews","testimonials.source.booking":"Booking.com","testimonials.seeAllBtn":"See all Google reviews","testimonials.date.2025-10":"October 2025","testimonials.date.2025-11":"November 2025","location.label":"Find Us","location.heading":"At the edge of <em>the city.<\/em>","location.intro":"4 km from the center, 11 minutes by car from the night market, and 1.8 km from the Thung Lũng Tình Yêu trail.","location.address":"228/6 Đường Phù Đổng Thiên Vương, Lâm Viên - Đà Lạt, Lâm Đồng, Việt Nam","location.mapBtn":"Open in Google Maps","location.photoLabel":"Rooftops, greenhouses and mountains seen from room Mar 03","location.photoCaption":"Seen from room Mar 03","location.dalat.name":"Đà Lạt city center (Đà Lạt Market)","location.dalat.dist":"~4.1 km","location.dalat.time":"12 min by car","location.trail.name":"Thung Lũng Tình Yêu trail (Valley of Love)","location.trail.dist":"~1.8 km","location.trail.time":"24 min walk, route about 12 km","location.market.name":"Night Market","location.market.dist":"~3.9 km","location.market.time":"11 min by car","location.lake.name":"Hồ Xuân Hương","location.lake.dist":"~3.4 km","location.lake.time":"45 min walk","location.bus.name":"Nearest bus stop","location.bus.dist":"~550 m","location.bus.time":"8 min walk","location.airport.name":"Liên Khương Airport","location.airport.dist":"~32 km","location.airport.time":"44 min by car","faq.label":"Common Questions","faq.heading":"Everything you <em>need to know.<\/em>","faq.help.text":"Can't find your question? Just ask us.","faq.help.btn":"Message us on Zalo","faq.q1.question":"Is there on-site parking for bikes or cars?","faq.q1.answer":"<strong>Yes, and it is free.<\/strong> Motorbike and car parking is on-site.","faq.q2.question":"Dalat is cold! Is there consistent hot water?","faq.q2.answer":"<strong>Yes, in all rooms.<\/strong> The hot showers use electric heaters and are reliable year-round.","faq.q3.question":"What are the check-in and check-out times?","faq.q3.answer":"<strong>Check-in from 14:00, check-out by 12:00.<\/strong> Early check-in or late check-out is available on request, just message us.","faq.q4.question":"Can I store my luggage after checking out?","faq.q4.answer":"<strong>Yes, free until 18:00 on your check-out day.<\/strong> Just let us know.","faq.q5.question":"What is the deposit and cancellation policy?","faq.q5.answer":"<strong>A small deposit by bank transfer, with a full refund if you cancel at least 48 hours ahead.<\/strong> The deposit holds your room. Message us on Zalo or Facebook for details.","faq.q6.question":"Do you provide motorbike rentals?","faq.q6.answer":"<strong>Not directly.<\/strong> We can give you trusted local contacts to rent from.","faq.q7.question":"Are pets allowed to stay with me?","faq.q7.answer":"<strong>Yes, we are pet-friendly.<\/strong> There is a shared pet area. Please bring your own pet accessories and bedding.","faq.q8.question":"Is there a curfew or 24/7 independent access?","faq.q8.answer":"<strong>No curfew, and you can come and go 24/7.<\/strong> After check-in, you get a password for independent access to the homestay.","rules.label":"House Rules","rules.heading":"Policies for a<br><em>peaceful stay.<\/em>","rules.group.booking":"Booking and arrival","rules.group.stay":"During your stay","rules.more":"Show more detail","rules.less":"Show less detail","rules.deposit.title":"Deposit","rules.deposit.key":"Paid by bank transfer to hold your room","rules.deposit.desc":"It is a small deposit. Message us on Zalo or Facebook for details.","rules.cancel.title":"Cancellation","rules.cancel.key":"Full refund when you cancel at least 48 hours ahead","rules.cancel.desc":"To cancel, message us on Zalo or Facebook.","rules.times.title":"Check-in and check-out","rules.times.key":"Check-in from 14:00, check-out by 12:00","rules.times.desc":"For an early check-in or late check-out, message us first to arrange it.","rules.luggage.title":"Luggage storage","rules.luggage.key":"Free until 18:00 on your check-out day","rules.luggage.desc":"Just let us know beforehand.","rules.entry.title":"Coming and going","rules.entry.key":"No curfew, password on the door","rules.entry.desc":"You get the password after check-in, for access 24/7. Please keep quiet when you come back late.","rules.pets.title":"Pets","rules.pets.key":"Welcome, please bring their own things","rules.pets.desc":"There is a shared pet area.","rules.quiet.title":"Quiet hours","rules.quiet.key":"10:00 PM – 6:00 AM","rules.quiet.desc":"Strictly enforced. Please <em>walk softly, speak gently, and smile sweetly<\/em>, and keep the volume low.","rules.room.title":"Your room","rules.room.key":"Turn off all electrical appliances when leaving","rules.furniture.title":"Furniture and equipment","rules.furniture.key":"Do not move without approval","rules.furniture.desc":"Please get the host's approval first.","rules.kitchen.title":"Shared kitchen and BBQ area","rules.kitchen.key":"200,000 VND cleaning fee if not left clean","rules.kitchen.desc":"Please clean up immediately after use and return everything to its original place.","rules.karaoke.title":"Karaoke and entertainment","rules.karaoke.key":"Stops by 9:30 PM","rules.karaoke.desc":"All karaoke and loud music must stop completely. Do not use any stimulants.","rules.laundry.title":"Laundry","rules.laundry.key":"50,000 VND per wash and dry","rules.laundry.desc":"Please contact the host or receptionist.","rules.smoking.title":"Smoking","rules.smoking.key":"100% no smoking indoors","rules.smoking.desc":"Outdoor areas only, and please keep them clean.","rules.garden.title":"Garden and outdoor areas","rules.garden.key":"Do not pick flowers or branches","rules.garden.desc":"Please respect our plants and landscaping. Clean up any trash after enjoying the outdoor spaces.","explore.routeBtn":"Directions","explore.empty":"No places found in this category."}
     </script>
 
     <script id="rooms-data" type="application/json">
@@ -1394,7 +1416,11 @@
     </script>
 
     <script id="faq-data" type="application/json">
-    [{"key":"faq.q1"},{"key":"faq.q2"},{"key":"faq.q3"},{"key":"faq.q4"},{"key":"faq.q5"},{"key":"faq.q6"},{"key":"faq.q7"},{"key":"faq.q8"}]
+    [{"key":"faq.q5"},{"key":"faq.q3"},{"key":"faq.q8"},{"key":"faq.q1"},{"key":"faq.q2"},{"key":"faq.q4"},{"key":"faq.q7"},{"key":"faq.q6"}]
+    </script>
+
+    <script id="journal-data" type="application/json">
+    [{"id":"nhat-ky-chay-bo","large":true,"photo":"static/img/travel/hill-loop-large.webp","photoSmall":"static/img/travel/hill-loop-small.webp","imgLabel":"The Cầu Đất tea hills in the mist","cat":"Running guide","title":"Pick a run that suits you, from Trạm","excerpt":"Five runs in Đà Lạt, from a gentle 5 km lake loop to a 33.3 km loop in the Cầu Đất tea hills. With the distance and travel time from Trạm to each one.","body_vi":[{"type":"text","text":"Bốn cung đầu xếp từ dễ đến khó. Quãng đường và thời gian đi đều tính từ Trạm."},{"type":"heading","text":"Dễ đến vừa"},{"type":"runs","items":[{"name":"Hồ Xuân Hương","level":"Dễ","run":"Một vòng 5 km","from":"Cách Trạm 3,4 km, 10 phút ô tô","note":"Vòng chạy nhẹ nhàng quanh hồ, hợp với buổi sáng."},{"name":"Thiền viện Trúc Lâm","level":"Dễ–vừa","run":"Xuống dốc 4 km","from":"Cách Trạm 9,2 km, 25 phút ô tô","note":"Đi cáp treo lên thiền viện, rồi chạy đường rừng thông xuống lại thành phố. Nên đi sáng sớm, trước khi đông khách."}]},{"type":"heading","text":"Khó"},{"type":"runs","items":[{"name":"Langbiang","level":"Khó","run":"Một vòng 10,6 km, leo 717 m","from":"Cách Trạm 9,3 km, 19 phút ô tô đến chân núi","note":"Đường chạy trail lên núi Bà, đỉnh cao 2.167 m. Muốn nhẹ hơn thì có đường lên đỉnh Radar.","caution":"Đường đi bộ lên đỉnh từng tạm dừng vì lý do an toàn. Hãy hỏi Khu du lịch Langbiang hoặc nhắn Trạm trước khi đi."},{"name":"Đồi chè Cầu Đất","level":"Khó","run":"Một vòng 33,3 km, leo 1.200 m","from":"Cách Trạm 25,7 km, 54 phút ô tô","note":"Có đường đất êm và cả những đoạn xuống dốc nhiều đá. Nên chạy sớm, trước khi nắng lên."}]},{"type":"heading","text":"Đi bộ từ Trạm là tới"},{"type":"runs","items":[{"name":"Đường mòn Thung Lũng Tình Yêu","level":"","run":"Cung chạy khoảng 12 km","from":"Cách Trạm 1,8 km, 24 phút đi bộ","note":"Đây là cung gần Trạm nhất. Bạn hỏi chúng tôi về đường chạy trước khi đi nhé."}]},{"type":"heading","text":"Chạy xong về Trạm"},{"type":"list","items":["Có giá sấy đồ chạy và chỗ tráng nước lạnh.","Góc phục hồi có kem bôi cơ và trà thảo mộc.","Giặt sấy 50.000đ một lần."]},{"type":"heading","text":"Chạy cùng nhóm Trạm"},{"type":"text","text":"Nhóm chạy quanh Hồ Xuân Hương, khoảng 5 km. Lịch linh hoạt nên bạn nhắn chúng tôi để hỏi buổi gần nhất."},{"type":"heading","text":"Giải chạy gần Trạm"},{"type":"races","items":[{"name":"Dalat Ultra Trail","text":"Thường vào tháng 3, ở Thung Lũng Tình Yêu, cách Trạm khoảng 1,8 km.","href":"https://vietnammtbseries.com/en/"},{"name":"Vietnam Highlands Trail by UTMB","text":"Vào tháng 1, tập trung ở Quảng trường Lâm Viên.","href":"https://vietnamhighlands.utmb.world/"}]},{"type":"text","text":"Ngày chạy thay đổi mỗi năm, xem trang chính thức trước khi đặt phòng."}],"body":[{"type":"text","text":"The first four runs go from easy to hard. Distances and travel times are from Trạm."},{"type":"heading","text":"Easy to medium"},{"type":"runs","items":[{"name":"Hồ Xuân Hương","level":"Easy","run":"5 km loop","from":"3.4 km from Trạm, 10 min by car","note":"A gentle loop around the lake, good for the morning."},{"name":"Trúc Lâm monastery","level":"Easy–medium","run":"4 km downhill","from":"9.2 km from Trạm, 25 min by car","note":"Take the cable car up to the monastery, then run the pine trail back down to town. Go early in the morning, before the tour groups."}]},{"type":"heading","text":"Hard"},{"type":"runs","items":[{"name":"Langbiang","level":"Hard","run":"10.6 km loop, 717 m climb","from":"9.3 km from Trạm, 19 min by car to the foot","note":"A trail up Bà mountain, with the summit at 2,167 m. For something easier, take the road up Radar Peak.","caution":"The walking trail to the summit has been suspended for safety before. Check with the Langbiang tourist area, or message us, before you go."},{"name":"Cầu Đất tea hills","level":"Hard","run":"33.3 km loop, 1,200 m climb","from":"25.7 km from Trạm, 54 min by car","note":"Some smooth dirt roads, some rocky descents. Start early, before it gets hot."}]},{"type":"heading","text":"Within walking distance"},{"type":"runs","items":[{"name":"Thung Lũng Tình Yêu trail (Valley of Love)","level":"","run":"Route about 12 km","from":"1.8 km from Trạm, 24 min walk","note":"This is the run closest to Trạm. Ask us about the route before you go."}]},{"type":"heading","text":"Back at Trạm after a run"},{"type":"list","items":["There is a drying rack for your gear and a cold rinse.","The recovery corner has muscle rub and herbal tea.","Laundry is 50,000 VND per wash and dry."]},{"type":"heading","text":"Run with the Trạm group"},{"type":"text","text":"The group runs around Hồ Xuân Hương, about 5 km. The schedule is flexible, so message us to ask about the next run."},{"type":"heading","text":"Races near Trạm"},{"type":"races","items":[{"name":"Dalat Ultra Trail","text":"Usually in March, at Thung Lũng Tình Yêu (Valley of Love), about 1.8 km from Trạm.","href":"https://vietnammtbseries.com/en/"},{"name":"Vietnam Highlands Trail by UTMB","text":"In January, gathering at Lâm Viên Square.","href":"https://vietnamhighlands.utmb.world/"}]},{"type":"text","text":"Dates change every year, so check the official site before you book."}],"actions":[{"label":"Ask about the next run on Zalo","label_vi":"Nhắn Zalo hỏi buổi chạy","href":"https://zalo.me/84765679228","icon":"message"}]},{"id":"nhat-ky-o-mot-minh","large":false,"photo":"static/img/journal/room-key-large.webp","photoSmall":"static/img/journal/room-key-small.webp","imgLabel":"Room key in the door of room Sep 09","cat":"Travelling solo","title":"Your first stay at Trạm on your own","excerpt":"Check-in, the door password, quiet hours, the shared kitchen, and where to leave your bags after check-out.","body_vi":[{"type":"text","text":"Bạn đi một mình và chưa ở Trạm lần nào? Đây là những điều nên biết trước khi đến."},{"type":"heading","text":"Đường đến Trạm"},{"type":"text","text":"Trạm ở 228/6 Đường Phù Đổng Thiên Vương. Sân bay Liên Khương cách khoảng 32 km, 44 phút ô tô. Trạm xe buýt gần nhất cách khoảng 550 m, 8 phút đi bộ."},{"type":"heading","text":"Khi nhận phòng"},{"type":"text","text":"Nhận phòng từ 14:00. Muốn đến sớm hơn, bạn nhắn trước cho chúng tôi. Nhận phòng xong, bạn được cấp mật khẩu cửa để tự ra vào 24/7, không có giờ giới nghiêm."},{"type":"heading","text":"Buổi tối"},{"type":"text","text":"Giờ yên tĩnh từ 22:00 đến 6:00. Bạn về khuya thì đi nhẹ, nói khẽ giúp chúng tôi."},{"type":"heading","text":"Ăn uống và giặt đồ"},{"type":"list","items":["Giá phòng không gồm bữa sáng, nhưng bạn dùng được bếp chung và bãi nướng.","Nấu xong, bạn dọn ngay và để đồ lại chỗ cũ. Nếu không dọn sạch, phí dọn dẹp là 200.000đ.","Giặt sấy 50.000đ một lần, bạn hỏi quản gia hoặc lễ tân."]},{"type":"heading","text":"Muốn có người chạy cùng"},{"type":"text","text":"Nhóm Trạm chạy quanh Hồ Xuân Hương, khoảng 5 km. Lịch linh hoạt nên bạn nhắn chúng tôi để hỏi buổi gần nhất."},{"type":"heading","text":"Ngày về"},{"type":"text","text":"Trả phòng trước 12:00. Bạn báo trước thì gửi được hành lý miễn phí đến 18:00 cùng ngày."},{"type":"heading","text":"Liên hệ"},{"type":"text","text":"Bạn nhắn Zalo hoặc Facebook, hay gọi số +84 76 567 9228."}],"body":[{"type":"text","text":"Travelling alone and new to Trạm? Here is what to know before you arrive."},{"type":"heading","text":"Getting to Trạm"},{"type":"text","text":"Trạm is at 228/6 Đường Phù Đổng Thiên Vương. Liên Khương Airport is about 32 km away, 44 min by car. The nearest bus stop is about 550 m away, an 8 min walk."},{"type":"heading","text":"When you check in"},{"type":"text","text":"Check-in is from 14:00. To arrive earlier, message us first. After check-in you get the door password, so you can come and go 24/7. There is no curfew."},{"type":"heading","text":"In the evening"},{"type":"text","text":"Quiet hours are 10:00 PM to 6:00 AM. If you come back late, please walk softly and keep your voice down."},{"type":"heading","text":"Food and laundry"},{"type":"list","items":["Breakfast is not included, but you can use the shared kitchen and BBQ area.","Clean up right after cooking and put everything back. If it is not left clean, the cleaning fee is 200,000 VND.","Laundry is 50,000 VND per wash and dry. Ask the host or receptionist."]},{"type":"heading","text":"If you want company on a run"},{"type":"text","text":"The Trạm group runs around Hồ Xuân Hương, about 5 km. The schedule is flexible, so message us to ask about the next run."},{"type":"heading","text":"The day you leave"},{"type":"text","text":"Check-out is by 12:00. Let us know beforehand and you can leave your luggage for free until 18:00 that day."},{"type":"heading","text":"Contact"},{"type":"text","text":"Message us on Zalo or Facebook, or call +84 76 567 9228."}],"actions":[{"label":"Message Trạm on Zalo","label_vi":"Nhắn Zalo cho Trạm","href":"https://zalo.me/84765679228","icon":"message"}]},{"id":"nhat-ky-mot-ngay","large":false,"photo":"static/img/travel/night-market-large.webp","photoSmall":"static/img/travel/night-market-small.webp","imgLabel":"The square by Đà Lạt market at night","cat":"One-day plan","title":"A day near Trạm: lake, flower garden, night market","excerpt":"Run a loop of the lake in the morning, see the flower garden next, and eat bánh tráng nướng at night. All three are under 4 km from Trạm.","body_vi":[{"type":"text","text":"Hồ Xuân Hương, vườn hoa và chợ đêm đều cách Trạm chưa đến 4 km, nên bạn đi được cả ba trong một ngày."},{"type":"heading","text":"Buổi sáng: một vòng hồ Xuân Hương"},{"type":"text","text":"Hồ cách Trạm 3,4 km, khoảng 10 phút ô tô hoặc 45 phút đi bộ. Một vòng quanh hồ dài 5 km, nhẹ nhàng, hợp để chạy buổi sáng."},{"type":"heading","text":"Sau đó: vườn hoa thành phố"},{"type":"text","text":"Vườn hoa nhìn ra hồ Xuân Hương nên bạn ghé luôn sau khi chạy. Ở đây có cẩm tú cầu, hoa lan, hoa hồng và nhiều loài hoa khác. Vườn hoa cách Trạm 3,0 km, 9 phút ô tô."},{"type":"heading","text":"Buổi chiều: nghỉ ở Trạm"},{"type":"text","text":"Phòng nào cũng có vòi sen nước nóng. Nếu mỏi chân, bạn ra góc phục hồi, ở đó có kem bôi cơ và trà thảo mộc."},{"type":"heading","text":"Buổi tối: chợ đêm"},{"type":"text","text":"Chợ đêm cách Trạm 3,9 km, 11 phút ô tô. Trời lạnh, bạn nên thử bánh tráng nướng và sữa đậu nành nóng."},{"type":"heading","text":"Trước khi đi"},{"type":"list","items":["Trạm không cho thuê xe máy, nhưng có thể cho bạn liên hệ của nơi cho thuê uy tín.","Bạn xem trước giờ mở cửa của vườn hoa và chợ đêm trên Google Maps.","Bạn về khuya vẫn vào nhà được bằng mật khẩu cửa. Từ 22:00 là giờ yên tĩnh."]}],"body":[{"type":"text","text":"Hồ Xuân Hương, the flower garden and the night market are all under 4 km from Trạm, so you can fit all three into one day."},{"type":"heading","text":"Morning: a loop of Hồ Xuân Hương"},{"type":"text","text":"The lake is 3.4 km from Trạm, about 10 min by car or a 45 min walk. One loop is 5 km, gentle and good for a morning run."},{"type":"heading","text":"Next: the city flower garden"},{"type":"text","text":"The garden looks out over the lake, so go straight there after your run. It has hydrangeas, orchids, roses and many other flowers. It is 3.0 km from Trạm, 9 min by car."},{"type":"heading","text":"Afternoon: rest at Trạm"},{"type":"text","text":"Every room has a hot shower. If your legs are tired, the recovery corner has muscle rub and herbal tea."},{"type":"heading","text":"Evening: the night market"},{"type":"text","text":"The night market is 3.9 km from Trạm, 11 min by car. It gets cold, so try bánh tráng nướng (grilled rice paper) and hot soy milk."},{"type":"heading","text":"Before you go"},{"type":"list","items":["Trạm does not rent out motorbikes, but we can give you trusted local contacts.","Check the opening hours of the flower garden and night market on Google Maps.","If you come back late, the door password lets you in. Quiet hours start at 10:00 PM."]}],"actions":[{"label":"Directions to Hồ Xuân Hương","label_vi":"Chỉ đường đến Hồ Xuân Hương","href":"https://www.google.com/maps/dir/?api=1&destination=H%E1%BB%93%20Xu%C3%A2n%20H%C6%B0%C6%A1ng%2C%20%C4%90%C3%A0%20L%E1%BA%A1t&origin=11.9699365,108.4442988&travelmode=driving","icon":"pin"},{"label":"Directions to the flower garden","label_vi":"Chỉ đường đến vườn hoa","href":"https://www.google.com/maps/dir/?api=1&destination=V%C6%B0%E1%BB%9Dn%20hoa%20th%C3%A0nh%20ph%E1%BB%91%20%C4%90%C3%A0%20L%E1%BA%A1t&origin=11.9699365,108.4442988&travelmode=driving","icon":"pin"},{"label":"Directions to the night market","label_vi":"Chỉ đường đến chợ đêm","href":"https://www.google.com/maps/dir/?api=1&destination=11.9416,108.4383&origin=11.9699365,108.4442988&travelmode=driving","icon":"pin"}]}]
     </script>
 
     <!-- LocalBusiness structured data (schema.org) -->

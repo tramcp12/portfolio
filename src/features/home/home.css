@@ -110,13 +110,13 @@
   gap: var(--sp-4);
 }
 
-#cp12-wrap .hero-play-btn {
+#cp12-wrap .hero-secondary-btn {
   border-color: var(--border-accent-soft);
   background: var(--surface-inverse-glass);
   color: var(--text-inverse);
 }
 
-#cp12-wrap .hero-play-btn:hover {
+#cp12-wrap .hero-secondary-btn:hover {
   background: var(--surface-inverse-solid);
   color: var(--interactive-accent);
 }
@@ -127,7 +127,7 @@
   bottom: var(--sp-7);
   z-index: var(--z-raised);
   display: grid;
-  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(max-content, 1.5fr) minmax(0, 1fr); /* the price is the long one */
   inline-size: min(560px, calc(100% - var(--sp-7) * 2));
   overflow: hidden;
   background: var(--border-accent-soft);
@@ -136,7 +136,7 @@
 
 #cp12-wrap .stat-box {
   margin: 0;
-  padding: var(--sp-5);
+  padding: var(--sp-5) var(--sp-4);
   background: var(--surface-inverse-glass);
   text-align: center;
 }
@@ -150,8 +150,9 @@
   margin: var(--sp-2) 0 0;
   color: var(--interactive-accent);
   font-family: var(--typography-serif);
-  font-size: var(--fs-data-lg);
+  font-size: var(--fs-h2);
   line-height: 1;
+  white-space: nowrap;
 }
 
 #cp12-wrap .stat-label {

@@ -1,4 +1,6 @@
-/* ── 3. Hero play button — opens welcome-video modal (IIFE 5 owns the modal) ── */
+/* ── 3. Opens the welcome-film modal (IIFE 5 owns the modal) ──
+ * Dormant: the film is not published, so the page has no #heroPlayBtn yet.
+ * Add a button with that id to bring it back. */
 (function () {
   try {
     const heroPlay = document.getElementById("heroPlayBtn");

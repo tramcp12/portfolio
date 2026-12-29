@@ -212,7 +212,7 @@
                     <h3 class="explore-name" data-i18n="explore.card3.name">Đỉnh núi Langbiang</h3>
                     <p class="explore-type" data-i18n="explore.card3.cat">Trail running &middot; Mountain</p>
                   </div>
-                  <p class="explore-desc" data-i18n="explore.card3.highlight">A trail loop up Bà mountain, with the summit at 2,167 m. For something easier, take the road up Radar Peak.</p>
+                  <p class="explore-desc" data-i18n="explore.card3.highlight">A trail loop up Bà mountain, with the summit at 2,167 m. For something easier, take the road up Radar Peak. Ask before you go: the summit trail has been suspended for safety before.</p>
                   <dl class="explore-run">
                     <div class="explore-fact">
                       <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-loop"></use></svg><span data-i18n="explore.fact.loop">Loop</span></dt>

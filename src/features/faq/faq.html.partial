@@ -1,20 +1,26 @@
         <section
-          class="faq-section sect-faq"
+          class="faq-section"
           id="faq"
           aria-labelledby="faqHeading"
           data-section="faq"
         >
           <div class="faq-inner cp12-reveal">
-            <div class="section-label section-label--light" aria-hidden="true" data-i18n="faq.label">
-              Common Questions
+            <div class="faq-head">
+              <div class="section-label section-label--left section-label--light" aria-hidden="true" data-i18n="faq.label">
+                Common Questions
+              </div>
+              <h2 class="section-heading" id="faqHeading" data-i18n-html="faq.heading">
+                Everything you <em>need to know.</em>
+              </h2>
             </div>
-            <h2 class="section-heading" id="faqHeading" data-i18n-html="faq.heading">
-              Everything you <em>need to know.</em>
-            </h2>
 
             <div class="faq-grid">
               <!-- Rendered by faq.js from faq.json -->
             </div>
+
+            <div class="faq-help">
+              <p data-i18n="faq.help.text">Can't find your question? Just ask us.</p>
+              <a href="https://zalo.me/84765679228" class="btn-outline btn-outline--on-light" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-message"></use></svg><span data-i18n="faq.help.btn">Message us on Zalo</span></a>
+            </div>
           </div>
         </section>
-
