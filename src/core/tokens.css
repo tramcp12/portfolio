@@ -17,6 +17,7 @@
   /* Earths */
   --earth: #8b6347;
   --terracotta: #c4724a;
+  --terracotta-deep: #a85d38; /* 4.5:1 and up under --warm-white text */
   --gold: #b3a05b;
 
   /* Darks */
@@ -206,6 +207,7 @@
   --surface-brand-light: var(--pine-light);
   --surface-brand-mid: var(--pine-mid);
   --surface-accent: var(--terracotta);
+  --surface-accent-deep: var(--terracotta-deep);
   --surface-earth: var(--earth);
   --surface-cool: var(--slate-blue);
   --surface-cool-mid: var(--slate-blue-mid);
