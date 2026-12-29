@@ -29,6 +29,11 @@ const FOCUS = {
   "nov-11/1-bed-view-2": 0.55,
 };
 
+/* Optional tighter 3:2 crop: left, top and width as fractions of the upright photo (height follows). Overrides FOCUS. */
+const CROP = {
+  "nov-11/1-bed-view-1": { left: 0, top: 0.18, width: 0.58 },
+};
+
 async function crop(id, photo) {
   const src = path.join(root, "static/img/rooms/details", id, photo + ".jpg");
   const upright = await sharp(src).rotate().toBuffer({ resolveWithObject: true });
@@ -37,8 +42,12 @@ async function crop(id, photo) {
   const w = Math.min(width, Math.round(height * 1.5));
   const h = Math.min(height, Math.round(width / 1.5));
   const focus = FOCUS[id + "/" + photo] ?? 0.5;
+  const box = CROP[id + "/" + photo];
+  const area = box
+    ? { left: Math.round(width * box.left), top: Math.round(height * box.top), width: Math.round(width * box.width), height: Math.round(width * box.width / 1.5) }
+    : { left: Math.round((width - w) / 2), top: Math.round((height - h) * focus), width: w, height: h };
   await sharp(upright.data)
-    .extract({ left: Math.round((width - w) / 2), top: Math.round((height - h) * focus), width: w, height: h })
+    .extract(area)
     .resize(600, 400)
     .webp({ quality: 76 })
     .toFile(path.join(root, "static/img/rooms/catalog/photos/gallery", id + "-" + photo + "-strip.webp"));

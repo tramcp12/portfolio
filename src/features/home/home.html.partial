@@ -56,7 +56,7 @@
 
           <aside class="hero-glance-stat" data-i18n-aria-label="hero.stat.aria" aria-label="Quick facts">
             <dl class="stat-box">
-              <dt class="stat-label" data-i18n="hero.stat.roomTypes">Room Types</dt>
+              <dt class="stat-label" data-i18n="hero.stat.rooms">Rooms</dt>
               <dd class="stat-num num">7</dd>
             </dl>
             <dl class="stat-box">
@@ -65,7 +65,7 @@
             </dl>
             <dl class="stat-box">
               <dt class="stat-label" data-i18n="hero.stat.altitude">Altitude</dt>
-              <dd class="stat-num num">1500m</dd>
+              <dd class="stat-num num" data-i18n="altitude.value">1,500m</dd>
             </dl>
           </aside>
 
