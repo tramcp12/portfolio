@@ -13,10 +13,10 @@
   const closeBtn    = modal.querySelector(".room-modal-close");
   const bookBtn     = modal.querySelector(".room-modal-book-btn");
   const modalName   = modal.querySelector(".room-modal-name");
-  const modalPrice  = modal.querySelector(".room-modal-price");
+  const modalType   = modal.querySelector(".room-modal-type");
+  const modalPrices = modal.querySelector(".room-modal-prices");
   const modalDesc   = modal.querySelector(".room-modal-desc");
-  const modalAmen   = modal.querySelector(".room-modal-amenities");
-  const modalMeta   = modal.querySelector(".room-modal-meta");
+  const modalFacts  = modal.querySelector(".room-modal-facts");
 
   let rooms = [];
   try {
@@ -50,7 +50,21 @@
    * but we also need aria-hidden so removeAttribute("aria-hidden") signals open state */
   modal.setAttribute("aria-hidden", "true");
 
-  /* ── Photo display ── */
+  /* The camera originals in photos[].src are 3–7 MB each, so the page only ever
+   * loads the resized copies: static/img/rooms/details/jan-01/door.jpg becomes
+   * …/catalog/photos/gallery/jan-01-door.webp (suffix "", "-thumb" or "-strip").
+   * build.js Phase 8e checks that every one exists. */
+  function galleryPath(src, suffix) {
+    const match = /\/details\/([^/]+)\/([^/]+)\.jpg$/.exec(src);
+    if (!match) return src;
+    return "static/img/rooms/catalog/photos/gallery/" + match[1] + "-" + match[2] + suffix + ".webp";
+  }
+  function posterPath(src, width) {
+    return src.replace(/([^/]+)\.jpg$/, "variants/$1-" + width + ".webp");
+  }
+
+  /* ── Photo display ──
+   * Item 0 is the room's poster; the photos follow in rooms.json order. */
   function showPhoto(idx) {
     if (!currentPhotos.length) return;
     if (idx < 0) idx = currentPhotos.length - 1;
@@ -61,15 +75,23 @@
     const altLabel = (currentLang === "vi" && photo.alt_vi) ? photo.alt_vi : (photo.alt || "");
 
     /* Set via DOM API — no innerHTML url() injection */
-    mainImg.style.backgroundImage = "url(" + JSON.stringify(photo.src) + ")";
+    mainImg.style.backgroundImage = "url(" + JSON.stringify(photo.full) + ")";
     mainImg.setAttribute("aria-label", altLabel);
-    if (caption) caption.textContent = altLabel;
-    if (counter) counter.textContent = formatPhotoCount(idx + 1, currentPhotos.length);
+    if (caption) caption.textContent = photo.caption || altLabel;
+    if (counter) {
+      counter.textContent = photo.isPoster
+        ? getString("panel.poster")
+        : formatPhotoCount(idx, currentPhotos.length - 1);
+    }
 
     const thumbs = thumbsCont ? thumbsCont.querySelectorAll(".room-modal-thumb") : [];
     for (let i = 0; i < thumbs.length; i++) {
       thumbs[i].classList.toggle("active", i === idx);
       thumbs[i].setAttribute("aria-pressed", i === idx ? "true" : "false");
+    }
+    /* Keep the current thumbnail in view without scrolling the dialog itself */
+    if (thumbs[idx]) {
+      thumbsCont.scrollLeft = thumbs[idx].offsetLeft - (thumbsCont.clientWidth - thumbs[idx].offsetWidth) / 2;
     }
   }
 
@@ -84,14 +106,14 @@
       const label = (currentLang === "vi" && photo.alt_vi) ? photo.alt_vi : (photo.alt || ("Photo " + (idx + 1)));
       btn.setAttribute("aria-label", label);
       btn.setAttribute("aria-pressed", idx === currentPhotoIndex ? "true" : "false");
-      btn.style.backgroundImage = "url(" + JSON.stringify(photo.src) + ")";
+      btn.style.backgroundImage = "url(" + JSON.stringify(photo.thumb) + ")";
       btn.addEventListener("click", function () { showPhoto(idx); });
       thumbsCont.appendChild(btn);
     });
   }
 
   /* ── Populate modal for a given room + language ── */
-  function populateModal(roomIndex, lang) {
+  function populateModal(roomIndex, lang, photoIndex) {
     const r = rooms[roomIndex];
     if (!r) return;
     currentLang = lang || "vi";
@@ -99,34 +121,35 @@
     const isVi     = currentLang === "vi";
     const name     = (isVi && r.name_vi) ? r.name_vi : r.name;
     const desc     = (isVi && r.desc_vi)     ? r.desc_vi     : r.desc;
-    const amenities= (isVi && r.amenities_vi)? r.amenities_vi: (r.amenities || []);
-    const metaList = (isVi && r.meta_vi)     ? r.meta_vi     : (r.meta || []);
-    const nightLbl = isVi ? "VND / đêm" : "VND / night";
 
     if (modalName)  modalName.textContent  = name;
-    if (modalPrice) modalPrice.textContent = r.price + " " + nightLbl;
+    if (modalType)  modalType.textContent  = getString("rooms.type." + r.group);
+    if (modalPrices) modalPrices.innerHTML = window.cp12RoomPrices(r, currentLang);
+    if (modalFacts)  modalFacts.innerHTML  = window.cp12RoomFacts(r, currentLang);
     if (modalDesc)  modalDesc.textContent  = desc;
 
-    if (modalMeta) {
-      modalMeta.innerHTML = metaList.map(function (m) {
-        return "<span>" + window.cp12MetaIcon(m.icon) + " " + escHtml(m.text) + "</span>";
-      }).join("");
+    currentPhotos = (r.photos || []).map(function (photo) {
+      return {
+        full: galleryPath(photo.src, ""),
+        thumb: galleryPath(photo.src, "-thumb"),
+        alt: photo.alt,
+        alt_vi: photo.alt_vi
+      };
+    });
+    if (r.coverPhoto) {
+      const posterAlt = window.cp12RoomPosterAlt(r, currentLang);
+      currentPhotos.unshift({
+        isPoster: true,
+        caption: getString("panel.posterCaption").replace("{name}", name),
+        full: posterPath(r.coverPhoto, window.devicePixelRatio > 1 ? 1080 : 720),
+        thumb: posterPath(r.coverPhoto, 360),
+        alt: posterAlt,
+        alt_vi: posterAlt
+      });
     }
-    if (modalAmen) {
-      modalAmen.innerHTML = amenities.map(function (a) {
-        return "<span class=\"room-modal-amenity-chip\">" + escHtml(a) + "</span>";
-      }).join("");
-    }
-
-    currentPhotos = [];
-    if (r.photos && r.photos.length > 0) {
-      currentPhotos = r.photos;
-    } else if (r.coverPhoto) {
-      currentPhotos = [{ src: r.coverPhoto, alt: name, alt_vi: name }];
-    }
-    currentPhotoIndex = 0;
+    currentPhotoIndex = Math.min(photoIndex || 0, Math.max(currentPhotos.length - 1, 0));
     buildThumbs();
-    if (currentPhotos.length > 0) showPhoto(0);
+    showPhoto(currentPhotoIndex);
 
     /* i18n labels; the room name stays in the booking link's accessible name */
     if (bookBtn) {
@@ -141,8 +164,9 @@
     modal.setAttribute("aria-label", getString("panel.regionLabel") + " — " + name);
   }
 
-  /* ── Open modal ── */
-  function openModal(roomIndex, lang) {
+  /* ── Open modal ──
+   * photoIndex: 0 is the poster, 1 the first photo. */
+  function openModal(roomIndex, lang, photoIndex) {
     if (isOpen && roomIndex === currentRoomIndex) return; /* same room, already open */
 
     currentRoomIndex = roomIndex;
@@ -152,7 +176,7 @@
       /* Cross-room swap: fade content, repopulate, fade back */
       modalInner.classList.add("room-modal-switching");
       setTimeout(function () {
-        populateModal(roomIndex, lang);
+        populateModal(roomIndex, lang, photoIndex);
         modalInner.classList.remove("room-modal-switching");
       }, modalSwitchMs);
       return;
@@ -162,11 +186,15 @@
     lastFocus    = document.activeElement;
     savedScrollY = window.pageYOffset || window.scrollY;
 
-    populateModal(roomIndex, lang);
+    populateModal(roomIndex, lang, photoIndex);
     modal.removeAttribute("aria-hidden");
     modal.style.display = "flex";
     document.body.style.overflow = "hidden";
     isOpen = true;
+
+    /* Thumbnails can only be scrolled into view once the dialog is laid out */
+    showPhoto(currentPhotoIndex);
+    modalInner.scrollTop = 0;
 
     requestAnimationFrame(function () {
       modal.classList.add("open");
@@ -205,7 +233,7 @@
   function refreshModalLang(lang) {
     currentLang = lang;
     if (isOpen && currentRoomIndex >= 0) {
-      populateModal(currentRoomIndex, lang);
+      populateModal(currentRoomIndex, lang, currentPhotoIndex);
     }
   }
 

@@ -41,9 +41,8 @@
     <link rel="alternate" hreflang="vi" href="https://tramcp12.github.io/portfolio/" >
     <link rel="alternate" hreflang="x-default" href="https://tramcp12.github.io/portfolio/" >
     <link rel="icon" href="favicon.svg" type="image/svg+xml" >
-    <!-- Targeted AVIF/WebP Preload to resolve LCP under 2.0s without candidate mismatches -->
-    <link rel="preload" as="image" imagesrcset="static/img/hero/hero-cover-480.avif 480w, static/img/hero/hero-cover-768.avif 768w, static/img/hero/hero-cover-1200.avif 1200w, static/img/hero/hero-cover-1920.avif 1920w" imagesizes="100vw" type="image/avif">
-    <link rel="preload" as="image" imagesrcset="static/img/hero/hero-cover-480.webp 480w, static/img/hero/hero-cover-768.webp 768w, static/img/hero/hero-cover-1200.webp 1200w, static/img/hero/hero-cover-1920.webp 1920w" imagesizes="100vw" type="image/webp">
+    <!-- AVIF-only hero preload (LCP); imagesrcset and imagesizes mirror the hero <picture> -->
+    <link rel="preload" as="image" imagesrcset="static/img/hero/hero-cover-480.avif 480w, static/img/hero/hero-cover-768.avif 768w, static/img/hero/hero-cover-1200.avif 1200w, static/img/hero/hero-cover-1920.avif 1920w" imagesizes="(min-width: 1280px) and (min-aspect-ratio: 8/5) 100vw, 167vw" type="image/avif" fetchpriority="high">
     <!-- Room catalog images are lazy responsive pictures; build.js intentionally does not preload them. -->
     <!-- @ROOMS_COVER_PRELOAD@ -->
     <!-- DNS prefetch for booking channels -->

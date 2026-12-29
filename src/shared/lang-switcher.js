@@ -106,16 +106,18 @@
       .replace(/'/g, "&#39;");
   };
 
-  /* ── Shared line-icon helpers — exposed for IIFEs 1, 2 ──
-   * Icons are <symbol>s in layout/icons.html.partial. rooms.json keeps its
-   * meta[].icon emoji as a key; it is mapped to a symbol here (escaped so no
-   * emoji is written in source). */
-  const META_ICONS = { "\uD83D\uDC65": "users", "\uD83D\uDECF\uFE0F": "bed" };
+  /* ── Shared price formatter — exposed for IIFE 1 ──
+   * rooms.json stores "585K"; the page shows 585.000đ or 585,000 VND. */
+  window.cp12FormatPrice = function (price, lang) {
+    const thousands = parseInt(price, 10);
+    if (!Number.isFinite(thousands)) return String(price);
+    return lang === "vi" ? thousands + ".000đ" : thousands + ",000 VND";
+  };
+
+  /* ── Shared line-icon helper — exposed for IIFE 1 ──
+   * Icons are <symbol>s in layout/icons.html.partial. */
   window.cp12Icon = function (name) {
     return '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-' + name + '"></use></svg>';
-  };
-  window.cp12MetaIcon = function (key) {
-    return META_ICONS[key] ? window.cp12Icon(META_ICONS[key]) : "";
   };
 
   /* ── Shared i18n string accessor — exposed for IIFEs 1, 2, 7 ──

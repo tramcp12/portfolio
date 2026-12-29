@@ -20,6 +20,30 @@
             </p>
           </div>
 
+          <!-- True for every room, so said once here and not on each card -->
+          <dl class="rooms-common">
+            <div class="rooms-common-item">
+              <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check"></use></svg><span data-i18n="rooms.common.included.label">Every room has</span></dt>
+              <dd data-i18n="rooms.common.included">WiFi. The kitchen, BBQ area and parking are shared, and a 7-seat car fits.</dd>
+            </div>
+            <div class="rooms-common-item">
+              <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-clock"></use></svg><span data-i18n="rooms.common.times.label">Check-in and check-out</span></dt>
+              <dd data-i18n="rooms.common.times">Check-in from 14:00, check-out before 12:00.</dd>
+            </div>
+            <div class="rooms-common-item">
+              <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-tag"></use></svg><span data-i18n="rooms.common.price.label">Price</span></dt>
+              <dd data-i18n="rooms.common.price">Per night. 10% off when you book 3 days or more. No surcharge at full occupancy.</dd>
+            </div>
+            <div class="rooms-common-item">
+              <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bed"></use></svg><span data-i18n="rooms.common.beds.label">Beds</span></dt>
+              <dd data-i18n="rooms.common.beds">King-size, 2 guests per bed. Extra bed at no charge if you ask before booking.</dd>
+            </div>
+            <div class="rooms-common-item">
+              <dt><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-info"></use></svg><span data-i18n="rooms.common.notIncluded.label">Please note</span></dt>
+              <dd data-i18n="rooms.common.notIncluded">Rooms have no air conditioning. Breakfast is not included.</dd>
+            </div>
+          </dl>
+
           <!-- Rendered at runtime from #rooms-data JSON by cp12.js IIFE 1 -->
-          <div id="rooms-grid" class="rooms-grid rooms-grid--featured"></div>
+          <div id="rooms-grid" class="rooms-grid"></div>
         </section>

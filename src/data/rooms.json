@@ -4,40 +4,109 @@
     "coverPhoto": "static/img/rooms/catalog/jan-01.jpg",
     "name": "Jan 01",
     "name_vi": "Jan 01",
-    "bestFor": "Best for: couples or solo travelers who want a private balcony with misty hillside views at sunrise.",
-    "bestFor_vi": "Lý tưởng cho: cặp đôi hoặc khách solo muốn ban công riêng nhìn ra sườn đồi sương mờ lúc bình minh.",
+    "group": "single-balcony",
     "price": "585K",
+    "priceWeekend": "650K",
     "featured": true,
-    "desc": "A cozy private room with a balcony overlooking Đà Lạt's misty hillsides. Cabin-style furnishings, private bathroom, and the kind of quiet that helps you sleep well.",
-    "desc_vi": "Phòng riêng ấm cúng với ban công nhìn ra những sườn đồi sương mờ Đà Lạt. Nội thất ca-ban mộc mạc, toilet riêng và sự yên tĩnh giúp bạn ngủ ngon.",
+    "desc": "Light comes in from the balcony door and the windows. The tea table sits right by the window.",
+    "desc_vi": "Nắng vào từ cửa ban công và cửa sổ. Bàn trà đặt ngay cạnh cửa sổ.",
+    "facts": [
+      {
+        "key": "guests",
+        "value": "2 guests, 1 bed",
+        "value_vi": "2 khách, 1 giường"
+      },
+      {
+        "key": "toilet",
+        "value": "In the room, with a glass shower",
+        "value_vi": "Trong phòng, có vách tắm kính"
+      },
+      {
+        "key": "balcony",
+        "value": "Looks over houses and a hill",
+        "value_vi": "Nhìn ra nhà phố và đồi"
+      },
+      {
+        "key": "furniture",
+        "value": "TV, wardrobe, round table with two chairs",
+        "value_vi": "TV, tủ áo, bàn tròn và hai ghế"
+      },
+      {
+        "key": "bestFor",
+        "value": "Couples or solo travelers",
+        "value_vi": "Cặp đôi hoặc khách đi một mình"
+      }
+    ],
     "meta": [
-      { "icon": "👥", "text": "2 guests" }
+      {
+        "icon": "👥",
+        "text": "2 guests"
+      }
     ],
     "meta_vi": [
-      { "icon": "👥", "text": "2 khách" }
+      {
+        "icon": "👥",
+        "text": "2 khách"
+      }
     ],
-    "amenities": ["WiFi", "Balcony", "Private Bathroom", "Shared Kitchen", "BBQ Area", "Parking"],
-    "amenities_vi": ["WiFi", "Ban công", "Toilet riêng", "Bếp chung", "Bãi nướng", "Bãi xe"],
+    "amenities": [
+      "WiFi",
+      "Balcony",
+      "Private Bathroom",
+      "Shared Kitchen",
+      "BBQ Area",
+      "Parking"
+    ],
+    "amenities_vi": [
+      "WiFi",
+      "Ban công",
+      "Toilet riêng",
+      "Bếp chung",
+      "Bãi nướng",
+      "Bãi xe"
+    ],
+    "strip": [
+      {
+        "photo": "1-bed-view-3",
+        "label": "Bed, wardrobe",
+        "label_vi": "Giường, tủ áo"
+      },
+      {
+        "photo": "balcony-door",
+        "label": "Balcony",
+        "label_vi": "Ban công"
+      },
+      {
+        "photo": "toilet-2",
+        "label": "Bathroom",
+        "label_vi": "Phòng tắm"
+      },
+      {
+        "photo": "window",
+        "label": "TV, tea table",
+        "label_vi": "TV, bàn trà"
+      }
+    ],
     "photos": [
       {
         "src": "static/img/rooms/details/jan-01/1-bed-view-1.jpg",
-        "alt": "Bed View, Photo 1",
-        "alt_vi": "Giường ngủ, Ảnh 1"
+        "alt": "Bed facing the balcony door",
+        "alt_vi": "Giường nhìn ra cửa ban công"
       },
       {
         "src": "static/img/rooms/details/jan-01/1-bed-view-2.jpg",
-        "alt": "Bed View, Photo 2",
-        "alt_vi": "Giường ngủ, Ảnh 2"
+        "alt": "The room seen from the door, balcony ahead",
+        "alt_vi": "Phòng nhìn từ cửa vào, phía trước là ban công"
       },
       {
         "src": "static/img/rooms/details/jan-01/1-bed-view-3.jpg",
-        "alt": "Bed View, Photo 3",
-        "alt_vi": "Giường ngủ, Ảnh 3"
+        "alt": "Bed, wooden wardrobe and bathroom door",
+        "alt_vi": "Giường, tủ áo gỗ và cửa phòng tắm"
       },
       {
         "src": "static/img/rooms/details/jan-01/balcony-door.jpg",
-        "alt": "Balcony Door",
-        "alt_vi": "Cửa ban công"
+        "alt": "Open balcony door with houses and a hill outside",
+        "alt_vi": "Cửa ban công mở, bên ngoài là nhà phố và đồi"
       },
       {
         "src": "static/img/rooms/details/jan-01/door.jpg",
@@ -46,18 +115,18 @@
       },
       {
         "src": "static/img/rooms/details/jan-01/toilet-1.jpg",
-        "alt": "Bathroom, Photo 1",
-        "alt_vi": "Phòng tắm, Ảnh 1"
+        "alt": "Glass shower and toilet",
+        "alt_vi": "Vách tắm kính và bồn cầu"
       },
       {
         "src": "static/img/rooms/details/jan-01/toilet-2.jpg",
-        "alt": "Bathroom, Photo 2",
-        "alt_vi": "Phòng tắm, Ảnh 2"
+        "alt": "Washbasin and mirror",
+        "alt_vi": "Bồn rửa và gương"
       },
       {
         "src": "static/img/rooms/details/jan-01/window.jpg",
-        "alt": "Window View",
-        "alt_vi": "Cửa sổ"
+        "alt": "TV, tea table and two chairs by the window",
+        "alt_vi": "TV, bàn trà và hai ghế cạnh cửa sổ"
       }
     ]
   },
@@ -66,55 +135,126 @@
     "coverPhoto": "static/img/rooms/catalog/feb-02.jpg",
     "name": "Feb 02",
     "name_vi": "Feb 02",
-    "bestFor": "Best for: two friends traveling together who want space to spread out after a long trail day.",
-    "bestFor_vi": "Lý tưởng cho: hai người bạn đồng hành muốn không gian rộng rãi sau một ngày dài trên đường mòn.",
+    "group": "double",
     "price": "850K",
+    "priceWeekend": "950K",
     "featured": false,
-    "desc": "A spacious twin room with two beds and a private balcony — ideal for friends traveling together. Ample space to unwind after a day on the trails.",
-    "desc_vi": "Phòng đôi rộng rãi với hai giường và ban công riêng — lý tưởng cho bạn bè cùng du lịch. Không gian thoải mái để thư giãn sau một ngày trên những con đường mòn.",
+    "desc": "Two large beds in one room, with a row of windows and a tea table by the balcony.",
+    "desc_vi": "Hai giường lớn trong một phòng, có dãy cửa sổ và bàn trà cạnh cửa ban công.",
+    "facts": [
+      {
+        "key": "guests",
+        "value": "4 guests, 2 beds",
+        "value_vi": "4 khách, 2 giường"
+      },
+      {
+        "key": "toilet",
+        "value": "In the room",
+        "value_vi": "Trong phòng"
+      },
+      {
+        "key": "balcony",
+        "value": "Looks over the houses nearby",
+        "value_vi": "Nhìn ra khu nhà xung quanh"
+      },
+      {
+        "key": "furniture",
+        "value": "TV, round table with two chairs, bedside table",
+        "value_vi": "TV, bàn tròn và hai ghế, tủ đầu giường"
+      },
+      {
+        "key": "bestFor",
+        "value": "A group of up to 4",
+        "value_vi": "Nhóm bạn đi cùng nhau, tối đa 4 người"
+      }
+    ],
     "meta": [
-      { "icon": "👥", "text": "4 guests" }
+      {
+        "icon": "👥",
+        "text": "4 guests"
+      }
     ],
     "meta_vi": [
-      { "icon": "👥", "text": "4 khách" }
+      {
+        "icon": "👥",
+        "text": "4 khách"
+      }
     ],
-    "amenities": ["WiFi", "Balcony", "Private Bathroom", "2 Beds", "Shared Kitchen", "BBQ Area", "Parking"],
-    "amenities_vi": ["WiFi", "Ban công", "Toilet riêng", "2 giường", "Bếp chung", "Bãi nướng", "Bãi xe"],
+    "amenities": [
+      "WiFi",
+      "Balcony",
+      "Private Bathroom",
+      "2 Beds",
+      "Shared Kitchen",
+      "BBQ Area",
+      "Parking"
+    ],
+    "amenities_vi": [
+      "WiFi",
+      "Ban công",
+      "Toilet riêng",
+      "2 giường",
+      "Bếp chung",
+      "Bãi nướng",
+      "Bãi xe"
+    ],
+    "strip": [
+      {
+        "photo": "2-beds-view-1",
+        "label": "Two beds",
+        "label_vi": "Hai giường"
+      },
+      {
+        "photo": "balcony-door",
+        "label": "Balcony",
+        "label_vi": "Ban công"
+      },
+      {
+        "photo": "toilet-1",
+        "label": "Bathroom",
+        "label_vi": "Phòng tắm"
+      },
+      {
+        "photo": "decord-1",
+        "label": "Tea table",
+        "label_vi": "Bàn trà"
+      }
+    ],
     "photos": [
       {
         "src": "static/img/rooms/details/feb-02/2-beds-view-1.jpg",
-        "alt": "Twin Beds, Photo 1",
-        "alt_vi": "Hai giường, Ảnh 1"
+        "alt": "Two large beds with a window between them",
+        "alt_vi": "Hai giường lớn, giữa là cửa sổ"
       },
       {
         "src": "static/img/rooms/details/feb-02/2-beds-view-2.jpg",
-        "alt": "Twin Beds, Photo 2",
-        "alt_vi": "Hai giường, Ảnh 2"
+        "alt": "Both beds and the TV seen from the balcony side",
+        "alt_vi": "Hai giường và TV nhìn từ phía ban công"
       },
       {
         "src": "static/img/rooms/details/feb-02/2-beds-view-3.jpg",
-        "alt": "Twin Beds, Photo 3",
-        "alt_vi": "Hai giường, Ảnh 3"
+        "alt": "Two beds and the windows",
+        "alt_vi": "Hai giường và cửa sổ"
       },
       {
         "src": "static/img/rooms/details/feb-02/balcony-door.jpg",
-        "alt": "Balcony Door",
-        "alt_vi": "Cửa ban công"
+        "alt": "Beds, TV and the open balcony door",
+        "alt_vi": "Giường, TV và cửa ban công mở"
       },
       {
         "src": "static/img/rooms/details/feb-02/decord-1.jpg",
-        "alt": "Room Décor, Photo 1",
-        "alt_vi": "Trang trí phòng, Ảnh 1"
+        "alt": "Tea table and two chairs by the balcony door",
+        "alt_vi": "Bàn trà và hai ghế cạnh cửa ban công"
       },
       {
         "src": "static/img/rooms/details/feb-02/decord-2.jpg",
-        "alt": "Room Décor, Photo 2",
-        "alt_vi": "Trang trí phòng, Ảnh 2"
+        "alt": "Flower vase by the window",
+        "alt_vi": "Lọ hoa cạnh cửa sổ"
       },
       {
         "src": "static/img/rooms/details/feb-02/decord-3.jpg",
-        "alt": "Room Décor, Photo 3",
-        "alt_vi": "Trang trí phòng, Ảnh 3"
+        "alt": "Potted plant",
+        "alt_vi": "Chậu cây xanh"
       },
       {
         "src": "static/img/rooms/details/feb-02/door.jpg",
@@ -123,13 +263,13 @@
       },
       {
         "src": "static/img/rooms/details/feb-02/toilet-1.jpg",
-        "alt": "Bathroom",
-        "alt_vi": "Phòng tắm"
+        "alt": "Washbasin and mirror",
+        "alt_vi": "Bồn rửa và gương"
       },
       {
         "src": "static/img/rooms/details/feb-02/window.jpg",
-        "alt": "Window View",
-        "alt_vi": "Cửa sổ"
+        "alt": "TV and the window at the end of the room",
+        "alt_vi": "TV và cửa sổ cuối phòng"
       }
     ]
   },
@@ -138,60 +278,129 @@
     "coverPhoto": "static/img/rooms/catalog/mar-03.jpg",
     "name": "Mar 03",
     "name_vi": "Mar 03",
-    "bestFor": "Best for: guests who want a bright, airy room with city views and easy access to town.",
-    "bestFor_vi": "Lý tưởng cho: khách muốn phòng thoáng sáng với view thành phố và dễ dàng khám phá trung tâm.",
+    "group": "single-balcony",
     "price": "585K",
+    "priceWeekend": "650K",
     "featured": false,
-    "desc": "Bright and airy with a private balcony offering city views. Cabin décor, private bathroom, and natural highland light — a great base for exploring Đà Lạt.",
-    "desc_vi": "Sáng và thoáng với ban công riêng nhìn ra thành phố. Nội thất ca-ban, toilet riêng và ánh sáng cao nguyên tự nhiên — điểm xuất phát tốt để khám phá Đà Lạt.",
+    "desc": "Bright, with a balcony over the city. On clear days you can see mountains far off.",
+    "desc_vi": "Phòng sáng, ban công nhìn ra thành phố. Hôm trời trong thấy được núi phía xa.",
+    "facts": [
+      {
+        "key": "guests",
+        "value": "2 guests, 1 bed",
+        "value_vi": "2 khách, 1 giường"
+      },
+      {
+        "key": "toilet",
+        "value": "In the room, with a glass shower",
+        "value_vi": "Trong phòng, có vách tắm kính"
+      },
+      {
+        "key": "balcony",
+        "value": "Looks over the city and distant mountains",
+        "value_vi": "Nhìn ra thành phố và núi phía xa"
+      },
+      {
+        "key": "furniture",
+        "value": "TV, wardrobe, dressing table with a mirror and stool",
+        "value_vi": "TV, tủ áo, bàn trang điểm có gương và ghế"
+      },
+      {
+        "key": "bestFor",
+        "value": "Guests who want a bright room with a view",
+        "value_vi": "Khách thích phòng sáng, có tầm nhìn"
+      }
+    ],
     "meta": [
-      { "icon": "👥", "text": "2 guests" }
+      {
+        "icon": "👥",
+        "text": "2 guests"
+      }
     ],
     "meta_vi": [
-      { "icon": "👥", "text": "2 khách" }
+      {
+        "icon": "👥",
+        "text": "2 khách"
+      }
     ],
-    "amenities": ["WiFi", "Balcony", "Private Bathroom", "Shared Kitchen", "BBQ Area", "Parking"],
-    "amenities_vi": ["WiFi", "Ban công", "Toilet riêng", "Bếp chung", "Bãi nướng", "Bãi xe"],
+    "amenities": [
+      "WiFi",
+      "Balcony",
+      "Private Bathroom",
+      "Shared Kitchen",
+      "BBQ Area",
+      "Parking"
+    ],
+    "amenities_vi": [
+      "WiFi",
+      "Ban công",
+      "Toilet riêng",
+      "Bếp chung",
+      "Bãi nướng",
+      "Bãi xe"
+    ],
+    "strip": [
+      {
+        "photo": "1-bed-view-1",
+        "label": "Bed",
+        "label_vi": "Giường"
+      },
+      {
+        "photo": "window-view",
+        "label": "View",
+        "label_vi": "Tầm nhìn"
+      },
+      {
+        "photo": "toilet-1",
+        "label": "Bathroom",
+        "label_vi": "Phòng tắm"
+      },
+      {
+        "photo": "decord",
+        "label": "Dressing table",
+        "label_vi": "Bàn trang điểm"
+      }
+    ],
     "photos": [
       {
         "src": "static/img/rooms/details/mar-03/1-bed-view-1.jpg",
-        "alt": "Bed View, Photo 1",
-        "alt_vi": "Giường ngủ, Ảnh 1"
+        "alt": "Bed and bedside table by the window",
+        "alt_vi": "Giường và tủ đầu giường cạnh cửa sổ"
       },
       {
         "src": "static/img/rooms/details/mar-03/1-bed-view-2.jpg",
-        "alt": "Bed View, Photo 2",
-        "alt_vi": "Giường ngủ, Ảnh 2"
+        "alt": "Bathroom door and dressing table",
+        "alt_vi": "Cửa phòng tắm và bàn trang điểm"
       },
       {
         "src": "static/img/rooms/details/mar-03/1-bed-view-3.jpg",
-        "alt": "Bed View, Photo 3",
-        "alt_vi": "Giường ngủ, Ảnh 3"
+        "alt": "Bed, TV and the balcony door",
+        "alt_vi": "Giường, TV và cửa ban công"
       },
       {
         "src": "static/img/rooms/details/mar-03/balcony-door.jpg",
-        "alt": "Balcony Door",
-        "alt_vi": "Cửa ban công"
+        "alt": "Balcony door with the city outside",
+        "alt_vi": "Cửa ban công nhìn ra thành phố"
       },
       {
         "src": "static/img/rooms/details/mar-03/decord.jpg",
-        "alt": "Room Décor",
-        "alt_vi": "Trang trí phòng"
+        "alt": "Dressing table with a round mirror by the balcony",
+        "alt_vi": "Bàn trang điểm gương tròn cạnh ban công"
       },
       {
         "src": "static/img/rooms/details/mar-03/toilet-1.jpg",
-        "alt": "Bathroom, Photo 1",
-        "alt_vi": "Phòng tắm, Ảnh 1"
+        "alt": "Washbasin, toilet and glass shower",
+        "alt_vi": "Bồn rửa, bồn cầu và vách tắm kính"
       },
       {
         "src": "static/img/rooms/details/mar-03/toilet-2.jpg",
-        "alt": "Bathroom, Photo 2",
-        "alt_vi": "Phòng tắm, Ảnh 2"
+        "alt": "Glass shower",
+        "alt_vi": "Vách tắm kính"
       },
       {
         "src": "static/img/rooms/details/mar-03/window-view.jpg",
-        "alt": "Window View",
-        "alt_vi": "Tầm nhìn từ cửa sổ"
+        "alt": "City rooftops and mountains in the distance",
+        "alt_vi": "Mái nhà thành phố và núi phía xa"
       }
     ]
   },
@@ -200,55 +409,124 @@
     "coverPhoto": "static/img/rooms/catalog/aug-08.jpg",
     "name": "Aug 08",
     "name_vi": "Aug 08",
-    "bestFor": "Best for: travelers who appreciate character and light — the arched window and tall ceiling make this CP12's most distinctive room.",
-    "bestFor_vi": "Lý tưởng cho: khách yêu thích không gian cá tính — cửa sổ vòm và trần cao khiến đây là phòng đặc trưng nhất tại CP12.",
+    "group": "single-balcony",
     "price": "585K",
+    "priceWeekend": "650K",
     "featured": false,
-    "desc": "A single room with a distinctive arched window and generous ceiling height. Spacious, modern, and filled with natural light — one of CP12's most characterful rooms.",
-    "desc_vi": "Phòng đơn với cửa sổ vòm đặc biệt và trần cao rộng rãi. Không gian thoáng đãng, hiện đại, tràn ngập ánh sáng tự nhiên — một trong những phòng có cá tính nhất tại CP12.",
+    "desc": "A tall arched door opens to the balcony, and a small arched window is set in the sloping wall. Most furniture is white.",
+    "desc_vi": "Cửa vòm cao mở ra ban công, thêm một cửa sổ vòm nhỏ trên tường dốc. Nội thất phần lớn màu trắng.",
+    "facts": [
+      {
+        "key": "guests",
+        "value": "2 guests, 1 bed",
+        "value_vi": "2 khách, 1 giường"
+      },
+      {
+        "key": "toilet",
+        "value": "In the room, with a glass shower",
+        "value_vi": "Trong phòng, có vách tắm kính"
+      },
+      {
+        "key": "balcony",
+        "value": "Looks over the city and hills",
+        "value_vi": "Nhìn ra thành phố và đồi"
+      },
+      {
+        "key": "furniture",
+        "value": "TV, wardrobe, dressing table with a mirror and stool",
+        "value_vi": "TV, tủ áo, bàn trang điểm có gương và ghế"
+      },
+      {
+        "key": "bestFor",
+        "value": "Guests who like a room with character",
+        "value_vi": "Khách thích phòng có nét riêng"
+      }
+    ],
     "meta": [
-      { "icon": "👥", "text": "2 guests" }
+      {
+        "icon": "👥",
+        "text": "2 guests"
+      }
     ],
     "meta_vi": [
-      { "icon": "👥", "text": "2 khách" }
+      {
+        "icon": "👥",
+        "text": "2 khách"
+      }
     ],
-    "amenities": ["WiFi", "Balcony", "Private Bathroom", "Shared Kitchen", "BBQ Area", "Parking"],
-    "amenities_vi": ["WiFi", "Ban công", "Toilet riêng", "Bếp chung", "Bãi nướng", "Bãi xe"],
+    "amenities": [
+      "WiFi",
+      "Balcony",
+      "Private Bathroom",
+      "Shared Kitchen",
+      "BBQ Area",
+      "Parking"
+    ],
+    "amenities_vi": [
+      "WiFi",
+      "Ban công",
+      "Toilet riêng",
+      "Bếp chung",
+      "Bãi nướng",
+      "Bãi xe"
+    ],
+    "strip": [
+      {
+        "photo": "1-bed-view-2",
+        "label": "Bed",
+        "label_vi": "Giường"
+      },
+      {
+        "photo": "balcony-door",
+        "label": "Balcony",
+        "label_vi": "Ban công"
+      },
+      {
+        "photo": "toilet-1",
+        "label": "Bathroom",
+        "label_vi": "Phòng tắm"
+      },
+      {
+        "photo": "1-bed-view-3",
+        "label": "TV, dressing table",
+        "label_vi": "TV, bàn trang điểm"
+      }
+    ],
     "photos": [
       {
         "src": "static/img/rooms/details/aug-08/1-bed-view-1.jpg",
-        "alt": "Bed View, Photo 1",
-        "alt_vi": "Giường ngủ, Ảnh 1"
+        "alt": "Bed, white wardrobe and shelves",
+        "alt_vi": "Giường, tủ áo trắng và kệ"
       },
       {
         "src": "static/img/rooms/details/aug-08/1-bed-view-2.jpg",
-        "alt": "Bed View, Photo 2",
-        "alt_vi": "Giường ngủ, Ảnh 2"
+        "alt": "Bed facing the arched balcony door",
+        "alt_vi": "Giường nhìn ra cửa vòm ban công"
       },
       {
         "src": "static/img/rooms/details/aug-08/1-bed-view-3.jpg",
-        "alt": "Bed View, Photo 3",
-        "alt_vi": "Giường ngủ, Ảnh 3"
+        "alt": "TV and dressing table by the balcony door",
+        "alt_vi": "TV và bàn trang điểm cạnh cửa ban công"
       },
       {
         "src": "static/img/rooms/details/aug-08/1-bed-view-4.jpg",
-        "alt": "Bed View, Photo 4",
-        "alt_vi": "Giường ngủ, Ảnh 4"
+        "alt": "Bed and white wardrobe",
+        "alt_vi": "Giường và tủ áo trắng"
       },
       {
         "src": "static/img/rooms/details/aug-08/balcony-door.jpg",
-        "alt": "Balcony Door",
-        "alt_vi": "Cửa ban công"
+        "alt": "Arched balcony door and the small arched window",
+        "alt_vi": "Cửa vòm ban công và cửa sổ vòm nhỏ"
       },
       {
         "src": "static/img/rooms/details/aug-08/decord-1.jpg",
-        "alt": "Room Décor, Photo 1",
-        "alt_vi": "Trang trí phòng, Ảnh 1"
+        "alt": "Flower vase",
+        "alt_vi": "Lọ hoa"
       },
       {
         "src": "static/img/rooms/details/aug-08/decord-2.jpg",
-        "alt": "Room Décor, Photo 2",
-        "alt_vi": "Trang trí phòng, Ảnh 2"
+        "alt": "Potted plant",
+        "alt_vi": "Chậu cây xanh"
       },
       {
         "src": "static/img/rooms/details/aug-08/door.jpg",
@@ -257,23 +535,23 @@
       },
       {
         "src": "static/img/rooms/details/aug-08/lock-key-door.jpg",
-        "alt": "Door Lock",
-        "alt_vi": "Khóa cửa"
+        "alt": "Door lock and room key",
+        "alt_vi": "Ổ khóa và chìa khóa phòng"
       },
       {
         "src": "static/img/rooms/details/aug-08/toilet-1.jpg",
-        "alt": "Bathroom, Photo 1",
-        "alt_vi": "Phòng tắm, Ảnh 1"
+        "alt": "Glass shower, toilet and washbasin",
+        "alt_vi": "Vách tắm kính, bồn cầu và bồn rửa"
       },
       {
         "src": "static/img/rooms/details/aug-08/toilet-2.jpg",
-        "alt": "Bathroom, Photo 2",
-        "alt_vi": "Phòng tắm, Ảnh 2"
+        "alt": "Washbasin and oval mirror",
+        "alt_vi": "Bồn rửa và gương bầu dục"
       },
       {
         "src": "static/img/rooms/details/aug-08/window.jpg",
-        "alt": "Arched Window",
-        "alt_vi": "Cửa sổ vòm"
+        "alt": "Small arched window over the city and hills",
+        "alt_vi": "Cửa sổ vòm nhỏ nhìn ra thành phố và đồi"
       }
     ]
   },
@@ -282,65 +560,132 @@
     "coverPhoto": "static/img/rooms/catalog/sep-09.jpg",
     "name": "Sep 09",
     "name_vi": "Sep 09",
-    "bestFor": "Best for: solo travelers or couples who want solid comfort, great natural light, and a fair price.",
-    "bestFor_vi": "Lý tưởng cho: khách solo hoặc cặp đôi muốn sự thoải mái đáng tin cậy, ánh sáng tự nhiên tốt và giá hợp lý.",
+    "group": "single",
     "price": "540K",
+    "priceWeekend": "600K",
     "featured": false,
-    "desc": "A well-lit single room with generous natural light and a modern feel. Private bathroom and all the essentials — solid comfort at a great price.",
-    "desc_vi": "Phòng đơn nhiều nắng với ánh sáng tự nhiên dồi dào và phong cách hiện đại. Toilet riêng và đầy đủ tiện nghi — sự thoải mái đáng tin cậy ở mức giá tốt.",
+    "desc": "Two arched windows bring in plenty of daylight. The desk and mirror sit beside the large one.",
+    "desc_vi": "Hai cửa sổ vòm, nhiều ánh sáng tự nhiên. Bàn và gương đặt cạnh cửa sổ lớn.",
+    "facts": [
+      {
+        "key": "guests",
+        "value": "2 guests, 1 bed",
+        "value_vi": "2 khách, 1 giường"
+      },
+      {
+        "key": "toilet",
+        "value": "In the room, with a glass shower",
+        "value_vi": "Trong phòng, có vách tắm kính"
+      },
+      {
+        "key": "window",
+        "value": "Looks over the city and hills, no balcony",
+        "value_vi": "Nhìn ra thành phố và đồi, không có ban công"
+      },
+      {
+        "key": "furniture",
+        "value": "TV, wardrobe, desk with a stool, mirror",
+        "value_vi": "TV, tủ áo, bàn và ghế, gương"
+      },
+      {
+        "key": "bestFor",
+        "value": "Solo travelers or couples",
+        "value_vi": "Khách đi một mình hoặc cặp đôi"
+      }
+    ],
     "meta": [
-      { "icon": "👥", "text": "2 guests" }
+      {
+        "icon": "👥",
+        "text": "2 guests"
+      }
     ],
     "meta_vi": [
-      { "icon": "👥", "text": "2 khách" }
+      {
+        "icon": "👥",
+        "text": "2 khách"
+      }
     ],
-    "amenities": ["WiFi", "Private Bathroom", "Shared Kitchen", "BBQ Area", "Parking"],
-    "amenities_vi": ["WiFi", "Toilet riêng", "Bếp chung", "Bãi nướng", "Bãi xe"],
+    "amenities": [
+      "WiFi",
+      "Private Bathroom",
+      "Shared Kitchen",
+      "BBQ Area",
+      "Parking"
+    ],
+    "amenities_vi": [
+      "WiFi",
+      "Toilet riêng",
+      "Bếp chung",
+      "Bãi nướng",
+      "Bãi xe"
+    ],
+    "strip": [
+      {
+        "photo": "1-bed-view-2",
+        "label": "Bed",
+        "label_vi": "Giường"
+      },
+      {
+        "photo": "window-1",
+        "label": "Window",
+        "label_vi": "Cửa sổ"
+      },
+      {
+        "photo": "toilet-2",
+        "label": "Bathroom",
+        "label_vi": "Phòng tắm"
+      },
+      {
+        "photo": "decord-1",
+        "label": "Desk, mirror",
+        "label_vi": "Bàn, gương"
+      }
+    ],
     "photos": [
       {
         "src": "static/img/rooms/details/sep-09/1-bed-view-1.jpg",
-        "alt": "Bed View, Photo 1",
-        "alt_vi": "Giường ngủ, Ảnh 1"
+        "alt": "Bed, bedside table and room door",
+        "alt_vi": "Giường, tủ đầu giường và cửa phòng"
       },
       {
         "src": "static/img/rooms/details/sep-09/1-bed-view-2.jpg",
-        "alt": "Bed View, Photo 2",
-        "alt_vi": "Giường ngủ, Ảnh 2"
+        "alt": "Bed under the small arched window",
+        "alt_vi": "Giường cạnh cửa sổ vòm nhỏ"
       },
       {
         "src": "static/img/rooms/details/sep-09/1-bed-view-3.jpg",
-        "alt": "Bed View, Photo 3",
-        "alt_vi": "Giường ngủ, Ảnh 3"
+        "alt": "Bed and bedside table",
+        "alt_vi": "Giường và tủ đầu giường"
       },
       {
         "src": "static/img/rooms/details/sep-09/1-bed-view-4.jpg",
-        "alt": "Bed View, Photo 4",
-        "alt_vi": "Giường ngủ, Ảnh 4"
+        "alt": "Large window with the desk and TV on either side",
+        "alt_vi": "Cửa sổ lớn, hai bên là bàn và TV"
       },
       {
         "src": "static/img/rooms/details/sep-09/1-bed-view-5.jpg",
-        "alt": "Bed View, Photo 5",
-        "alt_vi": "Giường ngủ, Ảnh 5"
+        "alt": "TV and the small arched window",
+        "alt_vi": "TV và cửa sổ vòm nhỏ"
       },
       {
         "src": "static/img/rooms/details/sep-09/1-bed-view-6.jpg",
-        "alt": "Bed View, Photo 6",
-        "alt_vi": "Giường ngủ, Ảnh 6"
+        "alt": "Wardrobe and bathroom door",
+        "alt_vi": "Tủ áo và cửa phòng tắm"
       },
       {
         "src": "static/img/rooms/details/sep-09/decord-1.jpg",
-        "alt": "Room Décor, Photo 1",
-        "alt_vi": "Trang trí phòng, Ảnh 1"
+        "alt": "Desk, mirror and the open window",
+        "alt_vi": "Bàn, gương và cửa sổ đang mở"
       },
       {
         "src": "static/img/rooms/details/sep-09/decord-2.jpg",
-        "alt": "Room Décor, Photo 2",
-        "alt_vi": "Trang trí phòng, Ảnh 2"
+        "alt": "Flower vase and candle on the desk",
+        "alt_vi": "Lọ hoa và nến trên bàn"
       },
       {
         "src": "static/img/rooms/details/sep-09/decord-3.jpg",
-        "alt": "Room Décor, Photo 3",
-        "alt_vi": "Trang trí phòng, Ảnh 3"
+        "alt": "Potted plant",
+        "alt_vi": "Chậu cây xanh"
       },
       {
         "src": "static/img/rooms/details/sep-09/door.jpg",
@@ -349,33 +694,33 @@
       },
       {
         "src": "static/img/rooms/details/sep-09/lock-key-door.jpg",
-        "alt": "Door Lock",
-        "alt_vi": "Khóa cửa"
+        "alt": "Door lock and room key",
+        "alt_vi": "Ổ khóa và chìa khóa phòng"
       },
       {
         "src": "static/img/rooms/details/sep-09/toilet-1.jpg",
-        "alt": "Bathroom, Photo 1",
-        "alt_vi": "Phòng tắm, Ảnh 1"
+        "alt": "Washbasin and toilet",
+        "alt_vi": "Bồn rửa và bồn cầu"
       },
       {
         "src": "static/img/rooms/details/sep-09/toilet-2.jpg",
-        "alt": "Bathroom, Photo 2",
-        "alt_vi": "Phòng tắm, Ảnh 2"
+        "alt": "Washbasin and mirror",
+        "alt_vi": "Bồn rửa và gương"
       },
       {
         "src": "static/img/rooms/details/sep-09/toilet-3.jpg",
-        "alt": "Bathroom, Photo 3",
-        "alt_vi": "Phòng tắm, Ảnh 3"
+        "alt": "Glass shower",
+        "alt_vi": "Vách tắm kính"
       },
       {
         "src": "static/img/rooms/details/sep-09/window-1.jpg",
-        "alt": "Window, Photo 1",
-        "alt_vi": "Cửa sổ, Ảnh 1"
+        "alt": "Large arched window over the city and hills",
+        "alt_vi": "Cửa sổ vòm lớn nhìn ra thành phố và đồi"
       },
       {
         "src": "static/img/rooms/details/sep-09/window-2.jpg",
-        "alt": "Window, Photo 2",
-        "alt_vi": "Cửa sổ, Ảnh 2"
+        "alt": "Small arched window",
+        "alt_vi": "Cửa sổ vòm nhỏ"
       }
     ]
   },
@@ -384,55 +729,122 @@
     "coverPhoto": "static/img/rooms/catalog/oct-10.jpg",
     "name": "Oct 10",
     "name_vi": "Oct 10",
-    "bestFor": "Best for: solo travelers who want a clean, modern room without extras they won't use.",
-    "bestFor_vi": "Lý tưởng cho: khách solo muốn phòng sạch sẽ, hiện đại, không cần những tiện nghi thừa.",
+    "group": "single",
     "price": "540K",
+    "priceWeekend": "600K",
     "featured": false,
-    "desc": "A clean and practical single room with modern lines and a private bathroom. Compact and comfortable — a popular pick for solo travelers.",
-    "desc_vi": "Phòng đơn sạch sẽ và thực dụng với đường nét hiện đại và toilet riêng. Gọn gàng và thoải mái — lựa chọn phổ biến của khách du lịch solo.",
+    "desc": "A compact room with a tall arched window. The desk and heart-shaped mirror sit beside it.",
+    "desc_vi": "Phòng gọn, có cửa sổ vòm cao gần sát sàn. Bàn và gương hình trái tim đặt ngay bên cạnh.",
+    "facts": [
+      {
+        "key": "guests",
+        "value": "2 guests, 1 bed",
+        "value_vi": "2 khách, 1 giường"
+      },
+      {
+        "key": "toilet",
+        "value": "In the room, with a glass shower",
+        "value_vi": "Trong phòng, có vách tắm kính"
+      },
+      {
+        "key": "window",
+        "value": "Looks at the houses opposite, no balcony",
+        "value_vi": "Nhìn ra nhà đối diện, không có ban công"
+      },
+      {
+        "key": "furniture",
+        "value": "Wardrobe, desk with a chair, mirror",
+        "value_vi": "Tủ áo, bàn và ghế, gương"
+      },
+      {
+        "key": "bestFor",
+        "value": "Solo travelers who like a compact room",
+        "value_vi": "Khách đi một mình, thích phòng gọn"
+      }
+    ],
     "meta": [
-      { "icon": "👥", "text": "2 guests" }
+      {
+        "icon": "👥",
+        "text": "2 guests"
+      }
     ],
     "meta_vi": [
-      { "icon": "👥", "text": "2 khách" }
+      {
+        "icon": "👥",
+        "text": "2 khách"
+      }
     ],
-    "amenities": ["WiFi", "Private Bathroom", "Shared Kitchen", "BBQ Area", "Parking"],
-    "amenities_vi": ["WiFi", "Toilet riêng", "Bếp chung", "Bãi nướng", "Bãi xe"],
+    "amenities": [
+      "WiFi",
+      "Private Bathroom",
+      "Shared Kitchen",
+      "BBQ Area",
+      "Parking"
+    ],
+    "amenities_vi": [
+      "WiFi",
+      "Toilet riêng",
+      "Bếp chung",
+      "Bãi nướng",
+      "Bãi xe"
+    ],
+    "strip": [
+      {
+        "photo": "1-bed-view-1",
+        "label": "Bed",
+        "label_vi": "Giường"
+      },
+      {
+        "photo": "1-bed-view-2",
+        "label": "Window",
+        "label_vi": "Cửa sổ"
+      },
+      {
+        "photo": "toilet-1",
+        "label": "Bathroom",
+        "label_vi": "Phòng tắm"
+      },
+      {
+        "photo": "decord-1",
+        "label": "Desk, mirror",
+        "label_vi": "Bàn, gương"
+      }
+    ],
     "photos": [
       {
         "src": "static/img/rooms/details/oct-10/1-bed-view-1.jpg",
-        "alt": "Bed View, Photo 1",
-        "alt_vi": "Giường ngủ, Ảnh 1"
+        "alt": "Bed beside the tall arched window",
+        "alt_vi": "Giường cạnh cửa sổ vòm cao"
       },
       {
         "src": "static/img/rooms/details/oct-10/1-bed-view-2.jpg",
-        "alt": "Bed View, Photo 2",
-        "alt_vi": "Giường ngủ, Ảnh 2"
+        "alt": "Arched window, desk and bed",
+        "alt_vi": "Cửa sổ vòm, bàn và giường"
       },
       {
         "src": "static/img/rooms/details/oct-10/decord-1.jpg",
-        "alt": "Room Décor, Photo 1",
-        "alt_vi": "Trang trí phòng, Ảnh 1"
+        "alt": "White desk, chair and heart-shaped mirror",
+        "alt_vi": "Bàn trắng, ghế và gương hình trái tim"
       },
       {
         "src": "static/img/rooms/details/oct-10/decord-2.jpg",
-        "alt": "Room Décor, Photo 2",
-        "alt_vi": "Trang trí phòng, Ảnh 2"
+        "alt": "White two-door wardrobe",
+        "alt_vi": "Tủ áo trắng hai cánh"
       },
       {
         "src": "static/img/rooms/details/oct-10/decord-3.jpg",
-        "alt": "Room Décor, Photo 3",
-        "alt_vi": "Trang trí phòng, Ảnh 3"
+        "alt": "Flower vase",
+        "alt_vi": "Lọ hoa"
       },
       {
         "src": "static/img/rooms/details/oct-10/toilet-1.jpg",
-        "alt": "Bathroom, Photo 1",
-        "alt_vi": "Phòng tắm, Ảnh 1"
+        "alt": "Glass shower and toilet",
+        "alt_vi": "Vách tắm kính và bồn cầu"
       },
       {
         "src": "static/img/rooms/details/oct-10/toilet-2.jpg",
-        "alt": "Bathroom, Photo 2",
-        "alt_vi": "Phòng tắm, Ảnh 2"
+        "alt": "Shower with a round window",
+        "alt_vi": "Vòi sen và cửa sổ tròn"
       }
     ]
   },
@@ -441,45 +853,112 @@
     "coverPhoto": "static/img/rooms/catalog/nov-11.jpg",
     "name": "Nov 11",
     "name_vi": "Nov 11",
-    "bestFor": "Best for: budget travelers who want a quiet, well-kept room at the best price in the house.",
-    "bestFor_vi": "Lý tưởng cho: khách tiết kiệm muốn phòng yên tĩnh, sạch sẽ ở mức giá tốt nhất tại CP12.",
+    "group": "single-outside",
     "price": "450K",
+    "priceWeekend": "500K",
     "featured": false,
-    "desc": "Our most affordable room — cozy, minimally furnished, with a shared bathroom. Everything you need for a comfortable night at the best price in the house.",
-    "desc_vi": "Phòng giá tốt nhất của chúng tôi — ấm cúng, nội thất tối giản, với toilet dùng chung. Mọi thứ bạn cần cho một đêm thoải mái với mức giá tốt nhất nhà.",
+    "desc": "The lowest price at Trạm, with the toilet outside the room. You still get a large wardrobe and a dressing table.",
+    "desc_vi": "Giá thấp nhất ở Trạm, toilet nằm ngoài phòng. Phòng vẫn có tủ áo lớn và bàn trang điểm.",
+    "facts": [
+      {
+        "key": "guests",
+        "value": "2 guests, 1 bed",
+        "value_vi": "2 khách, 1 giường"
+      },
+      {
+        "key": "toilet",
+        "value": "Outside the room, shared",
+        "value_vi": "Ngoài phòng, dùng chung"
+      },
+      {
+        "key": "window",
+        "value": "One window, no balcony",
+        "value_vi": "Một cửa sổ, không có ban công"
+      },
+      {
+        "key": "furniture",
+        "value": "Three-door wardrobe, dressing table with a mirror and stool",
+        "value_vi": "Tủ áo ba cánh, bàn trang điểm có gương và ghế"
+      },
+      {
+        "key": "bestFor",
+        "value": "Guests on a budget",
+        "value_vi": "Khách muốn tiết kiệm"
+      }
+    ],
     "meta": [
-      { "icon": "👥", "text": "2 guests" }
+      {
+        "icon": "👥",
+        "text": "2 guests"
+      }
     ],
     "meta_vi": [
-      { "icon": "👥", "text": "2 khách" }
+      {
+        "icon": "👥",
+        "text": "2 khách"
+      }
     ],
-    "amenities": ["WiFi", "Shared Bathroom", "Shared Kitchen", "BBQ Area", "Parking"],
-    "amenities_vi": ["WiFi", "Toilet chung", "Bếp chung", "Bãi nướng", "Bãi xe"],
+    "amenities": [
+      "WiFi",
+      "Shared Bathroom",
+      "Shared Kitchen",
+      "BBQ Area",
+      "Parking"
+    ],
+    "amenities_vi": [
+      "WiFi",
+      "Toilet chung",
+      "Bếp chung",
+      "Bãi nướng",
+      "Bãi xe"
+    ],
+    "strip": [
+      {
+        "photo": "1-bed-view-1",
+        "label": "Bed",
+        "label_vi": "Giường"
+      },
+      {
+        "photo": "window",
+        "label": "Window",
+        "label_vi": "Cửa sổ"
+      },
+      {
+        "photo": "1-bed-view-3",
+        "label": "Wardrobe",
+        "label_vi": "Tủ áo"
+      },
+      {
+        "photo": "1-bed-view-2",
+        "label": "Dressing table",
+        "label_vi": "Bàn trang điểm"
+      }
+    ],
     "photos": [
       {
         "src": "static/img/rooms/details/nov-11/1-bed-view-1.jpg",
-        "alt": "Bed View, Photo 1",
-        "alt_vi": "Giường ngủ, Ảnh 1"
+        "alt": "Bed and dressing table with a round mirror",
+        "alt_vi": "Giường và bàn trang điểm gương tròn"
       },
       {
         "src": "static/img/rooms/details/nov-11/1-bed-view-2.jpg",
-        "alt": "Bed View, Photo 2",
-        "alt_vi": "Giường ngủ, Ảnh 2"
+        "alt": "Bed between the dressing table and bedside table",
+        "alt_vi": "Giường, bàn trang điểm và tủ đầu giường"
       },
       {
         "src": "static/img/rooms/details/nov-11/1-bed-view-3.jpg",
-        "alt": "Bed View, Photo 3",
-        "alt_vi": "Giường ngủ, Ảnh 3"
+        "alt": "Three-door wardrobe and room door",
+        "alt_vi": "Tủ áo ba cánh và cửa phòng"
       },
       {
         "src": "static/img/rooms/details/nov-11/1-bed-view-4.jpg",
-        "alt": "Bed View, Photo 4",
-        "alt_vi": "Giường ngủ, Ảnh 4"
+        "alt": "Bed and wardrobe",
+        "alt_vi": "Giường và tủ áo"
       },
       {
         "src": "static/img/rooms/details/nov-11/window.jpg",
-        "alt": "Window",
-        "alt_vi": "Cửa sổ"
+        "alt": "Window beside the bed",
+        "alt_vi": "Cửa sổ cạnh giường"
       }
     ]
   },
@@ -490,16 +969,34 @@
     "name_vi": "Dorm",
     "price": "180K",
     "featured": false,
-    "desc": "Shared dormitory beds in a social room — ideal for solo travelers on a budget who want to connect with fellow adventurers. Opening soon.",
-    "desc_vi": "Giường dorm trong phòng tập thể — lý tưởng cho du khách solo ngân sách hợp lý muốn kết nối với những người đồng hành. Sắp khai trương.",
+    "desc": "Beds in a shared room, with lockers and a shared bathroom.",
+    "desc_vi": "Giường trong phòng tập thể, có tủ khóa, toilet dùng chung.",
     "meta": [
-      { "icon": "🛏️", "text": "Shared dorm" }
+      {
+        "icon": "🛏️",
+        "text": "Shared dorm"
+      }
     ],
     "meta_vi": [
-      { "icon": "🛏️", "text": "Phòng tập thể" }
+      {
+        "icon": "🛏️",
+        "text": "Phòng tập thể"
+      }
     ],
-    "amenities": ["WiFi", "Shared Bathroom", "Shared Kitchen", "BBQ Area", "Locker"],
-    "amenities_vi": ["WiFi", "Toilet chung", "Bếp chung", "Bãi nướng", "Tủ khóa"],
+    "amenities": [
+      "WiFi",
+      "Shared Bathroom",
+      "Shared Kitchen",
+      "BBQ Area",
+      "Locker"
+    ],
+    "amenities_vi": [
+      "WiFi",
+      "Toilet chung",
+      "Bếp chung",
+      "Bãi nướng",
+      "Tủ khóa"
+    ],
     "photos": []
   }
 ]

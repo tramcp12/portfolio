@@ -106,16 +106,18 @@
       .replace(/'/g, "&#39;");
   };
 
-  /* ── Shared line-icon helpers — exposed for IIFEs 1, 2 ──
-   * Icons are <symbol>s in layout/icons.html.partial. rooms.json keeps its
-   * meta[].icon emoji as a key; it is mapped to a symbol here (escaped so no
-   * emoji is written in source). */
-  const META_ICONS = { "\uD83D\uDC65": "users", "\uD83D\uDECF\uFE0F": "bed" };
+  /* ── Shared price formatter — exposed for IIFE 1 ──
+   * rooms.json stores "585K"; the page shows 585.000đ or 585,000 VND. */
+  window.cp12FormatPrice = function (price, lang) {
+    const thousands = parseInt(price, 10);
+    if (!Number.isFinite(thousands)) return String(price);
+    return lang === "vi" ? thousands + ".000đ" : thousands + ",000 VND";
+  };
+
+  /* ── Shared line-icon helper — exposed for IIFE 1 ──
+   * Icons are <symbol>s in layout/icons.html.partial. */
   window.cp12Icon = function (name) {
     return '<svg class="icon" aria-hidden="true" focusable="false"><use href="#i-' + name + '"></use></svg>';
-  };
-  window.cp12MetaIcon = function (key) {
-    return META_ICONS[key] ? window.cp12Icon(META_ICONS[key]) : "";
   };
 
   /* ── Shared i18n string accessor — exposed for IIFEs 1, 2, 7 ──
@@ -163,37 +165,39 @@
   const status = document.getElementById("travel-filter-status");
   const emptyState = wrap ? wrap.querySelector(".explore-empty") : null;
 
-  /* IMPORTANT-3: duration must match CSS opacity transition on .travel-card */
-  const FILTER_FADE_MS = window.cp12CssDuration("--dur-2", 220);
-
   /* CRIT-3: Initialise tabpanel aria-labelledby to the default active tab */
   if (grid) grid.setAttribute("aria-labelledby", "tab-all");
 
-  function filterCards(f, activeTabId) {
-    let count = 0;
-    cards.forEach(function (c) {
-      const cat = c.getAttribute("data-category");
-      const show = f === "all" || cat === f;
-      if (show) {
-        count++;
-        /* IMPORTANT-3: show first, then fade in via rAF (allows CSS transition) */
-        c.style.display = "";
-        requestAnimationFrame(function () {
-          c.classList.remove("is-filtered");
-        });
-      } else {
-        /* IMPORTANT-3: fade out, then hide after transition completes */
-        c.classList.add("is-filtered");
-        (function (card) {
-          setTimeout(function () {
-            if (card.classList.contains("is-filtered")) {
-              card.style.display = "none";
-            }
-          }, FILTER_FADE_MS);
-        }(c));
-      }
+  /* data-category holds one or more filters, e.g. "running nature" */
+  function matches(card, f) {
+    return f === "all" || card.getAttribute("data-category").split(" ").includes(f);
+  }
+
+  /* The lead card spans the row. The rest pair up, and an odd last one spans
+   * the row too, so no filter leaves half a row empty. */
+  function layOut(shown) {
+    const hasLead = shown.length > 0 && shown[0].hasAttribute("data-lead");
+    const oddOut = (shown.length - (hasLead ? 1 : 0)) % 2 === 1;
+    shown.forEach(function (card, i) {
+      const isLast = oddOut && i === shown.length - 1;
+      card.classList.toggle("is-wide", (hasLead && i === 0) || isLast);
+      card.classList.toggle("is-flipped", isLast && i > 0);
     });
-    
+  }
+
+  tabs.forEach(function (tab) {
+    const count = tab.querySelector(".tab-count");
+    if (!count) return;
+    count.textContent = cards.filter(function (card) {
+      return matches(card, tab.getAttribute("data-filter"));
+    }).length;
+  });
+
+  function filterCards(f, activeTabId) {
+    const shown = cards.filter(function (card) { return matches(card, f); });
+    const count = shown.length;
+    cards.forEach(function (card) { card.hidden = !shown.includes(card); });
+    layOut(shown);
 
     if (emptyState) {
       if (count === 0) {
@@ -326,10 +330,10 @@
   const closeBtn    = modal.querySelector(".room-modal-close");
   const bookBtn     = modal.querySelector(".room-modal-book-btn");
   const modalName   = modal.querySelector(".room-modal-name");
-  const modalPrice  = modal.querySelector(".room-modal-price");
+  const modalType   = modal.querySelector(".room-modal-type");
+  const modalPrices = modal.querySelector(".room-modal-prices");
   const modalDesc   = modal.querySelector(".room-modal-desc");
-  const modalAmen   = modal.querySelector(".room-modal-amenities");
-  const modalMeta   = modal.querySelector(".room-modal-meta");
+  const modalFacts  = modal.querySelector(".room-modal-facts");
 
   let rooms = [];
   try {
@@ -363,7 +367,21 @@
    * but we also need aria-hidden so removeAttribute("aria-hidden") signals open state */
   modal.setAttribute("aria-hidden", "true");
 
-  /* ── Photo display ── */
+  /* The camera originals in photos[].src are 3–7 MB each, so the page only ever
+   * loads the resized copies: static/img/rooms/details/jan-01/door.jpg becomes
+   * …/catalog/photos/gallery/jan-01-door.webp (suffix "", "-thumb" or "-strip").
+   * build.js Phase 8e checks that every one exists. */
+  function galleryPath(src, suffix) {
+    const match = /\/details\/([^/]+)\/([^/]+)\.jpg$/.exec(src);
+    if (!match) return src;
+    return "static/img/rooms/catalog/photos/gallery/" + match[1] + "-" + match[2] + suffix + ".webp";
+  }
+  function posterPath(src, width) {
+    return src.replace(/([^/]+)\.jpg$/, "variants/$1-" + width + ".webp");
+  }
+
+  /* ── Photo display ──
+   * Item 0 is the room's poster; the photos follow in rooms.json order. */
   function showPhoto(idx) {
     if (!currentPhotos.length) return;
     if (idx < 0) idx = currentPhotos.length - 1;
@@ -374,15 +392,23 @@
     const altLabel = (currentLang === "vi" && photo.alt_vi) ? photo.alt_vi : (photo.alt || "");
 
     /* Set via DOM API — no innerHTML url() injection */
-    mainImg.style.backgroundImage = "url(" + JSON.stringify(photo.src) + ")";
+    mainImg.style.backgroundImage = "url(" + JSON.stringify(photo.full) + ")";
     mainImg.setAttribute("aria-label", altLabel);
-    if (caption) caption.textContent = altLabel;
-    if (counter) counter.textContent = formatPhotoCount(idx + 1, currentPhotos.length);
+    if (caption) caption.textContent = photo.caption || altLabel;
+    if (counter) {
+      counter.textContent = photo.isPoster
+        ? getString("panel.poster")
+        : formatPhotoCount(idx, currentPhotos.length - 1);
+    }
 
     const thumbs = thumbsCont ? thumbsCont.querySelectorAll(".room-modal-thumb") : [];
     for (let i = 0; i < thumbs.length; i++) {
       thumbs[i].classList.toggle("active", i === idx);
       thumbs[i].setAttribute("aria-pressed", i === idx ? "true" : "false");
+    }
+    /* Keep the current thumbnail in view without scrolling the dialog itself */
+    if (thumbs[idx]) {
+      thumbsCont.scrollLeft = thumbs[idx].offsetLeft - (thumbsCont.clientWidth - thumbs[idx].offsetWidth) / 2;
     }
   }
 
@@ -397,14 +423,14 @@
       const label = (currentLang === "vi" && photo.alt_vi) ? photo.alt_vi : (photo.alt || ("Photo " + (idx + 1)));
       btn.setAttribute("aria-label", label);
       btn.setAttribute("aria-pressed", idx === currentPhotoIndex ? "true" : "false");
-      btn.style.backgroundImage = "url(" + JSON.stringify(photo.src) + ")";
+      btn.style.backgroundImage = "url(" + JSON.stringify(photo.thumb) + ")";
       btn.addEventListener("click", function () { showPhoto(idx); });
       thumbsCont.appendChild(btn);
     });
   }
 
   /* ── Populate modal for a given room + language ── */
-  function populateModal(roomIndex, lang) {
+  function populateModal(roomIndex, lang, photoIndex) {
     const r = rooms[roomIndex];
     if (!r) return;
     currentLang = lang || "vi";
@@ -412,34 +438,35 @@
     const isVi     = currentLang === "vi";
     const name     = (isVi && r.name_vi) ? r.name_vi : r.name;
     const desc     = (isVi && r.desc_vi)     ? r.desc_vi     : r.desc;
-    const amenities= (isVi && r.amenities_vi)? r.amenities_vi: (r.amenities || []);
-    const metaList = (isVi && r.meta_vi)     ? r.meta_vi     : (r.meta || []);
-    const nightLbl = isVi ? "VND / đêm" : "VND / night";
 
     if (modalName)  modalName.textContent  = name;
-    if (modalPrice) modalPrice.textContent = r.price + " " + nightLbl;
+    if (modalType)  modalType.textContent  = getString("rooms.type." + r.group);
+    if (modalPrices) modalPrices.innerHTML = window.cp12RoomPrices(r, currentLang);
+    if (modalFacts)  modalFacts.innerHTML  = window.cp12RoomFacts(r, currentLang);
     if (modalDesc)  modalDesc.textContent  = desc;
 
-    if (modalMeta) {
-      modalMeta.innerHTML = metaList.map(function (m) {
-        return "<span>" + window.cp12MetaIcon(m.icon) + " " + escHtml(m.text) + "</span>";
-      }).join("");
+    currentPhotos = (r.photos || []).map(function (photo) {
+      return {
+        full: galleryPath(photo.src, ""),
+        thumb: galleryPath(photo.src, "-thumb"),
+        alt: photo.alt,
+        alt_vi: photo.alt_vi
+      };
+    });
+    if (r.coverPhoto) {
+      const posterAlt = window.cp12RoomPosterAlt(r, currentLang);
+      currentPhotos.unshift({
+        isPoster: true,
+        caption: getString("panel.posterCaption").replace("{name}", name),
+        full: posterPath(r.coverPhoto, window.devicePixelRatio > 1 ? 1080 : 720),
+        thumb: posterPath(r.coverPhoto, 360),
+        alt: posterAlt,
+        alt_vi: posterAlt
+      });
     }
-    if (modalAmen) {
-      modalAmen.innerHTML = amenities.map(function (a) {
-        return "<span class=\"room-modal-amenity-chip\">" + escHtml(a) + "</span>";
-      }).join("");
-    }
-
-    currentPhotos = [];
-    if (r.photos && r.photos.length > 0) {
-      currentPhotos = r.photos;
-    } else if (r.coverPhoto) {
-      currentPhotos = [{ src: r.coverPhoto, alt: name, alt_vi: name }];
-    }
-    currentPhotoIndex = 0;
+    currentPhotoIndex = Math.min(photoIndex || 0, Math.max(currentPhotos.length - 1, 0));
     buildThumbs();
-    if (currentPhotos.length > 0) showPhoto(0);
+    showPhoto(currentPhotoIndex);
 
     /* i18n labels; the room name stays in the booking link's accessible name */
     if (bookBtn) {
@@ -454,8 +481,9 @@
     modal.setAttribute("aria-label", getString("panel.regionLabel") + " — " + name);
   }
 
-  /* ── Open modal ── */
-  function openModal(roomIndex, lang) {
+  /* ── Open modal ──
+   * photoIndex: 0 is the poster, 1 the first photo. */
+  function openModal(roomIndex, lang, photoIndex) {
     if (isOpen && roomIndex === currentRoomIndex) return; /* same room, already open */
 
     currentRoomIndex = roomIndex;
@@ -465,7 +493,7 @@
       /* Cross-room swap: fade content, repopulate, fade back */
       modalInner.classList.add("room-modal-switching");
       setTimeout(function () {
-        populateModal(roomIndex, lang);
+        populateModal(roomIndex, lang, photoIndex);
         modalInner.classList.remove("room-modal-switching");
       }, modalSwitchMs);
       return;
@@ -475,11 +503,15 @@
     lastFocus    = document.activeElement;
     savedScrollY = window.pageYOffset || window.scrollY;
 
-    populateModal(roomIndex, lang);
+    populateModal(roomIndex, lang, photoIndex);
     modal.removeAttribute("aria-hidden");
     modal.style.display = "flex";
     document.body.style.overflow = "hidden";
     isOpen = true;
+
+    /* Thumbnails can only be scrolled into view once the dialog is laid out */
+    showPhoto(currentPhotoIndex);
+    modalInner.scrollTop = 0;
 
     requestAnimationFrame(function () {
       modal.classList.add("open");
@@ -518,7 +550,7 @@
   function refreshModalLang(lang) {
     currentLang = lang;
     if (isOpen && currentRoomIndex >= 0) {
-      populateModal(currentRoomIndex, lang);
+      populateModal(currentRoomIndex, lang, currentPhotoIndex);
     }
   }
 
@@ -592,6 +624,142 @@
   if (!grid || !Array.isArray(rooms)) return;
 
   const escHtml = window.cp12Esc;
+  const BOOKING_URL = "https://zalo.me/84765679228";
+  const FACT_ICONS = {
+    guests: "bed",
+    toilet: "toilet",
+    balcony: "balcony",
+    window: "window",
+    furniture: "chair",
+    bestFor: "users"
+  };
+
+  /* Vietnamese lives beside each English field: desc / desc_vi */
+  function localized(item, key, lang) {
+    return (lang === "vi" && item[key + "_vi"]) || item[key] || "";
+  }
+
+  function text(lang, key, values) {
+    let str = window.cp12GetStrings(lang)[key] || key;
+    Object.keys(values || {}).forEach(function (name) {
+      str = str.replace("{" + name + "}", values[name]);
+    });
+    return str;
+  }
+
+  /* ── Pieces shared by the card and the room modal (IIFE 3) ── */
+
+  function pricesHtml(room, lang) {
+    const rows = [["rooms.weekday", room.price], ["rooms.weekend", room.priceWeekend]];
+    return '<dl class="room-prices">' + rows.map(function (row) {
+      return "<div><dt>" + escHtml(text(lang, row[0])) + "</dt>" +
+        '<dd><span class="room-price num">' + escHtml(window.cp12FormatPrice(row[1], lang)) + "</span> " +
+        escHtml(text(lang, "rooms.perNight")) + "</dd></div>";
+    }).join("") + "</dl>";
+  }
+
+  function factsHtml(room, lang) {
+    return '<dl class="room-facts">' + (room.facts || []).map(function (fact) {
+      return '<div class="room-fact"><dt>' + window.cp12Icon(FACT_ICONS[fact.key] || "check") +
+        escHtml(text(lang, "rooms.fact." + fact.key)) + "</dt>" +
+        "<dd>" + escHtml(localized(fact, "value", lang)) + "</dd></div>";
+    }).join("") + "</dl>";
+  }
+
+  function posterAlt(room, lang) {
+    return text(lang, "rooms.posterAlt", {
+      name: localized(room, "name", lang),
+      type: text(lang, "rooms.type." + room.group),
+      weekday: window.cp12FormatPrice(room.price, lang),
+      weekend: window.cp12FormatPrice(room.priceWeekend, lang)
+    });
+  }
+
+  /* ── Card ── */
+
+  function posterHtml(room, lang) {
+    const base = room.coverPhoto.replace(/([^/]+)\.jpg$/, "variants/$1-");
+    const sizes = "(width < 720px) min(100vw - 80px, 440px), (width <= 900px) 340px, (width < 1280px) 320px, 400px";
+    function srcset(format) {
+      return [360, 540, 720, 1080].map(function (w) {
+        return base + w + "." + format + " " + w + "w";
+      }).join(", ");
+    }
+    return (
+      '<button type="button" class="room-poster" data-photo="0">' +
+      "<picture>" +
+      '<source type="image/avif" srcset="' + escHtml(srcset("avif")) + '" sizes="' + sizes + '">' +
+      '<source type="image/webp" srcset="' + escHtml(srcset("webp")) + '" sizes="' + sizes + '">' +
+      '<img src="' + escHtml(base + "720.jpg") + '" alt="' + escHtml(posterAlt(room, lang)) +
+      '" loading="lazy" decoding="async" width="1080" height="1527">' +
+      "</picture>" +
+      '<span class="sr-only">. ' + escHtml(text(lang, "rooms.poster")) + "</span>" +
+      "</button>"
+    );
+  }
+
+  function stripHtml(room, lang) {
+    const strip = room.strip || [];
+    const more = room.photos.length - strip.length;
+    return '<ul class="room-strip">' + strip.map(function (item, i) {
+      const photoIndex = room.photos.findIndex(function (photo) {
+        return photo.src.endsWith("/" + item.photo + ".jpg");
+      });
+      if (photoIndex < 0) return "";
+      const isLast = i === strip.length - 1 && more > 0;
+      return (
+        '<li><button type="button" class="room-print" data-photo="' + (photoIndex + 1) + '">' +
+        '<span class="room-print-img">' +
+        '<img src="' + escHtml("static/img/rooms/catalog/photos/gallery/" + room.id + "-" + item.photo + "-strip.webp") +
+        '" alt="' + escHtml(localized(room.photos[photoIndex], "alt", lang)) +
+        '" loading="lazy" decoding="async" width="600" height="400">' +
+        (isLast ? '<span class="room-print-more num" aria-hidden="true">+' + more + "</span>" : "") +
+        "</span>" +
+        '<span class="room-print-label" aria-hidden="true">' + escHtml(localized(item, "label", lang)) + "</span>" +
+        (isLast ? '<span class="sr-only">, ' + escHtml(text(lang, "rooms.morePhotos", { n: more })) + "</span>" : "") +
+        "</button></li>"
+      );
+    }).join("") + "</ul>";
+  }
+
+  function roomCard(room, lang) {
+    const name = localized(room, "name", lang);
+    return (
+      '<article class="room-card" data-room-id="' + escHtml(room.id) + '">' +
+      posterHtml(room, lang) +
+      '<div class="room-info">' +
+      '<div class="room-head">' +
+      '<div><h3 class="room-name">' + escHtml(name) + "</h3>" +
+      '<p class="room-type">' + escHtml(text(lang, "rooms.type." + room.group)) + "</p></div>" +
+      pricesHtml(room, lang) +
+      "</div>" +
+      '<p class="room-desc">' + escHtml(localized(room, "desc", lang)) + "</p>" +
+      factsHtml(room, lang) +
+      "</div>" +
+      '<div class="room-more">' +
+      stripHtml(room, lang) +
+      '<div class="room-actions">' +
+      '<a href="' + BOOKING_URL + '" class="btn-primary" target="_blank" rel="noopener noreferrer">' +
+      escHtml(text(lang, "panel.bookBtn")) + '<span class="sr-only">: ' + escHtml(name) + "</span></a>" +
+      '<button type="button" class="btn-outline btn-outline--on-light room-photo-btn" data-photo="1">' +
+      escHtml(text(lang, "rooms.viewPhotos", { n: room.photos.length })) +
+      '<span class="sr-only">: ' + escHtml(name) + "</span></button>" +
+      "</div></div></article>"
+    );
+  }
+
+  /* Not open yet: one slim row, no modal and no booking link */
+  function comingSoonRow(room, lang) {
+    return (
+      '<article class="room-soon">' +
+      '<h3 class="room-name">' + escHtml(localized(room, "name", lang)) + "</h3>" +
+      '<p class="room-soon-badge">' + escHtml(text(lang, "rooms.comingSoon")) + "</p>" +
+      '<p class="room-desc">' + escHtml(localized(room, "desc", lang)) + "</p>" +
+      '<p class="room-soon-price"><span class="room-price num">' + escHtml(window.cp12FormatPrice(room.price, lang)) +
+      "</span> " + escHtml(text(lang, "rooms.perNight")) + "</p>" +
+      "</article>"
+    );
+  }
 
   function renderRooms(lang) {
     if (rooms.length === 0) {
@@ -599,169 +767,30 @@
       grid.innerHTML = '<p class="rooms-empty">' + emptyMsg + "</p>";
       return;
     }
-
-    const isVi = lang === "vi";
-    const bookLinkText = isVi ? "Đặt phòng này" : "Book this room";
-    const roomStrings = window.cp12GetStrings(lang);
-    const featuredText = roomStrings["rooms.featuredBadge"] || (isVi ? "Nổi bật" : "Featured");
-    const priceLabelText = isVi ? "VND / đêm" : "VND / night";
-    const viewPhotosPrefix = roomStrings["rooms.viewPhotos"] || (isVi ? "Xem ảnh phòng" : "View photos for");
-    const viewPhotosText = isVi ? "Xem ảnh" : "View photos";
-    const comingSoonText = roomStrings["rooms.comingSoon"] || (isVi ? "Sắp Có" : "Coming Soon");
-    const comingSoonDescText = roomStrings["rooms.comingSoonDesc"] || (isVi ? "Phòng dorm sắp khai trương." : "Dorm beds opening soon.");
-
-    const featuredRoom = rooms.filter(function (r) {
-      return r.featured && !r.comingSoon;
-    })[0] || rooms.filter(function (r) {
-      return !r.comingSoon;
-    })[0];
-
-    function priceStrip(price) {
-      return (
-        '<div class="price-strip" aria-label="' + escHtml(price + " " + priceLabelText) + '">' +
-        '<span class="price-strip-value num">' + escHtml(price) + " VND</span>" +
-        '<span class="price-strip-unit">/ ' + escHtml(isVi ? "đêm" : "night") + "</span>" +
-        "</div>"
-      );
-    }
-
-    function roomImagePicture(src, alt, isFeatured) {
-      const extIndex = src.lastIndexOf(".");
-      const slashIndex = src.lastIndexOf("/");
-      if (extIndex <= slashIndex) {
-        return '<img class="room-img-bg-asset" src="' + escHtml(src) + '" alt="' + escHtml(alt) + '" loading="lazy" decoding="async" width="1080" height="1527">';
-      }
-
-      const stem = src.slice(slashIndex + 1, extIndex);
-      const variantBase = src.slice(0, slashIndex + 1) + "variants/" + stem + "-";
-      const widths = [360, 540, 720];
-      const sizes = isFeatured
-        ? "(max-width: 900px) 100vw, 720px"
-        : "(max-width: 768px) 100vw, 540px";
-
-      function srcset(format) {
-        return widths.map(function (w) {
-          return variantBase + w + "." + format + " " + w + "w";
-        }).join(", ");
-      }
-
-      const loadingAttr = isFeatured ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
-
-      return (
-        '<picture class="room-img-picture">' +
-        '<source type="image/avif" srcset="' + escHtml(srcset("avif")) + '" sizes="' + escHtml(sizes) + '">' +
-        '<source type="image/webp" srcset="' + escHtml(srcset("webp")) + '" sizes="' + escHtml(sizes) + '">' +
-        '<img class="room-img-bg-asset" src="' + escHtml(src) + '" srcset="' + escHtml(srcset("jpg")) + '" sizes="' + escHtml(sizes) + '" alt="' + escHtml(alt) + '" ' + loadingAttr + ' decoding="async" width="1080" height="1527">' +
-        "</picture>"
-      );
-    }
-
-    function renderRoomCard(r) {
-      const name = (isVi && r.name_vi) ? r.name_vi : r.name;
-      const isFeatured = featuredRoom && r.id === featuredRoom.id;
-      const cardClass = "room-card" + (isFeatured ? " room-card-featured" : "");
-
-      /* Coming Soon card — no modal, no booking link */
-      if (r.comingSoon) {
-        const csName = name;
-        const csDesc = (isVi && r.desc_vi) ? r.desc_vi : r.desc;
-        const csAmenities = (isVi && r.amenities_vi) ? r.amenities_vi : (r.amenities || []);
-        const csPills = csAmenities.map(function (a) { return '<span class="tag">' + escHtml(a) + "</span>"; }).join("\n                  ");
-        const csMeta = ((isVi && r.meta_vi) ? r.meta_vi : (r.meta || [])).map(function (m) {
-          return "<span>" + window.cp12MetaIcon(m.icon) + " " + escHtml(m.text) + "</span>";
-        }).join("\n                  ");
-        return (
-          '<div class="room-card room-card-coming-soon">' +
-          '<div class="room-img">' +
-          '<div class="room-img-bg"><div class="room-coming-soon-overlay" aria-hidden="true"><span class="room-coming-soon-icon">' + window.cp12Icon("bed") + '</span></div></div>' +
-          priceStrip(r.price) +
-          "</div>" +
-          '<div class="room-body">' +
-          '<span class="coming-soon-badge" aria-label="' + escHtml(comingSoonText) + '">' + escHtml(comingSoonText) + "</span>" +
-          '<h3 class="room-name">' + escHtml(csName) + "</h3>" +
-          '<div class="room-meta">' + csMeta + "</div>" +
-          '<p class="room-desc">' + escHtml(csDesc) + "</p>" +
-          '<div class="amenity-tags">' + csPills + "</div>" +
-          '<span class="room-link room-link-soon" aria-disabled="true">' + escHtml(comingSoonText) + "</span>" +
-          "</div>" +
-          "</div>"
-        );
-      }
-
-      const featuredBadge = isFeatured
-        ? '<span class="featured-badge"><span class="sr-only">' + escHtml(featuredText) + ': </span>' + escHtml(featuredText) + "</span>"
-        : "";
-
-      const amenities = (isVi && r.amenities_vi) ? r.amenities_vi : (r.amenities || []);
-      const pills = amenities.map(function (a) {
-        return '<span class="tag">' + escHtml(a) + "</span>";
-      }).join("\n                  ");
-
-      const metaList = (isVi && r.meta_vi) ? r.meta_vi : (r.meta || []);
-      const metaItems = metaList.map(function (m) {
-        return "<span>" + window.cp12MetaIcon(m.icon) + " " + escHtml(m.text) + "</span>";
-      }).join("\n                  ");
-
-      const desc = (isVi && r.desc_vi) ? r.desc_vi : r.desc;
-      const bestFor = (isVi && r.bestFor_vi) ? r.bestFor_vi : (r.bestFor || null);
-      const bestForHtml = bestFor
-        ? '<p class="room-best-for">' + escHtml(bestFor) + "</p>"
-        : "";
-
-      /* Native lazy loading instead of intersection observer data-bg */
-      const hasCover    = !!r.coverPhoto;
-      const bgClassAttr = hasCover ? "" : (r.bgClass ? (" " + escHtml(r.bgClass)) : "");
-      const imgOrPattern = hasCover ? roomImagePicture(r.coverPhoto, name, isFeatured) : '<div class="room-img-pattern"></div>';
-
-      return (
-        '<div class="' + cardClass + '">' +
-        '<div class="room-img">' +
-        '<div class="room-img-bg' + bgClassAttr + '">' + imgOrPattern + '</div>' +
-        priceStrip(r.price) +
-        featuredBadge +
-        "</div>" +
-        '<div class="room-body">' +
-        '<h3 class="room-name">' + escHtml(name) + "</h3>" +
-        '<div class="room-meta">' + metaItems + "</div>" +
-        '<p class="room-desc">' + escHtml(desc) + "</p>" +
-        bestForHtml +
-        '<div class="amenity-tags">' + pills + "</div>" +
-        '<div class="room-actions">' +
-        '<button type="button" class="room-link room-photo-btn" data-room-id="' + escHtml(r.id || "") + '" aria-label="' + escHtml(viewPhotosPrefix + " " + name) + '">' + escHtml(viewPhotosText) + "</button>" +
-        '<a href="https://zalo.me/84765679228" class="room-link" target="_blank" rel="noopener noreferrer">' + bookLinkText + '<span class="sr-only">: ' + escHtml(name) + "</span></a>" +
-        "</div>" +
-        "</div>" +
-        "</div>"
-      );
-    }
-
-    const orderedRooms = [];
-    if (featuredRoom) orderedRooms.push(featuredRoom);
-    rooms.forEach(function (r) {
-      if (!featuredRoom || r.id !== featuredRoom.id) orderedRooms.push(r);
-    });
-
-    const html = orderedRooms.map(renderRoomCard).join("\n");
-
-    grid.innerHTML = html;
-
-    /* Notify IIFE 6 only if future room markup includes lazy CSS backgrounds. */
-    if (window.cp12ObserveLazy && grid.querySelector("[data-bg]")) window.cp12ObserveLazy(grid);
-
-    /* Attach gallery click handlers after each innerHTML write (handlers are destroyed on re-render) */
-    grid.querySelectorAll(".room-photo-btn").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        const roomId = btn.getAttribute("data-room-id");
-        const dataIndex = rooms.findIndex(function (room) { return room.id === roomId; });
-        if (dataIndex < 0) return;
-        if (window.cp12OpenRoomModal) {
-          window.cp12OpenRoomModal(dataIndex, window.cp12Lang || "vi");
-        } else {
-          console.warn("[CP12] room modal not ready");
-        }
-      });
-    });
+    grid.innerHTML = rooms.map(function (room) {
+      return room.comingSoon ? comingSoonRow(room, lang) : roomCard(room, lang);
+    }).join("\n");
   }
+
+  /* The poster, each strip photo and the "see photos" button all carry
+   * data-photo: the item the modal opens on (0 is the poster). */
+  grid.addEventListener("click", function (e) {
+    const btn = e.target.closest("button[data-photo]");
+    if (!btn) return;
+    const roomId = btn.closest(".room-card").getAttribute("data-room-id");
+    const roomIndex = rooms.findIndex(function (room) { return room.id === roomId; });
+    if (roomIndex < 0) return;
+    if (window.cp12OpenRoomModal) {
+      window.cp12OpenRoomModal(roomIndex, window.cp12Lang || "vi", Number(btn.getAttribute("data-photo")));
+    } else {
+      console.warn("[CP12] room modal not ready");
+    }
+  });
+
+  /* Expose for the room modal (IIFE 3) */
+  window.cp12RoomPrices    = pricesHtml;
+  window.cp12RoomFacts     = factsHtml;
+  window.cp12RoomPosterAlt = posterAlt;
 
   /* Expose for lang-switcher (IIFE 0) to call on language change */
   window.cp12RenderRooms = renderRooms;
@@ -1169,7 +1198,9 @@
 
   /* Apply background-image for one element and mark it loaded */
   function loadBg(el) {
-    const src = el.dataset.bg; /* dataset read — XSS safe */
+    /* data-bg-small: optional lighter copy for phones. dataset read — XSS safe */
+    const small = window.matchMedia("(width <= 480px)").matches && el.dataset.bgSmall;
+    const src = small || el.dataset.bg;
     if (!src) return;
 
     const preload = new Image(); /* off-DOM — never inserted (P-1 safe) */

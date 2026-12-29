@@ -46,6 +46,8 @@ Build guards that run **before writing outputs** (failures abort the build):
 - **Phase 7**: Every `photos[].src` path in `rooms.json` must exist on disk
 - **Phase 8a**: Every `coverPhoto` path in `rooms.json` must exist on disk
 - **Phase 8b**: No room in `rooms.json` may have empty `name` or `price` (bypass with `--allow-draft`)
+- **Phase 8e**: Every resized copy that `rooms.js` / `room-modal.js` derive from `coverPhoto`, `photos[].src` and `strip[].photo` must exist on disk
+- **Phase 8f**: Rooms in the same `group` must have the same `price` and `priceWeekend`, and each group needs a `rooms.type.<group>` string
 - **Phase 10**: Every `data-bg="static/img/..."` attribute in HTML must point to an existing file
 - **CRIT-1**: i18n strings may only contain `<br>`, `<em>`, `<strong>` tags (XSS guard)
 
@@ -154,17 +156,19 @@ Each room object:
   "coverPhoto": "static/img/rooms/catalog/jan-01.jpg",
   "name": "Jan 01",
   "name_vi": "Jan 01",
-  "bestFor": "…",
-  "bestFor_vi": "…",
+  "group": "single-balcony",
   "price": "585K",
+  "priceWeekend": "650K",
   "featured": true,
   "comingSoon": false,
   "desc": "…",
   "desc_vi": "…",
+  "facts": [{ "key": "guests", "value": "2 guests, 1 bed", "value_vi": "2 khách, 1 giường" }],
   "meta": [{ "icon": "👥", "text": "2 guests" }],
   "meta_vi": [{ "icon": "👥", "text": "2 khách" }],
   "amenities": ["WiFi", "Balcony", "…"],
   "amenities_vi": ["WiFi", "Ban công", "…"],
+  "strip": [{ "photo": "balcony-door", "label": "Balcony", "label_vi": "Ban công" }],
   "photos": [
     { "src": "static/img/rooms/details/jan-01/1-bed-view-1.jpg", "alt": "…", "alt_vi": "…" }
   ]
@@ -173,8 +177,14 @@ Each room object:
 
 - Rooms with no photos use `"photos": []` (gradient card fallback)
 - `comingSoon: true` suppresses the booking CTA in the modal
-- `coverPhoto` drives a `<link rel="preload">` for the first room (Phase 8c)
-- Photo assets: `static/img/rooms/catalog/` (card covers), `static/img/rooms/details/{id}/` (gallery)
+- `price` is Sunday to Thursday; `priceWeekend` is Friday, Saturday, public holidays and Tết. `cp12FormatPrice` turns `585K` into `585.000đ` / `585,000 VND`
+- `group` (`single-balcony`, `double`, `single`, `single-outside`) names the room type through `rooms.type.<group>`
+- `facts` are the five rows on the card, in order: `guests`, `toilet`, `balcony` or `window`, `furniture`, `bestFor`. List only furniture that is visible in the room's photos
+- `strip` is the four photos on the card; each must be in `photos[]`. After changing it run `node scripts/make-room-strip.js`
+- `coverPhoto` is the branded poster: shown whole on the card and first in the modal
+- `meta` and `amenities` are required by `test.js` but not displayed; what is true for every room is in the `rooms.common.*` strings
+- `details/` originals are 3–7 MB each and are never loaded by the page. Adding a photo means adding `catalog/photos/gallery/{id}-{name}.webp` (1280px) and `-thumb.webp` (144×112)
+- Photo assets: `static/img/rooms/catalog/` (posters), `static/img/rooms/details/{id}/` (gallery originals)
 
 Current rooms: `jan-01`, `feb-02`, `mar-03`, `aug-08`, `sep-09`, `oct-10`, `nov-11`, `dorm`
 

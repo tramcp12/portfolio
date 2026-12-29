@@ -266,6 +266,58 @@ roomsData.forEach(function (room, idx) {
   }
 });
 
+/* ── Phase 8e: resized photo guard ───────────────────────────────────────── */
+/* rooms.js and room-modal.js derive these paths from coverPhoto, photos[].src
+ * and strip[].photo, so a missing copy would be a silent 404 at runtime.      */
+roomsData.forEach(function (room) {
+  var derived = [];
+  if (room.coverPhoto) {
+    var coverStem = path.posix.dirname(room.coverPhoto) + "/variants/" + path.basename(room.coverPhoto, ".jpg");
+    [360, 540, 720, 1080].forEach(function (w) {
+      ["avif", "webp", "jpg"].forEach(function (format) { derived.push(coverStem + "-" + w + "." + format); });
+    });
+  }
+  var galleryStem = "static/img/rooms/catalog/photos/gallery/" + room.id + "-";
+  var photoNames = (room.photos || []).map(function (photo) { return path.basename(photo.src, ".jpg"); });
+  photoNames.forEach(function (name) {
+    derived.push(galleryStem + name + ".webp", galleryStem + name + "-thumb.webp");
+  });
+  (room.strip || []).forEach(function (item) {
+    if (photoNames.indexOf(item.photo) === -1) {
+      throw new Error("Phase 8e data guard: room \"" + room.id + "\" strip photo \"" + item.photo + "\" is not in its photos[].");
+    }
+    derived.push(galleryStem + item.photo + "-strip.webp");
+  });
+  derived.forEach(function (file) {
+    if (!fs.existsSync(path.join(root, file))) {
+      throw new Error(
+        "Phase 8e asset guard: missing resized photo for room \"" + room.id + "\": " + file + "\n" +
+        "  Strip photos are made by: node scripts/make-room-strip.js"
+      );
+    }
+  });
+});
+
+/* ── Phase 8f: room group guard ──────────────────────────────────────────── */
+/* Rooms of the same type share both prices, and every type needs its name. */
+var groupPrices = {};
+roomsData.forEach(function (room) {
+  if (room.comingSoon) return;
+  if (!room.group || !room.priceWeekend) {
+    throw new Error("Phase 8f data guard: room \"" + room.id + "\" needs group and priceWeekend.");
+  }
+  var prices = room.price + " / " + room.priceWeekend;
+  if (groupPrices[room.group] && groupPrices[room.group] !== prices) {
+    throw new Error("Phase 8f data guard: rooms in group \"" + room.group + "\" have different prices.");
+  }
+  groupPrices[room.group] = prices;
+  [stringsVi, stringsEn].forEach(function (strings) {
+    if (!strings["rooms.type." + room.group]) {
+      throw new Error("Phase 8f data guard: missing string rooms.type." + room.group);
+    }
+  });
+});
+
 /* ── Phase 10: data-bg HTML asset guard — validate lazy-loaded image paths ── */
 /* Every data-bg="static/img/..." attribute in assembled HTML must point to a
  * file that exists on disk. Mirrors the Phase 6 CSS url() guard.             */
