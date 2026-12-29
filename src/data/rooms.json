@@ -914,7 +914,7 @@
     ],
     "strip": [
       {
-        "photo": "1-bed-view-1",
+        "photo": "1-bed-view-2",
         "label": "Bed",
         "label_vi": "Giường"
       },
@@ -929,7 +929,7 @@
         "label_vi": "Tủ áo"
       },
       {
-        "photo": "1-bed-view-2",
+        "photo": "1-bed-view-1",
         "label": "Dressing table",
         "label_vi": "Bàn trang điểm"
       }

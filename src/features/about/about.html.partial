@@ -54,7 +54,7 @@
                 <figcaption class="about-caption" data-i18n="about.photo.caption">View from room Mar 03</figcaption>
               </div>
               <p class="about-altitude">
-                <span class="big-num">1500m</span>
+                <span class="big-num" data-i18n="altitude.value">1,500m</span>
                 <span class="big-label" data-i18n="about.accentLabel">above sea level</span>
               </p>
             </figure>
